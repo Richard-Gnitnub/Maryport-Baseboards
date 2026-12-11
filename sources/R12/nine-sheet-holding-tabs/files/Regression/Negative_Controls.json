@@ -1,0 +1,26 @@
+{
+  "all_intentional_failures_detected": true,
+  "cases": [
+    {
+      "fault": "active perimeter follows untagged 01B source path",
+      "path": "Maryport_R12_01B_Tabs.FCStd",
+      "sha256": "74257e7a483fd9217c80201bed01a040f13a7a9c6a4e041ef008fb24931c8f22",
+      "passed": false,
+      "failure": "ValueError: Tabs01B_01: part no longer connected to stock margin (0.000%)."
+    },
+    {
+      "fault": "stage 2 plunge crosses installed S5 screw envelope",
+      "path": "probe_Offset.FCStd",
+      "sha256": "a398348ed5a2f9b17f649e6f4199a6972a480c588ba1b5119d4c2041e028f5da",
+      "passed": false,
+      "failure": "ValueError: Stage 2 cutter intersects or grazes screw at (60.0, 15.0)."
+    },
+    {
+      "fault": "stage 1 XY park starts at Z2",
+      "path": "probe_Offset.FCStd",
+      "sha256": "cb4e9d77c082715e217fd853a4cdec4d4c9e3d65468a9dbbdc4af20de8c03264",
+      "passed": false,
+      "failure": "ValueError: FixturePark: XY rapid below modelled clearance."
+    }
+  ]
+}

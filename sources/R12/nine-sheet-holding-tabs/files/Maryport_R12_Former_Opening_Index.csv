@@ -1,0 +1,25 @@
+﻿Part ID,CAD object,CAM project,Stage 2 opening operation,Opening area (mm²),Opening tabs,Tab width (mm),Tab height (mm),Source DXF
+01A-01,Module_C3BLowerFormer,Sheet_01/Maryport_R12_01A_Tabs.FCStd,InnerTabs01A_01,345201.16232,8,8.0,2.0,CAD_Profiles/reference-sections/Module_C3BLowerFormer.dxf
+01B-01,Module_C1BLowerFormer,Sheet_01/Maryport_R12_01B_Tabs.FCStd,InnerTabs01B_01,430251.29983,10,8.0,2.0,CAD_Profiles/reference-sections/Module_C1BLowerFormer.dxf
+02A-01,Module_C3BUpperFormer,Sheet_02/Maryport_R12_02A_Tabs.FCStd,InnerTabs02A_01,397384.81205,8,8.0,2.0,CAD_Profiles/reference-sections/Module_C3BUpperFormer.dxf
+02B-01,Module_C1BUpperFormer,Sheet_02/Maryport_R12_02B_Tabs.FCStd,InnerTabs02B_01,496738.46854,10,8.0,2.0,CAD_Profiles/reference-sections/Module_C1BUpperFormer.dxf
+03A-01,Module_C1ALowerFormer,Sheet_03/Maryport_R12_03A_Tabs.FCStd,InnerTabs03A_01,294611.7138,7,8.0,2.0,CAD_Profiles/reference-sections/Module_C1ALowerFormer.dxf
+03A-02,Module_C3ALowerFormer,Sheet_03/Maryport_R12_03A_Tabs.FCStd,InnerTabs03A_02,110524.47756,5,8.0,2.0,CAD_Profiles/reference-sections/Module_C3ALowerFormer.dxf
+03B-01,Frame_C4LowerFormer,Sheet_03/Maryport_R12_03B_Tabs.FCStd,InnerTabs03B_01,191306.92868,8,8.0,2.0,CAD_Profiles/reference-sections/Frame_C4LowerFormer.dxf
+03B-11,Frame_S6UpperFormer,Sheet_03/Maryport_R12_03B_Tabs.FCStd,InnerTabs03B_11,43956.5,4,8.0,2.0,CAD_Profiles/reference-sections/Frame_S6UpperFormer.dxf
+04A-01,Module_C1AUpperFormer,Sheet_04/Maryport_R12_04A_Tabs.FCStd,InnerTabs04A_01,343503.42643,8,8.0,2.0,CAD_Profiles/reference-sections/Module_C1AUpperFormer.dxf
+04A-02,Module_C3AUpperFormer,Sheet_04/Maryport_R12_04A_Tabs.FCStd,InnerTabs04A_02,139202.20151,5,8.0,2.0,CAD_Profiles/reference-sections/Module_C3AUpperFormer.dxf
+04B-01,Frame_C4UpperFormer,Sheet_04/Maryport_R12_04B_Tabs.FCStd,InnerTabs04B_01,231162.99914,8,8.0,2.0,CAD_Profiles/reference-sections/Frame_C4UpperFormer.dxf
+05A-01,Module_C2ALowerFormer,Sheet_05/Maryport_R12_05A_Tabs.FCStd,InnerTabs05A_01,242004.30664,7,8.0,2.0,CAD_Profiles/reference-sections/Module_C2ALowerFormer.dxf
+05A-02,Frame_S3LowerFormer,Sheet_05/Maryport_R12_05A_Tabs.FCStd,InnerTabs05A_02,91518.0,4,8.0,2.0,CAD_Profiles/reference-sections/Frame_S3LowerFormer.dxf
+06A-01,Module_C2AUpperFormer,Sheet_06/Maryport_R12_06A_Tabs.FCStd,InnerTabs06A_01,286067.9228,7,8.0,2.0,CAD_Profiles/reference-sections/Module_C2AUpperFormer.dxf
+06A-02,Frame_S3UpperFormer,Sheet_06/Maryport_R12_06A_Tabs.FCStd,InnerTabs06A_02,108846.0,4,8.0,2.0,CAD_Profiles/reference-sections/Frame_S3UpperFormer.dxf
+06B-01,Frame_S1LowerFormer,Sheet_06/Maryport_R12_06B_Tabs.FCStd,InnerTabs06B_01,200333.05043,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S1LowerFormer.dxf
+06B-02,Frame_S1UpperFormer,Sheet_06/Maryport_R12_06B_Tabs.FCStd,InnerTabs06B_02,232282.87403,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S1UpperFormer.dxf
+07A-06,Frame_S6LowerFormer,Sheet_07/Maryport_R12_07A_Tabs.FCStd,InnerTabs07A_06,36540.0,4,8.0,2.0,CAD_Profiles/reference-sections/Frame_S6LowerFormer.dxf
+07B-01,Frame_S4LowerFormer,Sheet_07/Maryport_R12_07B_Tabs.FCStd,InnerTabs07B_01,175668.0,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S4LowerFormer.dxf
+07B-13,Frame_S4UpperFormer,Sheet_07/Maryport_R12_07B_Tabs.FCStd,InnerTabs07B_13,205236.0,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S4UpperFormer.dxf
+08A-01,Module_C2BLowerFormer,Sheet_08/Maryport_R12_08A_Tabs.FCStd,InnerTabs08A_01,526670.66479,10,8.0,2.0,CAD_Profiles/reference-sections/Module_C2BLowerFormer.dxf
+08D-01,Frame_S5LowerFormer,Sheet_08/Maryport_R12_08D_Tabs.FCStd,InnerTabs08D_01,175668.0,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S5LowerFormer.dxf
+09A-01,Module_C2BUpperFormer,Sheet_09/Maryport_R12_09A_Tabs.FCStd,InnerTabs09A_01,597349.30813,11,8.0,2.0,CAD_Profiles/reference-sections/Module_C2BUpperFormer.dxf
+09D-01,Frame_S5UpperFormer,Sheet_09/Maryport_R12_09D_Tabs.FCStd,InnerTabs09D_01,205236.0,6,8.0,2.0,CAD_Profiles/reference-sections/Frame_S5UpperFormer.dxf

@@ -1,0 +1,503 @@
+{
+  "passed": true,
+  "job_count": 35,
+  "source_bore_count": 708,
+  "verified_bore_count": 708,
+  "source_plan_sha256": "7bf10944ffcb5d6d996d968e539ccb07bf8fecf9823a6a03b9d572a77b5c79e7",
+  "cut_plan_sha256": "53b0e2d5c67ba272461e4ac86d45a2069ed04629b6c9cd5ecd3f0288ee90d818",
+  "jobs": [
+    {
+      "path": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+      "sha256": "2731aeb88552a585cad36e6ce05189c30159f2c15774fc18f9a7f7becb140d3c",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 18,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_01/Maryport_R12_01B_Tabs.FCStd",
+      "sha256": "847612cbdd464ee509280ce5be018c22fe2dde44fff925e6232841380be3df70",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 14,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9879119,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_01/Maryport_R12_01C_Tabs.FCStd",
+      "sha256": "23d11ff67bea2b914845c7d8e1010d8c1a02159e98c39a3f8ab13479fbd9a14e",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 6,
+          "depth_mm": -3.0,
+          "minimum_floor_coverage": 0.9988474,
+          "outside_area_mm2": 0.0
+        },
+        {
+          "name": "ApprovedBores002",
+          "bores_checked": 62,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9879119,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_01/Maryport_R12_01D_Tabs.FCStd",
+      "sha256": "261d7139756398c23d5b0ceceb099405061c2d42bd81580b17bf26d5473fe19e",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 13,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9879119,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_02/Maryport_R12_02A_Tabs.FCStd",
+      "sha256": "353a21e1a061499794c82b4c661e90a65c7dca2486c75e514710177e0973b408",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 17,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_02/Maryport_R12_02B_Tabs.FCStd",
+      "sha256": "4578adeb81d2666618f713f812e47b198e9c3d6962960eb2116441822b4efeec",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 14,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9879119,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_02/Maryport_R12_02C_Tabs.FCStd",
+      "sha256": "1239089083adb6d40483fa5464978d23619d8eb75c82a4f4e6b2103a1e929213",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 2,
+          "depth_mm": -3.0,
+          "minimum_floor_coverage": 0.9988474,
+          "outside_area_mm2": 0.0
+        },
+        {
+          "name": "ApprovedBores002",
+          "bores_checked": 66,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_02/Maryport_R12_02D_Tabs.FCStd",
+      "sha256": "bb18e39d8edbf675447b1be475ac5f539c6cc5a6aa01b81531bdf8a0025e837a",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 2,
+          "depth_mm": -3.0,
+          "minimum_floor_coverage": 0.9988474,
+          "outside_area_mm2": 0.0
+        },
+        {
+          "name": "ApprovedBores002",
+          "bores_checked": 28,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9883026,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_03/Maryport_R12_03A_Tabs.FCStd",
+      "sha256": "a8dbc0fd53f7de36975278ea14a2080de3f9e0524c7a910110b2981f74be0988",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 15,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_03/Maryport_R12_03B_Tabs.FCStd",
+      "sha256": "8cc72b36935fca5d624254b2c311d18ebd542493273e9b59c9fe5fbf844e662c",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 25,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_03/Maryport_R12_03C_Tabs.FCStd",
+      "sha256": "fc0a211d03519885bf8baf52fafa16e1def04197ddc761a6153b86400d7c1246",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 11,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_03/Maryport_R12_03D_Tabs.FCStd",
+      "sha256": "1c8d31a4b6adfa97bbc952f770a4c2d5242c1178b2e7278442db495dd5f56a9f",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 14,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_04/Maryport_R12_04A_Tabs.FCStd",
+      "sha256": "15bbae0679a50dd3e46ff4d28dacd103184996c94fc53aa5f314a897b7c7b76c",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 15,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_04/Maryport_R12_04B_Tabs.FCStd",
+      "sha256": "97fb2ab49be43ffe8d3bf8403a4d0b755ccfd3223e3f3a76ce81fdbbbd676d11",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 17,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_04/Maryport_R12_04D_Tabs.FCStd",
+      "sha256": "8679d88cc897abea3911b5af223e324d05d3c34c278a9c2055c5c09db000dc42",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 18,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_05/Maryport_R12_05A_Tabs.FCStd",
+      "sha256": "097e993bb551ef863da805b57c7c0de76b109d5ffeb426acf715c23a1d01689a",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 20,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_05/Maryport_R12_05B_Tabs.FCStd",
+      "sha256": "66720f958ba2f2bb8bdb644d9481bd11b4798d31ef4bbbfdc634f852de73f31a",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 2,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9990703,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_05/Maryport_R12_05D_Tabs.FCStd",
+      "sha256": "60b2ba4723c6a71f8d40d4f04e2605a5ca12a1560638c3729e8284000eb1bd48",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 15,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9933032,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_06/Maryport_R12_06A_Tabs.FCStd",
+      "sha256": "118f2b2ebc0fcb196d489e81e41cf2793e4e20bc67f3cfbb62cb3705708d488f",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 20,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_06/Maryport_R12_06B_Tabs.FCStd",
+      "sha256": "50ed8394b9545959834ef96bf0769f9196d6b78c331ad3e88791648c7a6feefc",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 24,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_06/Maryport_R12_06D_Tabs.FCStd",
+      "sha256": "555d67ac6d737539803902bf621d48076e0d8a38b19ac6337de8fbcfd793f6e3",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 8,
+          "depth_mm": -3.0,
+          "minimum_floor_coverage": 0.9988474,
+          "outside_area_mm2": 0.0
+        },
+        {
+          "name": "ApprovedBores002",
+          "bores_checked": 75,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9881682,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_07/Maryport_R12_07A_Tabs.FCStd",
+      "sha256": "308f51b6fb6f954f5ca8a684fb5697d07c23b252bdad7ef2911691670e1dfb5d",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 18,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_07/Maryport_R12_07B_Tabs.FCStd",
+      "sha256": "d59e0fe898bd9fad966270d57e1c49aca8b6919d5eab49ba142e4a93bdb8ef4c",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 28,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_07/Maryport_R12_07D_Tabs.FCStd",
+      "sha256": "29937677c0416281f2fa6cef0c6eeadb500af209ff02050926ba603b08116915",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 4,
+          "depth_mm": -3.0,
+          "minimum_floor_coverage": 0.9988474,
+          "outside_area_mm2": 0.0
+        },
+        {
+          "name": "ApprovedBores002",
+          "bores_checked": 70,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9879119,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_08/Maryport_R12_08A_Tabs.FCStd",
+      "sha256": "f6f711f727e4ed4b27aa2a6814fd899da89e324401c5f1ef60b06980742e8bdc",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 15,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_08/Maryport_R12_08B_Tabs.FCStd",
+      "sha256": "80fa6edf34ed22db831fbb28153c75c212f7b76fd531720cc118ac8b93373101",
+      "operations": [],
+      "passed": true
+    },
+    {
+      "path": "Sheet_08/Maryport_R12_08C_Tabs.FCStd",
+      "sha256": "dd057b452da6a86b1830daef8e85ffb051c6b3da38a95b747e767559a11b948a",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 4,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9881682,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_08/Maryport_R12_08D_Tabs.FCStd",
+      "sha256": "752a6d4e1ed615c0a8793d83b4a395bf9705ba56cf2269644832e7a1969a55b0",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 16,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_09/Maryport_R12_09A_Tabs.FCStd",
+      "sha256": "d1ec4e2ca2ef50b5e12f9ac2fd024d4a7e2649749a0f1d3e4238786908a84730",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 15,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_09/Maryport_R12_09B_Tabs.FCStd",
+      "sha256": "a67b57df7e05d1118c4eb5da1a1e88875e8e9c1606b7c100b7028be4a22cb833",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 2,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9990703,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_09/Maryport_R12_09C_Tabs.FCStd",
+      "sha256": "f2b719342c39849b1a697a51709f4aae2da7bdc42796d6e69a12a45e9ed748d4",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 1,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.9881682,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Sheet_09/Maryport_R12_09D_Tabs.FCStd",
+      "sha256": "4857ef622e8194a2d2dd6f2d42e7576155bc8e31f7e85034eb20d6abe04a4191",
+      "operations": [
+        {
+          "name": "ApprovedBores001",
+          "bores_checked": 14,
+          "depth_mm": -12.0,
+          "minimum_floor_coverage": 0.987782,
+          "outside_area_mm2": 0.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "Trials/Maryport_R12_04B-02_S5_Trial_Tabs.FCStd",
+      "sha256": "df02c8c1adcfe49d1ef36037751ccf0a5d91bc94ca119593f2f80a657e942105",
+      "operations": [],
+      "passed": true
+    },
+    {
+      "path": "Trials/Maryport_R12_08D-03_Fascia_Opening_Tabs.FCStd",
+      "sha256": "451edd4477d3adf3a2d9784614ad86144ebdf6c45114acd6f4940e04ead51cee",
+      "operations": [],
+      "passed": true
+    },
+    {
+      "path": "Trials/Maryport_R12_09D-03_Fascia_Closing_Tabs.FCStd",
+      "sha256": "579d3da12e7db9c8ee03721f5dfa2ca6889242fb45cd9e7d63cc3c2b5f17159e",
+      "operations": [],
+      "passed": true
+    }
+  ]
+}

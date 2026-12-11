@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "approved_feature_plan_sha256": "180f3ac8824d1c2768c89a0600e14fb6fb290ed3bc841c9567fa71bfced1b3a7",
+  "part_id": "01A-05",
+  "approved_source_object": "Module_C2AWeb08_1",
+  "bore_diameter_mm": 30.0,
+  "bore_depth_mm": 12.0,
+  "comparison_on_approved_part": {
+    "comparison": "source_brep_identity",
+    "excess_plywood_mm3": 0.0,
+    "missing_plywood_mm3": 0.0,
+    "max_xyz_bound_delta_mm": 0.0
+  },
+  "comparison_on_restored_clone": {
+    "part_id": "01A-05",
+    "native_model": "Part01A_05",
+    "cam_clone": "StockSpaceClone",
+    "approved_source_object": "Module_C2AWeb08_1",
+    "approved_brep_sha256": "b92dc0d69721a4eaa2cc5df13b54b937ee0d6f5e5c4c380f23baaf0efdff2f54",
+    "roundtripped_source_brep_sha256": "f37e5f9007f9add476a74ad40915f7857c30ed93054f7cf9a0dd1cd9d07f822c",
+    "approved_plywood_volume_mm3": 559878.4674481,
+    "approved_face_count": 126,
+    "native_face_count": 126,
+    "part_comparison": {
+      "comparison": "bidirectional_material_difference",
+      "excess_plywood_mm3": 0.0,
+      "missing_plywood_mm3": 0.0,
+      "max_xyz_bound_delta_mm": 0.0
+    },
+    "cam_clone_comparison": {
+      "comparison": "bidirectional_material_difference",
+      "excess_plywood_mm3": 0.0,
+      "missing_plywood_mm3": 0.0,
+      "max_xyz_bound_delta_mm": 0.0
+    }
+  },
+  "rejected_faults": [
+    {
+      "fault": "intended \u00d830 through bore filled",
+      "rejected": true,
+      "diagnostic": "01A-05: approved geometry differs. Excess material 8482.300165 mm\u00b3, missing material 0.000000 mm\u00b3."
+    },
+    {
+      "fault": "intended \u00d830 through bore shifted by 1.5 mm with unchanged volume",
+      "rejected": true,
+      "diagnostic": "01A-05: approved geometry differs. Excess material 539.774916 mm\u00b3, missing material 539.774916 mm\u00b3."
+    },
+    {
+      "fault": "correct visible solid with an infilled CAM clone",
+      "rejected": true,
+      "diagnostic": "01A-05 (Module_C2AWeb08_1) CAM clone: approved geometry differs. Excess material 8482.300165 mm\u00b3, missing material 0.000000 mm\u00b3."
+    }
+  ]
+}
