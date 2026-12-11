@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/Richard-Gnitnub/Engineering-Regression-Framework",
+  "inspected_main_commit": "14563d95ed421e212609af7844fa22a5fd50a4fd",
+  "approved_dependency_revision": null,
+  "status": "BLOCKED",
+  "reason": "Inspected tree contains README.md and LICENSE only. No installable framework or tested adapter exists in that tree.",
+  "acceptance": "Review and explicitly approve a tested immutable framework revision; integrate its actual API and schema; run positive and negative engineering regressions; keep all mandatory release gates blocked until evidence passes."
+}
