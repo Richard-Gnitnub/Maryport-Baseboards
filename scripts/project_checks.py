@@ -83,7 +83,7 @@ def run_tests():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['doctor', 'test', 'references', 'cam', 'import', 'release'])
+    parser.add_argument('command', choices=['doctor', 'test', 'references', 'cam', 'collar', 'import', 'release'])
     parser.add_argument('archive', nargs='?', type=Path)
     args = parser.parse_args()
     if args.command == 'import':
@@ -103,6 +103,8 @@ def main():
         return reference_check()
     if args.command == 'cam':
         return subprocess.call([sys.executable, str(ROOT / 'scripts/verify_cam_import.py')], cwd=ROOT)
+    if args.command == 'collar':
+        return subprocess.call([sys.executable, str(ROOT / 'scripts/verify_collar_cam.py')], cwd=ROOT)
     reference_check()
     print('BLOCKED: no ratified native baseline, pinned framework, engineering regression or actual CAM simulation evidence')
     return 1
