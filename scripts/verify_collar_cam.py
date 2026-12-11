@@ -238,10 +238,11 @@ def verify_job(path, pilots, fixture, fixing_sha256):
                     ('VertFeed', 'HorizFeed', 'VertRapid', 'HorizRapid', 'SpindleSpeed')),
                 'Collar preview must have no production feeds or spindle speed.')
         tool = objects[value(tool_controller, 'Tool')]
-        require(value(tool, 'ShapeName') == 'drill'
+        require(value(tool, 'ShapeName') == 'drill' and value(tool, 'BitShape') == 'drill.fcstd'
+                and value(tool, 'BitBody') in objects
                 and close(float(value(tool, 'Diameter')), 2, 0.0001)
                 and close(float(value(tool, 'TipAngle')), 118, 0.0001),
-                'Collar CAM must use the saved Ø2 mm, 118-degree tip drill.')
+                'Collar CAM must use the portable Ø2 mm, 118-degree tip drill.')
         require(close(float(value(drill, 'FinalDepth')), -9), 'Collar drilling operation depth changed.')
         checked = check_drill_path(list(path_commands(archive, drill)), pilots, fixture)
         x, y, z = fixture['fixture_stage']['park_xyz_mm']

@@ -89,12 +89,18 @@ def copy_source_models(fixture, rows):
 
 
 def assign_drill(doc, job):
-    bit = Bit.Factory.Create("CollarPilotBit", "drill.fcstd")
+    template = "drill.fcstd"
+    bit = Bit.Factory.Create("CollarPilotBit", template)
     bit.Label = "Ø2 mm drill · 118° · preview geometry"
     bit.Diameter = 2
     bit.TipAngle = 118
     bit.Proxy._updateBitShape(bit)
-    bit.Proxy.unloadBitBody(bit)
+    # Keep the configured parametric body in the document. FreeCAD 1.0.0 can
+    # reset its dimensions to the template defaults when loading it from disk.
+    proxy = bit.Proxy
+    bit.Proxy = None
+    bit.BitShape = template
+    bit.Proxy = proxy
 
     controller = Controller.Create("TC_CollarPilotDrill", tool=bit, toolNumber=2)
     controller.Label = "Collar pilot drill · feeds and spindle pending"
