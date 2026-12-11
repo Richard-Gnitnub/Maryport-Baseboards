@@ -1,0 +1,66 @@
+{
+  "revision": "R12",
+  "status": "CANDIDATE_IMPORT",
+  "units": "mm",
+  "approval": "Closed-perimeter R12 was previously approved; exact native source and owner-approved baseline commit have not been established. No release approval is implied by this import.",
+  "reference_files": [
+    {
+      "name": "Maryport_R12_Approved_Cut_List.csv",
+      "bytes": 73287,
+      "sha256": "2762d6e6ceee96613bd18c9120e7b6c7aba9fc76349fe10a54ef33259c032e78"
+    },
+    {
+      "name": "Maryport_R12_Approved_Cut_List.pdf",
+      "bytes": 1689125,
+      "sha256": "537ee2c0eeebbd47c814796f912a8d2d6c9a6c3e6714c534485857f152d6858e"
+    },
+    {
+      "name": "Maryport_R12_Nine_Sheets.png",
+      "bytes": 370469,
+      "sha256": "7f793c6604b1a63062ff1c335de94459108459d40efde0cec34356e4583df830"
+    },
+    {
+      "name": "Maryport_R12_Plywood_Stock_Layout.pdf",
+      "bytes": 1572009,
+      "sha256": "dab43d00ae309c4425cb84044072526482f67b80528c3731ab84211db45c53a0"
+    }
+  ],
+  "cut_list": {
+    "rows": 268,
+    "sheets": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    "stock_mm": [
+      1220,
+      2440,
+      12
+    ],
+    "offcut_mm": [
+      270,
+      900,
+      10
+    ],
+    "offcut_rows": 1,
+    "operation_counts": {
+      "Through profile": 133,
+      "Face features": 122,
+      "Blank allowance": 10,
+      "CAM trial": 3
+    }
+  },
+  "missing_sources": [
+    "Maryport_R12_Closed_Perimeters_Review_Pack.zip (native CAD and original profiles to inspect)",
+    "Maryport_R12_Nine_Sheets_Holding_Tabs.zip (corrected CAM candidate to inspect)",
+    "Latest corrected bore/face-feature jobs and exact source revision",
+    "Approved native geometry, CAM configuration, postprocessor, cutter/workholding details, simulation evidence"
+  ],
+  "release_status": "BLOCKED"
+}
