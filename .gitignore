@@ -1,0 +1,12 @@
+# Local environment and IDE settings
+.venv/
+.idea/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+# FreeCAD backup and temporary files, not native FCStd source
+*.FCStd1
+*.FCStd.*
+*.tmp

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "project": "Maryport-Baseboards",
+  "status": "DRAFT_RECOVERED_REQUIREMENTS",
+  "note": "Historical requirements recovered from project context; confirm approval provenance and exact CAD baseline before promoting. No requirements are silently retired. This is not the final framework schema.",
+  "requirements": [
+    {
+      "id": "MP-GEO-001",
+      "description": "Closed perimeter geometry and matching mating faces around each module; preserve all designed perimeter openings; no infill.",
+      "acceptance": "Compare native solids and through profiles to approved geometry, check closed loops, openings, matching interfaces and intended joints; negative test infilled opening.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-GEO-002",
+      "description": "Preserve finger joints, half-lapped X/Y webs, curved fascia formers, braces and their interfaces.",
+      "acceptance": "Compare semantic features, mating geometry and inventory to native approved baseline; negative tests missing joint or component.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-GEO-003",
+      "description": "Preserve P02 dowel counterbores, fixing bores, wiring holes and leg clearances, including approved positions and dimensions.",
+      "acceptance": "Verify per-component feature counts, coordinates, depths, diameters and interference against approved native baseline; negative test deleted bores.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-CAM-001",
+      "description": "Retain the R12 nine-sheet cutting schedule and separate lift-out lip offcut.",
+      "acceptance": "Verify recovered reference checksums and CSV metadata; verify each native part and its matching stock job before release.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-CAM-002",
+      "description": "Preserve every intended bore, recess, perimeter opening, internal cut and external cut in applicable machining setups.",
+      "acceptance": "Trace each CAD feature to one or more CAM operations; compare intended geometry to simulated result; explicitly block unsupported setups.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-CAM-003",
+      "description": "Holding tabs and safe workholding for released profile jobs.",
+      "acceptance": "Verify tabs against each part and stock setup, cut depth and remaining material; ensure no missing or ineffective tabs and no unsafe interference.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-CAM-004",
+      "description": "Machine designated fixing holes first, controlled stop for screw-down, then continue remaining cuts.",
+      "acceptance": "Verify exact ordered operations and controller-supported pause/resume semantics for the actual postprocessor; verify screw/cutter clearance and workholding before release.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-CAM-005",
+      "description": "Successful CAM material-removal simulation for every released job.",
+      "acceptance": "Run actual simulation with correct stock, tool, depth, compensation, fixture and postprocessor; compare finished geometry; reject missing, failed or skipped simulations.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-REL-001",
+      "description": "Retain all approved requirements unless explicitly changed by the owner.",
+      "acceptance": "Trace requirements to components, regression tests, evidence and release; compare with immutable owner-approved source baseline; reject unapproved feature/test loss.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    },
+    {
+      "id": "MP-REL-002",
+      "description": "Owner-controlled changes via pull request.",
+      "acceptance": "Require owner approval, successful mandatory checks and resolution of review comments; do not merge without scoped permission and technical protections.",
+      "approval_status": "REQUIRES_PROVENANCE_CONFIRMATION",
+      "verification_status": "BLOCKED",
+      "evidence": "Prior Maryport engineering discussions; exact source and formal approval record to reconcile before baseline ratification."
+    }
+  ]
+}
