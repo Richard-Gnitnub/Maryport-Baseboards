@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "revision": "R12",
+  "status": "PREVIEW",
+  "fixing_schedule_sha256": "a91855d28af312ca159d4e13b2eb7fbe18c7a829997a479effe976134becb665",
+  "fixture_plan_sha256": "137e47334de0949c9f17a871b86e7d0bab7f07acc7d3cb8f9beea4680e364664",
+  "stages": [
+    {
+      "id": "fixture",
+      "document": "source_fcstd",
+      "freecad_job": "JobFixture",
+      "tool_diameter_mm": 3.175
+    },
+    {
+      "id": "collar_drill",
+      "document": "collar_fcstd",
+      "freecad_job": "JobCollarPilots",
+      "tool_diameter_mm": 2.0
+    },
+    {
+      "id": "profile",
+      "document": "source_fcstd",
+      "freecad_job": "Job",
+      "tool_diameter_mm": 3.175
+    }
+  ],
+  "manual_handoffs": [
+    {
+      "after": "fixture",
+      "before": "collar_drill",
+      "park_at_saved_xyz": true,
+      "workholding_change": "stage_1_screw_down",
+      "tool_change": true,
+      "preserve_xy_datum": true,
+      "reset_tool_z_at_stock_top": true,
+      "wait_for_operator_start": true
+    },
+    {
+      "after": "collar_drill",
+      "before": "profile",
+      "park_at_saved_xyz": true,
+      "workholding_change": null,
+      "tool_change": true,
+      "preserve_xy_datum": true,
+      "reset_tool_z_at_stock_top": true,
+      "wait_for_operator_start": true
+    }
+  ],
+  "blanks": [
+    {
+      "blank_id": "01C",
+      "source_fcstd": "Sheet_01/Maryport_R12_01C_Tabs.FCStd",
+      "source_sha256": "23d11ff67bea2b914845c7d8e1010d8c1a02159e98c39a3f8ab13479fbd9a14e",
+      "collar_fcstd": "Maryport_R12_01C_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        304.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 6
+    },
+    {
+      "blank_id": "02C",
+      "source_fcstd": "Sheet_02/Maryport_R12_02C_Tabs.FCStd",
+      "source_sha256": "1239089083adb6d40483fa5464978d23619d8eb75c82a4f4e6b2103a1e929213",
+      "collar_fcstd": "Maryport_R12_02C_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        304.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 9
+    },
+    {
+      "blank_id": "02D",
+      "source_fcstd": "Sheet_02/Maryport_R12_02D_Tabs.FCStd",
+      "source_sha256": "bb18e39d8edbf675447b1be475ac5f539c6cc5a6aa01b81531bdf8a0025e837a",
+      "collar_fcstd": "Maryport_R12_02D_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        303.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 3
+    },
+    {
+      "blank_id": "03D",
+      "source_fcstd": "Sheet_03/Maryport_R12_03D_Tabs.FCStd",
+      "source_sha256": "1c8d31a4b6adfa97bbc952f770a4c2d5242c1178b2e7278442db495dd5f56a9f",
+      "collar_fcstd": "Maryport_R12_03D_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        303.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 3
+    },
+    {
+      "blank_id": "04D",
+      "source_fcstd": "Sheet_04/Maryport_R12_04D_Tabs.FCStd",
+      "source_sha256": "8679d88cc897abea3911b5af223e324d05d3c34c278a9c2055c5c09db000dc42",
+      "collar_fcstd": "Maryport_R12_04D_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        303.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 3
+    },
+    {
+      "blank_id": "06D",
+      "source_fcstd": "Sheet_06/Maryport_R12_06D_Tabs.FCStd",
+      "source_sha256": "555d67ac6d737539803902bf621d48076e0d8a38b19ac6337de8fbcfd793f6e3",
+      "collar_fcstd": "Maryport_R12_06D_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        303.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 6
+    },
+    {
+      "blank_id": "07A",
+      "source_fcstd": "Sheet_07/Maryport_R12_07A_Tabs.FCStd",
+      "source_sha256": "308f51b6fb6f954f5ca8a684fb5697d07c23b252bdad7ef2911691670e1dfb5d",
+      "collar_fcstd": "Maryport_R12_07A_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        332.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 6
+    },
+    {
+      "blank_id": "08C",
+      "source_fcstd": "Sheet_08/Maryport_R12_08C_Tabs.FCStd",
+      "source_sha256": "dd057b452da6a86b1830daef8e85ffb051c6b3da38a95b747e767559a11b948a",
+      "collar_fcstd": "Maryport_R12_08C_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        304.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 3
+    },
+    {
+      "blank_id": "09C",
+      "source_fcstd": "Sheet_09/Maryport_R12_09C_Tabs.FCStd",
+      "source_sha256": "f2b719342c39849b1a697a51709f4aae2da7bdc42796d6e69a12a45e9ed748d4",
+      "collar_fcstd": "Maryport_R12_09C_Collar_Pilots.FCStd",
+      "park_xyz_mm": [
+        304.5,
+        5.0,
+        10.0
+      ],
+      "programmed_pilots": 3
+    }
+  ]
+}
