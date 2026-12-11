@@ -1,0 +1,2 @@
+# Preserve original reference artefact bytes on every platform.
+baselines/R12/references/** -text
