@@ -1,0 +1,441 @@
+{
+  "passed": true,
+  "freecad_version": "1.0.0",
+  "source_solid_sha256": "593ba4d089bff68d4e2089e32c42f0684438df5babfc6bff0be9489e1b7492ca",
+  "opening_manifest_sha256": "a1a3864530cdf258c17efca4cbf80413772d5710269357253a715aa3c857fe15",
+  "opening_count": 24,
+  "openings": [
+    {
+      "part_id": "01A-01",
+      "cad_object": "Module_C3BLowerFormer",
+      "opening_id": "01A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.000000000004
+      ],
+      "cad_hole_area_mm2": 345201.162247,
+      "cad_full_depth_witness_volume_mm3": 4142413.946968,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 2.6e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 0.914877,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2174.518449,
+        -15.7082604
+      ]
+    },
+    {
+      "part_id": "01B-01",
+      "cad_object": "Module_C1BLowerFormer",
+      "opening_id": "01B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000289
+      ],
+      "cad_hole_area_mm2": 430251.299827,
+      "cad_full_depth_witness_volume_mm3": 5163015.597941,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 90.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        3360.00976,
+        20.01
+      ]
+    },
+    {
+      "part_id": "02A-01",
+      "cad_object": "Module_C3BUpperFormer",
+      "opening_id": "02A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000337
+      ],
+      "cad_hole_area_mm2": 397384.812404,
+      "cad_full_depth_witness_volume_mm3": 4768617.748859,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 6e-07,
+      "cad_xy_to_blank_xy_rotation_deg": 0.914877,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2174.5184477,
+        -15.7082609
+      ]
+    },
+    {
+      "part_id": "02B-01",
+      "cad_object": "Module_C1BUpperFormer",
+      "opening_id": "02B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000225
+      ],
+      "cad_hole_area_mm2": 496738.469205,
+      "cad_full_depth_witness_volume_mm3": 5960861.630473,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0051236,
+      "cad_xy_to_blank_xy_rotation_deg": 90.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        3360.0097597,
+        20.01
+      ]
+    },
+    {
+      "part_id": "03A-01",
+      "cad_object": "Module_C1ALowerFormer",
+      "opening_id": "03A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1349.999999999994,
+        1362.0
+      ],
+      "cad_hole_area_mm2": 294611.714194,
+      "cad_full_depth_witness_volume_mm3": 3535340.570328,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 1.1e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 7.470708,
+      "cad_xy_to_blank_xy_translation_mm": [
+        386.5342243,
+        -1975.3816635
+      ]
+    },
+    {
+      "part_id": "03A-02",
+      "cad_object": "Module_C3ALowerFormer",
+      "opening_id": "03A-02-CENTRE",
+      "cad_slab_z_mm": [
+        1349.9999999999989,
+        1362.0
+      ],
+      "cad_hole_area_mm2": 110524.477711,
+      "cad_full_depth_witness_volume_mm3": 1326293.732532,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 1e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 90.914877,
+      "cad_xy_to_blank_xy_translation_mm": [
+        623.8822082,
+        -825.0807458
+      ]
+    },
+    {
+      "part_id": "03B-01",
+      "cad_object": "Frame_C4LowerFormer",
+      "opening_id": "03B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000073
+      ],
+      "cad_hole_area_mm2": 191306.929115,
+      "cad_full_depth_witness_volume_mm3": 2295683.149378,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 1.6e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 7.805432,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -1929.6139009,
+        -2618.4128026
+      ]
+    },
+    {
+      "part_id": "03B-11",
+      "cad_object": "Frame_S6UpperFormer",
+      "opening_id": "03B-11-CENTRE",
+      "cad_slab_z_mm": [
+        1437.9999999999993,
+        1450.0
+      ],
+      "cad_hole_area_mm2": 43956.5,
+      "cad_full_depth_witness_volume_mm3": 527478.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 90.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        3360.01,
+        -272.603
+      ]
+    },
+    {
+      "part_id": "04A-01",
+      "cad_object": "Module_C1AUpperFormer",
+      "opening_id": "04A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1437.9999999999943,
+        1450.0
+      ],
+      "cad_hole_area_mm2": 343503.426234,
+      "cad_full_depth_witness_volume_mm3": 4122041.114809,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 1.1e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 7.470708,
+      "cad_xy_to_blank_xy_translation_mm": [
+        386.534224,
+        -1975.3816637
+      ]
+    },
+    {
+      "part_id": "04A-02",
+      "cad_object": "Module_C3AUpperFormer",
+      "opening_id": "04A-02-CENTRE",
+      "cad_slab_z_mm": [
+        1437.9999999999827,
+        1450.0
+      ],
+      "cad_hole_area_mm2": 139202.201481,
+      "cad_full_depth_witness_volume_mm3": 1670426.417776,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 9e-07,
+      "cad_xy_to_blank_xy_rotation_deg": 90.914877,
+      "cad_xy_to_blank_xy_translation_mm": [
+        623.8822087,
+        -825.0807459
+      ]
+    },
+    {
+      "part_id": "04B-01",
+      "cad_object": "Frame_C4UpperFormer",
+      "opening_id": "04B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1437.9999999999977,
+        1450.0
+      ],
+      "cad_hole_area_mm2": 231162.999601,
+      "cad_full_depth_witness_volume_mm3": 2773955.995208,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 1.7e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 7.805432,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -1929.613901,
+        -2618.4128027
+      ]
+    },
+    {
+      "part_id": "05A-01",
+      "cad_object": "Module_C2ALowerFormer",
+      "opening_id": "05A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.000000000034
+      ],
+      "cad_hole_area_mm2": 242004.307,
+      "cad_full_depth_witness_volume_mm3": 2904051.684012,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 3.1e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 167.035257,
+      "cad_xy_to_blank_xy_translation_mm": [
+        797.0189722,
+        1308.1907562
+      ]
+    },
+    {
+      "part_id": "05A-02",
+      "cad_object": "Frame_S3LowerFormer",
+      "opening_id": "05A-02-CENTRE",
+      "cad_slab_z_mm": [
+        1349.9999999999998,
+        1362.0
+      ],
+      "cad_hole_area_mm2": 91518.0,
+      "cad_full_depth_witness_volume_mm3": 1098216.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -1314.99,
+        841.87
+      ]
+    },
+    {
+      "part_id": "06A-01",
+      "cad_object": "Module_C2AUpperFormer",
+      "opening_id": "06A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1437.9999999999895,
+        1450.0
+      ],
+      "cad_hole_area_mm2": 286067.922513,
+      "cad_full_depth_witness_volume_mm3": 3432815.070159,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 3.7e-06,
+      "cad_xy_to_blank_xy_rotation_deg": 167.035257,
+      "cad_xy_to_blank_xy_translation_mm": [
+        797.0189725,
+        1308.1907564
+      ]
+    },
+    {
+      "part_id": "06A-02",
+      "cad_object": "Frame_S3UpperFormer",
+      "opening_id": "06A-02-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.000000000001
+      ],
+      "cad_hole_area_mm2": 108846.0,
+      "cad_full_depth_witness_volume_mm3": 1306152.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -1314.99,
+        841.87
+      ]
+    },
+    {
+      "part_id": "06B-01",
+      "cad_object": "Frame_S1LowerFormer",
+      "opening_id": "06B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000016
+      ],
+      "cad_hole_area_mm2": 200333.050474,
+      "cad_full_depth_witness_volume_mm3": 2403996.605689,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 7e-07,
+      "cad_xy_to_blank_xy_rotation_deg": 179.999729,
+      "cad_xy_to_blank_xy_translation_mm": [
+        519.7578039,
+        2025.0098103
+      ]
+    },
+    {
+      "part_id": "06B-02",
+      "cad_object": "Frame_S1UpperFormer",
+      "opening_id": "06B-02-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000005
+      ],
+      "cad_hole_area_mm2": 232282.874095,
+      "cad_full_depth_witness_volume_mm3": 2787394.489136,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 6e-07,
+      "cad_xy_to_blank_xy_rotation_deg": 179.999729,
+      "cad_xy_to_blank_xy_translation_mm": [
+        519.7578039,
+        2701.0318101
+      ]
+    },
+    {
+      "part_id": "07A-06",
+      "cad_object": "Frame_S6LowerFormer",
+      "opening_id": "07A-06-CENTRE",
+      "cad_slab_z_mm": [
+        1349.999999999999,
+        1362.0
+      ],
+      "cad_hole_area_mm2": 36540.0,
+      "cad_full_depth_witness_volume_mm3": 438480.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -996.93,
+        -2193.97
+      ]
+    },
+    {
+      "part_id": "07B-01",
+      "cad_object": "Frame_S4LowerFormer",
+      "opening_id": "07B-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000005
+      ],
+      "cad_hole_area_mm2": 175668.0,
+      "cad_full_depth_witness_volume_mm3": 2108016.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2279.99,
+        -979.99
+      ]
+    },
+    {
+      "part_id": "07B-13",
+      "cad_object": "Frame_S4UpperFormer",
+      "opening_id": "07B-13-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000007
+      ],
+      "cad_hole_area_mm2": 205236.0,
+      "cad_full_depth_witness_volume_mm3": 2462832.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2279.99,
+        -303.97
+      ]
+    },
+    {
+      "part_id": "08A-01",
+      "cad_object": "Module_C2BLowerFormer",
+      "opening_id": "08A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000437
+      ],
+      "cad_hole_area_mm2": 526670.664789,
+      "cad_full_depth_witness_volume_mm3": 6320047.977493,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 90.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        654.633155,
+        20.01
+      ]
+    },
+    {
+      "part_id": "08D-01",
+      "cad_object": "Frame_S5LowerFormer",
+      "opening_id": "08D-01-CENTRE",
+      "cad_slab_z_mm": [
+        1350.0,
+        1362.0000000000005
+      ],
+      "cad_hole_area_mm2": 175668.0,
+      "cad_full_depth_witness_volume_mm3": 2108016.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2279.99,
+        -1649.99
+      ]
+    },
+    {
+      "part_id": "09A-01",
+      "cad_object": "Module_C2BUpperFormer",
+      "opening_id": "09A-01-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000302
+      ],
+      "cad_hole_area_mm2": 597349.308133,
+      "cad_full_depth_witness_volume_mm3": 7168191.697619,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 90.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        654.633155,
+        20.01
+      ]
+    },
+    {
+      "part_id": "09D-01",
+      "cad_object": "Frame_S5UpperFormer",
+      "opening_id": "09D-01-CENTRE",
+      "cad_slab_z_mm": [
+        1438.0,
+        1450.0000000000007
+      ],
+      "cad_hole_area_mm2": 205236.0,
+      "cad_full_depth_witness_volume_mm3": 2462832.0,
+      "witness_overlap_with_approved_solid_mm3": 0.0,
+      "mid_section_to_cad_max_boundary_difference_mm": 0.0,
+      "cad_xy_to_blank_xy_rotation_deg": 0.0,
+      "cad_xy_to_blank_xy_translation_mm": [
+        -2279.99,
+        -1649.99
+      ]
+    }
+  ]
+}

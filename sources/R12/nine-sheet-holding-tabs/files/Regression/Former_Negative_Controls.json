@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "previous_archive_sha256": "d6a57b982ce5d2ed9cd4df1562733241d5fe6f8f65c9848a111ca136b2e87791",
+  "expected_rejections": 17,
+  "observed_rejections_in_each_verifier": 17,
+  "previous_projects": [
+    {
+      "project": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+      "native_model_failure": "01A-01-CENTRE: native plywood solid fills 4121701.878 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 01A-01-CENTRE: approved 345201.2 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "bcdb3a154ba824244e3a9ab692cca3eb6d74fe7796445dfc62668c720b21101c"
+    },
+    {
+      "project": "Sheet_01/Maryport_R12_01B_Tabs.FCStd",
+      "native_model_failure": "01B-01-CENTRE: native plywood solid fills 5137200.520 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 01B-01-CENTRE: approved 430251.3 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "a4b804c9a9283d812ef7d873a1b88088a55cbc83ef593c890dd1f17333739347"
+    },
+    {
+      "project": "Sheet_02/Maryport_R12_02A_Tabs.FCStd",
+      "native_model_failure": "02A-01-CENTRE: native plywood solid fills 4744774.656 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 02A-01-CENTRE: approved 397384.8 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "d6c6a3888ae2cccd48c4e9f672f1396f4dbb13492f44e31d749224ba76763d37"
+    },
+    {
+      "project": "Sheet_02/Maryport_R12_02B_Tabs.FCStd",
+      "native_model_failure": "02B-01-CENTRE: native plywood solid fills 5931057.314 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 02B-01-CENTRE: approved 496738.5 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "74009f99c2ddb3e24694d04a7bfc49bd56829ab59347db72f1a38b25bf549054"
+    },
+    {
+      "project": "Sheet_03/Maryport_R12_03A_Tabs.FCStd",
+      "native_model_failure": "03A-01-CENTRE: native plywood solid fills 3517663.863 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 03A-01-CENTRE: approved 294611.7 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "0fda32ec43a292c98882d06e4908ca36f4c246f69cdcfdc4efe2194964c32b51"
+    },
+    {
+      "project": "Sheet_03/Maryport_R12_03B_Tabs.FCStd",
+      "native_model_failure": "03B-01-CENTRE: native plywood solid fills 2284204.728 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 03B-01-CENTRE: approved 191306.9 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "ab483d14d535f134eaff9b89e4b017eeb603a2951262a90d6fa6f6f4c78cf1b1"
+    },
+    {
+      "project": "Sheet_04/Maryport_R12_04A_Tabs.FCStd",
+      "native_model_failure": "04A-01-CENTRE: native plywood solid fills 4101430.912 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 04A-01-CENTRE: approved 343503.4 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "7b26ec625014ac91261cb10a8169760908ee9914359b77e1280e1388e819653d"
+    },
+    {
+      "project": "Sheet_04/Maryport_R12_04B_Tabs.FCStd",
+      "native_model_failure": "04B-01-CENTRE: native plywood solid fills 2760086.210 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 04B-01-CENTRE: approved 231163.0 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "52f6d516397835f7a0ed6302ca362cc1e3e6fc683a629e6e49677b9b11de9a74"
+    },
+    {
+      "project": "Sheet_05/Maryport_R12_05A_Tabs.FCStd",
+      "native_model_failure": "05A-01-CENTRE: native plywood solid fills 2889531.421 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 05A-01-CENTRE: approved 242004.3 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "122fc4d0247e2f2f00d98e197e7822835697fbb09f5c3ed35a77d4a40006f4e7"
+    },
+    {
+      "project": "Sheet_06/Maryport_R12_06A_Tabs.FCStd",
+      "native_model_failure": "06A-01-CENTRE: native plywood solid fills 3415650.998 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 06A-01-CENTRE: approved 286067.9 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "fd1c080717da5a688ecb90a9c1d2a17b004231723797e7a67cde2203b36d594b"
+    },
+    {
+      "project": "Sheet_06/Maryport_R12_06B_Tabs.FCStd",
+      "native_model_failure": "06B-01-CENTRE: native plywood solid fills 2391976.622 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 06B-01-CENTRE: approved 200333.1 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "d36dcaba0738e08e4764c582c4d61b0705c56902b6391afd4835a9eefa8bf922"
+    },
+    {
+      "project": "Sheet_07/Maryport_R12_07A_Tabs.FCStd",
+      "native_model_failure": "07A-06-CENTRE: native plywood solid fills 436287.600 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 07A-06-CENTRE: approved 36540.0 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "4e542b4676deeee0709ccbf95a3869baa3ef2384d32eea8f6efd090f70f944ae"
+    },
+    {
+      "project": "Sheet_07/Maryport_R12_07B_Tabs.FCStd",
+      "native_model_failure": "07B-01-CENTRE: native plywood solid fills 2097475.920 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 07B-01-CENTRE: approved 175668.0 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "aed56ff4f0fac5762790340dbc8904cabf7cdcf0acf87ef5faa719b04f97d275"
+    },
+    {
+      "project": "Sheet_08/Maryport_R12_08A_Tabs.FCStd",
+      "native_model_failure": "08A-01-CENTRE: native plywood solid fills 6288447.738 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 08A-01-CENTRE: approved 526670.7 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "efb53edd8ee1f1ad67591554641ee876a9fc6f24a3548779fbf33e99fefe7500"
+    },
+    {
+      "project": "Sheet_08/Maryport_R12_08D_Tabs.FCStd",
+      "native_model_failure": "08D-01-CENTRE: native plywood solid fills 2097475.920 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 08D-01-CENTRE: approved 175668.0 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "4d87738c9652a2dc5bd1a8708ccd97f85fcab1c51edc345a8ac5a8c4949718be"
+    },
+    {
+      "project": "Sheet_09/Maryport_R12_09A_Tabs.FCStd",
+      "native_model_failure": "09A-01-CENTRE: native plywood solid fills 7132350.739 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 09A-01-CENTRE: approved 597349.3 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "cdd20f4a8db593e55546192879deb68790afc56ee80172bf854a034c89546e72"
+    },
+    {
+      "project": "Sheet_09/Maryport_R12_09D_Tabs.FCStd",
+      "native_model_failure": "09D-01-CENTRE: native plywood solid fills 2450517.840 mm\u00b3 of the approved opening.",
+      "layered_toolpath_failure": "ValueError: 09D-01-CENTRE: approved 205236.0 mm\u00b2 through-opening has no active inside cut. Outside profiling leaves a filled centre.",
+      "previous_file_sha256": "c5b201256eda60fdd6703c6eee17ff5be2c74110a6d389e7edc8c88c72db8761"
+    }
+  ],
+  "deliberate_faults": {
+    "all_intentional_opening_failures_detected": true,
+    "approved_opening_plan_sha256": "a1a3864530cdf258c17efca4cbf80413772d5710269357253a715aa3c857fe15",
+    "saved_control_sha256": "942fd6d322d51456bd37844e369f956f3046f8b1a02476767f360c3fb6d4a626",
+    "cases": [
+      {
+        "fault": "shallow inner contour",
+        "expected_diagnostic": "full stock depth",
+        "path": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+        "sha256": "dcfddda80b252299bb52737c28711de09617fc39ecea5023df2db3648ee3a78b",
+        "passed": false,
+        "failure": "ValueError: 01A-01-CENTRE: internal cut needs three or more tabs and full stock depth."
+      },
+      {
+        "fault": "inner contour displaced 2 mm",
+        "expected_diagnostic": "approved wall remains",
+        "path": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+        "sha256": "c4f1faf61fba17d741525365cfb7eb3fb84476df820577da259a52afdfad935b",
+        "passed": false,
+        "failure": "ValueError: 01A-01-CENTRE: 3392.797 mm\u00b2 of approved wall remains at Z-0.06."
+      },
+      {
+        "fault": "inner bridge cut through",
+        "expected_diagnostic": "no waste bridge below",
+        "path": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+        "sha256": "b0d57f14c95cd3afeed83a134465f9f46e0a45f80542ac6a59f81a29cd5d8eb2",
+        "passed": false,
+        "failure": "ValueError: 01A-01-CENTRE: an inner tab obstructs the upper cut or has no waste bridge below."
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "approved_cut_plan_sha256": "53b0e2d5c67ba272461e4ac86d45a2069ed04629b6c9cd5ecd3f0288ee90d818",
+  "original_job": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+  "original_job_sha256": "2731aeb88552a585cad36e6ce05189c30159f2c15774fc18f9a7f7becb140d3c",
+  "rejected_faults": [
+    {
+      "fault": "One bore omitted with cutting operation and all model geometry present",
+      "rejected": true,
+      "diagnostic": "ApprovedBores001 clears only 0.00% of an approved bore at its floor."
+    },
+    {
+      "fault": "Bore bottoms 1 mm too shallow with all model geometry present",
+      "rejected": true,
+      "diagnostic": "ApprovedBores001 cutter or bore floor changed."
+    }
+  ]
+}

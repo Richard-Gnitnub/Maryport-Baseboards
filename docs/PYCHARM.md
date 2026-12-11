@@ -16,6 +16,9 @@ In PyCharm open the clone directory (`Maryport-Baseboards`) via File > Open. Sel
 | 02 Infrastructure tests | `.venv/bin/python scripts/project_checks.py test` |
 | 03 R12 reference integrity | `.venv/bin/python scripts/project_checks.py references` |
 | 04 Engineering release gate | `.venv/bin/python scripts/project_checks.py release` |
+| 05 R12 holding-tabs import integrity | `.venv/bin/python scripts/project_checks.py cam` |
+
+The current R12 holding-tabs package is already available under `sources/R12/nine-sheet-holding-tabs/files`. The `Sheet_01` to `Sheet_09` folders contain 32 FreeCAD CAM documents; `Trials` contains three more. See [the import record](HOLDING_TABS_IMPORT.md) for provenance and verification limits. Configuration 05 checks the original archive and extracted files; it does not run CAM simulation.
 
 Import the recovered ZIP from the previous delivery without altering originals:
 

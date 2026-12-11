@@ -2,6 +2,10 @@
 
 Private engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
+Current working version: **R12 Nine Sheets Holding Tabs**, imported from the owner's supplied Library archive on 11 December 2026. The package contains 32 sheet jobs and three trial FreeCAD documents. Open the files under [sources/R12/nine-sheet-holding-tabs/files](sources/R12/nine-sheet-holding-tabs/files).
+
+- [Current package and verification scope](docs/HOLDING_TABS_IMPORT.md)
+- [Holding-tabs source manifest](baselines/R12/holding_tabs_manifest.json)
 - [Project state](PROJECT_STATE.md)
 - [AI development governance](AGENTS.md)
 - [PyCharm setup](docs/PYCHARM.md)

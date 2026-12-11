@@ -1,0 +1,200 @@
+{
+  "check_completed": true,
+  "cam_proxy_expected_filled": true,
+  "opening_manifest_sha256": "a1a3864530cdf258c17efca4cbf80413772d5710269357253a715aa3c857fe15",
+  "opening_count": 24,
+  "results": [
+    {
+      "opening_id": "01A-01-CENTRE",
+      "project": "Sheet_01/Maryport_R12_01A_Tabs.FCStd",
+      "project_sha256": "bcdb3a154ba824244e3a9ab692cca3eb6d74fe7796445dfc62668c720b21101c",
+      "expected_centre_void_mm3": 4142413.947787,
+      "cam_proxy_material_in_centre_void_mm3": 4142413.947787,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "01B-01-CENTRE",
+      "project": "Sheet_01/Maryport_R12_01B_Tabs.FCStd",
+      "project_sha256": "a4b804c9a9283d812ef7d873a1b88088a55cbc83ef593c890dd1f17333739347",
+      "expected_centre_void_mm3": 5163015.597929,
+      "cam_proxy_material_in_centre_void_mm3": 5163015.597929,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "02A-01-CENTRE",
+      "project": "Sheet_02/Maryport_R12_02A_Tabs.FCStd",
+      "project_sha256": "d6c6a3888ae2cccd48c4e9f672f1396f4dbb13492f44e31d749224ba76763d37",
+      "expected_centre_void_mm3": 4768617.744624,
+      "cam_proxy_material_in_centre_void_mm3": 4768617.744624,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "02B-01-CENTRE",
+      "project": "Sheet_02/Maryport_R12_02B_Tabs.FCStd",
+      "project_sha256": "74009f99c2ddb3e24694d04a7bfc49bd56829ab59347db72f1a38b25bf549054",
+      "expected_centre_void_mm3": 5960861.622455,
+      "cam_proxy_material_in_centre_void_mm3": 5960861.622455,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "03A-01-CENTRE",
+      "project": "Sheet_03/Maryport_R12_03A_Tabs.FCStd",
+      "project_sha256": "0fda32ec43a292c98882d06e4908ca36f4c246f69cdcfdc4efe2194964c32b51",
+      "expected_centre_void_mm3": 3535340.565564,
+      "cam_proxy_material_in_centre_void_mm3": 3535340.565564,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "03A-02-CENTRE",
+      "project": "Sheet_03/Maryport_R12_03A_Tabs.FCStd",
+      "project_sha256": "0fda32ec43a292c98882d06e4908ca36f4c246f69cdcfdc4efe2194964c32b51",
+      "expected_centre_void_mm3": 1326293.730748,
+      "cam_proxy_material_in_centre_void_mm3": 1326293.730748,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "03B-01-CENTRE",
+      "project": "Sheet_03/Maryport_R12_03B_Tabs.FCStd",
+      "project_sha256": "ab483d14d535f134eaff9b89e4b017eeb603a2951262a90d6fa6f6f4c78cf1b1",
+      "expected_centre_void_mm3": 2295683.144202,
+      "cam_proxy_material_in_centre_void_mm3": 2295683.144202,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "03B-11-CENTRE",
+      "project": "Sheet_03/Maryport_R12_03B_Tabs.FCStd",
+      "project_sha256": "ab483d14d535f134eaff9b89e4b017eeb603a2951262a90d6fa6f6f4c78cf1b1",
+      "expected_centre_void_mm3": 527478.0,
+      "cam_proxy_material_in_centre_void_mm3": 527478.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "04A-01-CENTRE",
+      "project": "Sheet_04/Maryport_R12_04A_Tabs.FCStd",
+      "project_sha256": "7b26ec625014ac91261cb10a8169760908ee9914359b77e1280e1388e819653d",
+      "expected_centre_void_mm3": 4122041.117205,
+      "cam_proxy_material_in_centre_void_mm3": 4122041.117205,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "04A-02-CENTRE",
+      "project": "Sheet_04/Maryport_R12_04A_Tabs.FCStd",
+      "project_sha256": "7b26ec625014ac91261cb10a8169760908ee9914359b77e1280e1388e819653d",
+      "expected_centre_void_mm3": 1670426.418098,
+      "cam_proxy_material_in_centre_void_mm3": 1670426.418098,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "04B-01-CENTRE",
+      "project": "Sheet_04/Maryport_R12_04B_Tabs.FCStd",
+      "project_sha256": "52f6d516397835f7a0ed6302ca362cc1e3e6fc683a629e6e49677b9b11de9a74",
+      "expected_centre_void_mm3": 2773955.989659,
+      "cam_proxy_material_in_centre_void_mm3": 2773955.989659,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "05A-01-CENTRE",
+      "project": "Sheet_05/Maryport_R12_05A_Tabs.FCStd",
+      "project_sha256": "122fc4d0247e2f2f00d98e197e7822835697fbb09f5c3ed35a77d4a40006f4e7",
+      "expected_centre_void_mm3": 2904051.679621,
+      "cam_proxy_material_in_centre_void_mm3": 2904051.679621,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "05A-02-CENTRE",
+      "project": "Sheet_05/Maryport_R12_05A_Tabs.FCStd",
+      "project_sha256": "122fc4d0247e2f2f00d98e197e7822835697fbb09f5c3ed35a77d4a40006f4e7",
+      "expected_centre_void_mm3": 1098216.0,
+      "cam_proxy_material_in_centre_void_mm3": 1098216.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "06A-01-CENTRE",
+      "project": "Sheet_06/Maryport_R12_06A_Tabs.FCStd",
+      "project_sha256": "fd1c080717da5a688ecb90a9c1d2a17b004231723797e7a67cde2203b36d594b",
+      "expected_centre_void_mm3": 3432815.073586,
+      "cam_proxy_material_in_centre_void_mm3": 3432815.073586,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "06A-02-CENTRE",
+      "project": "Sheet_06/Maryport_R12_06A_Tabs.FCStd",
+      "project_sha256": "fd1c080717da5a688ecb90a9c1d2a17b004231723797e7a67cde2203b36d594b",
+      "expected_centre_void_mm3": 1306152.0,
+      "cam_proxy_material_in_centre_void_mm3": 1306152.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "06B-01-CENTRE",
+      "project": "Sheet_06/Maryport_R12_06B_Tabs.FCStd",
+      "project_sha256": "d36dcaba0738e08e4764c582c4d61b0705c56902b6391afd4835a9eefa8bf922",
+      "expected_centre_void_mm3": 2403996.60512,
+      "cam_proxy_material_in_centre_void_mm3": 2403996.60512,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "06B-02-CENTRE",
+      "project": "Sheet_06/Maryport_R12_06B_Tabs.FCStd",
+      "project_sha256": "d36dcaba0738e08e4764c582c4d61b0705c56902b6391afd4835a9eefa8bf922",
+      "expected_centre_void_mm3": 2787394.488415,
+      "cam_proxy_material_in_centre_void_mm3": 2787394.488415,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "07A-06-CENTRE",
+      "project": "Sheet_07/Maryport_R12_07A_Tabs.FCStd",
+      "project_sha256": "4e542b4676deeee0709ccbf95a3869baa3ef2384d32eea8f6efd090f70f944ae",
+      "expected_centre_void_mm3": 438480.0,
+      "cam_proxy_material_in_centre_void_mm3": 438480.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "07B-01-CENTRE",
+      "project": "Sheet_07/Maryport_R12_07B_Tabs.FCStd",
+      "project_sha256": "aed56ff4f0fac5762790340dbc8904cabf7cdcf0acf87ef5faa719b04f97d275",
+      "expected_centre_void_mm3": 2108016.0,
+      "cam_proxy_material_in_centre_void_mm3": 2108016.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "07B-13-CENTRE",
+      "project": "Sheet_07/Maryport_R12_07B_Tabs.FCStd",
+      "project_sha256": "aed56ff4f0fac5762790340dbc8904cabf7cdcf0acf87ef5faa719b04f97d275",
+      "expected_centre_void_mm3": 2462832.0,
+      "cam_proxy_material_in_centre_void_mm3": 2462832.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "08A-01-CENTRE",
+      "project": "Sheet_08/Maryport_R12_08A_Tabs.FCStd",
+      "project_sha256": "efb53edd8ee1f1ad67591554641ee876a9fc6f24a3548779fbf33e99fefe7500",
+      "expected_centre_void_mm3": 6320047.97747,
+      "cam_proxy_material_in_centre_void_mm3": 6320047.97747,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "08D-01-CENTRE",
+      "project": "Sheet_08/Maryport_R12_08D_Tabs.FCStd",
+      "project_sha256": "4d87738c9652a2dc5bd1a8708ccd97f85fcab1c51edc345a8ac5a8c4949718be",
+      "expected_centre_void_mm3": 2108016.0,
+      "cam_proxy_material_in_centre_void_mm3": 2108016.0,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "09A-01-CENTRE",
+      "project": "Sheet_09/Maryport_R12_09A_Tabs.FCStd",
+      "project_sha256": "cdd20f4a8db593e55546192879deb68790afc56ee80172bf854a034c89546e72",
+      "expected_centre_void_mm3": 7168191.697601,
+      "cam_proxy_material_in_centre_void_mm3": 7168191.697601,
+      "filled_fraction": 1.0
+    },
+    {
+      "opening_id": "09D-01-CENTRE",
+      "project": "Sheet_09/Maryport_R12_09D_Tabs.FCStd",
+      "project_sha256": "c5b201256eda60fdd6703c6eee17ff5be2c74110a6d389e7edc8c88c72db8761",
+      "expected_centre_void_mm3": 2462832.0,
+      "cam_proxy_material_in_centre_void_mm3": 2462832.0,
+      "filled_fraction": 1.0
+    }
+  ]
+}
