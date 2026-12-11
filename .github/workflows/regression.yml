@@ -1,0 +1,67 @@
+name: Maryport regression
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: maryport-regression
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test project checks and verify R12 sources
+        run: |
+          python scripts/project_checks.py test
+          python scripts/project_checks.py cam
+      - name: Install GEOS 3.14 and verify FreeCAD 1.0.0
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libgeos-dev
+          dpkg-query --show libgeos-c1t64
+
+          tool_dir="$RUNNER_TEMP/freecad"
+          mkdir -p "$tool_dir"
+          cd "$tool_dir"
+          curl --fail --location --retry 3 --silent --show-error --output freecad.AppImage \
+            https://github.com/FreeCAD/FreeCAD/releases/download/1.0.0/FreeCAD_1.0.0-conda-Linux-x86_64-py311.AppImage
+          echo '4b1c53e7f444a7897875064e059be84c0ebb8848dd58bc034dcdd1ccc407dbc7  freecad.AppImage' | sha256sum --check -
+          chmod +x freecad.AppImage
+          ./freecad.AppImage --appimage-extract > "$tool_dir/extract.log"
+          printf '#!/bin/sh\nexec "%s" freecadcmd "$@"\n' "$tool_dir/squashfs-root/AppRun" > "$tool_dir/freecadcmd"
+          chmod +x "$tool_dir/freecadcmd"
+          printf 'FREECAD_CMD=%s\n' "$tool_dir/freecadcmd" >> "$GITHUB_ENV"
+      - name: Replay all R12 CAM jobs and verify the saved models
+        shell: bash
+        run: |
+          results="$RUNNER_TEMP/maryport-regression"
+          mkdir -p "$results"
+          bash sources/R12/nine-sheet-holding-tabs/files/Regression/run_maryport_cam_regression.sh \
+            "$results" 2>&1 | tee "$results/replay.log"
+      - name: Retain regression evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maryport-regression-report
+          path: ${{ runner.temp }}/maryport-regression/
+          if-no-files-found: ignore
+          retention-days: 14
