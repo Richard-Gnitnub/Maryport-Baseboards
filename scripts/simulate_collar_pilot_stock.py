@@ -91,6 +91,8 @@ def sweep(stock, source_shape, x, y, tip_z, radius, angle, entry_z, context):
 
 def replay_blank(entry, rows, fixture):
     blank = entry['blank_id']
+    require(entry['collar_fcstd'] == f'Maryport_R12_{blank}_Collar_Pilots.FCStd',
+            f'{blank}: sequence points at a different collar job than the coverage check')
     source_path = SOURCE / entry['source_fcstd']
     preview_path = JOBS / entry['collar_fcstd']
     require(entry['source_fcstd'] == fixture['path'] and sha256(source_path) ==
