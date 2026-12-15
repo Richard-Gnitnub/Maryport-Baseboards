@@ -1,0 +1,106 @@
+name: Maryport digital replay
+description: Check the event base and run one isolated stage of the full regression.
+inputs:
+  stage:
+    description: Name of the regression stage
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.12'
+    - name: Compare to the integration base before running project code
+      shell: bash
+      run: |
+        set -euo pipefail
+        [[ "$BASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        git diff --exit-code --no-ext-diff --no-textconv --no-renames --diff-filter=MDT \
+          "$BASE_COMMIT" HEAD -- baselines sources tests requirements/requirements.json .github/CODEOWNERS
+        git show "$BASE_COMMIT:scripts/engineering_integrity.py" | python3 -I - --base "$BASE_COMMIT"
+    - name: Install GEOS and pinned FreeCAD runtimes
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -q
+        sudo apt-get install -y --no-install-recommends libgeos-dev
+        dpkg-query --show libgeos-c1t64
+        bash scripts/install_assembly_runtime.sh "$RUNNER_TEMP/runtime"
+        tool_dir="$RUNNER_TEMP/freecad"
+        mkdir -p "$tool_dir"
+        cd "$tool_dir"
+        curl --fail --location --retry 3 --silent --show-error --output freecad.AppImage \
+          https://github.com/FreeCAD/FreeCAD/releases/download/1.0.0/FreeCAD_1.0.0-conda-Linux-x86_64-py311.AppImage
+        echo '4b1c53e7f444a7897875064e059be84c0ebb8848dd58bc034dcdd1ccc407dbc7  freecad.AppImage' | sha256sum --check -
+        chmod +x freecad.AppImage
+        ./freecad.AppImage --appimage-extract > "$tool_dir/extract.log"
+        printf '#!/bin/sh\nexec "%s" freecadcmd "$@"\n' "$tool_dir/squashfs-root/AppRun" > "$tool_dir/freecadcmd"
+        chmod +x "$tool_dir/freecadcmd"
+        printf 'FREECAD_CMD=%s\n' "$tool_dir/freecadcmd" >> "$GITHUB_ENV"
+
+    - name: Fetch verified R13 and R14 jobs
+      if: startsWith(inputs.stage, 'formers-') || inputs.stage == 'finishing'
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: replay-${{ github.run_attempt }}-parents
+        path: ${{ runner.temp }}/inbox/parents
+    - name: Fetch R15 and S1 parts
+      if: inputs.stage == 'finishing'
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: replay-${{ github.run_attempt }}-parts
+        path: ${{ runner.temp }}/inbox/parts
+    - name: Fetch every worker from this attempt
+      if: inputs.stage == 'verify'
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        pattern: replay-${{ github.run_attempt }}-*
+        path: ${{ runner.temp }}/downloads
+        merge-multiple: false
+    - name: Run digital checks
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_WORKSPACE"
+        if [[ "$STAGE" == verify ]]; then
+          mkdir "$RUNNER_TEMP/inbox"
+          for path in "$RUNNER_TEMP"/downloads/replay-"$GITHUB_RUN_ATTEMPT"-*; do
+            mv -- "$path" "$RUNNER_TEMP/inbox/${path##*/replay-$GITHUB_RUN_ATTEMPT-}"
+          done
+        fi
+        python3 -B scripts/parallel_ci.py "$STAGE" "$BASE_COMMIT" "$RUNNER_TEMP" "$RUNNER_TEMP/runtime" |
+          tee "$RUNNER_TEMP/transcript.log" | python3 -B scripts/digital_ci.py
+        if [[ "$STAGE" == verify ]]; then
+          python3 -B scripts/digital_ci.py "$RUNNER_TEMP/results/verification.json" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+        fi
+    - name: Transfer stage evidence
+      if: success() && inputs.stage != 'verify'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: replay-${{ github.run_attempt }}-${{ inputs.stage }}
+        path: ${{ runner.temp }}/outbox/
+        include-hidden-files: true
+        if-no-files-found: error
+        retention-days: 2
+    - name: Retain complete regression evidence
+      if: success() && inputs.stage == 'verify'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: maryport-regression-report
+        path: ${{ runner.temp }}/results/
+        include-hidden-files: true
+        if-no-files-found: error
+        retention-days: 14
+    - name: Retain partial results on failure
+      if: failure() || cancelled()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: partial-${{ github.run_attempt }}-${{ inputs.stage }}
+        path: |
+          ${{ runner.temp }}/results/
+          ${{ runner.temp }}/transcript.log
+        if-no-files-found: warn
+        retention-days: 14

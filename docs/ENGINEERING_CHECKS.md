@@ -4,9 +4,27 @@ The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at
 
 ## What the GitHub check means
 
-Only digital regression gates the pull request. GitHub waits for the test suite, CAD and CAM replay, digital negative controls and exact-commit evidence. The 90-minute job limit includes the twelve corner formers and the complete saved and recomputed CAM replay. No workshop action, inspection or physical sign-off is requested by CI. The progress log names each stage and shows elapsed time. The summary requires a successful replay and matching checkout. A failure still fails the pipeline.
+GitHub requires one check named `maryport-regression`. It runs even when a dependency fails or is skipped. It needs every worker to succeed and the same full evidence verification used locally. Workshop trials and manufacturing approval remain separate. Passing the digital checks never authorises cutting.
 
-Read digital-replay.log in the Actions artifact for unedited standard output including older release notices. The live view separates those notices from the job result. Physical checks remain in the manufacturing record. Passing CI never authorises cutting.
+## Parallel replay
+
+[PR #13](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49647061304) took 76 min 14 s on GitHub. The R14 jobs finished after 25 min 51 s of replay. The corner checks started at 49 min 57 s and finished at 75 min 19 s. Only the wall jobs need the three replacement S1 cheek sheets. The [workflow](../.github/workflows/regression.yml) now starts each group as soon as its inputs are available.
+
+| Group | Inputs | Work |
+|---|---|---|
+| Retained inputs | Event base and tested checkout | Run both integrity checks, CAM import, all unit tests and profile controls. |
+| Reference | Passed inputs | Replay the R12 assembly, original jobs and collar pilot stock. |
+| Parents | Passed inputs | Run R13 and the R14 assembly in parallel, then verify R14 CAM against R13. |
+| Parts | Passed inputs | Build R15 and check S1 independently. Recompute 06B. |
+| Diamonds | Passed inputs | Reproduce all 45 crossing trials. |
+| Corners | Passed inputs | Verify the whole assembly and 21 web and cheek jobs in isolated processes. |
+| Three former groups | Parents | Recompute ten blanks and twelve seat setups. Keep each seat with its blank. |
+| Finishing | Parents and parts | Reconcile R15. Reproduce the 06B defect. Run S1 finishing, flush CAD, drawing and CAM, then the four walls and two supports. |
+| Required check | All ten successful worker artifacts | Reassemble the former jobs in their original order, verify the complete handoff and run the full evidence verifier. |
+
+The [shared action](../.github/actions/replay/action.yml) checks the base before running project code on each runner. The [stage runner](../scripts/parallel_ci.py) checks the exact commit, event base, run ID, attempt, Python, GEOS and pinned runtime digests. Each [manifest](../scripts/parallel_evidence.py) covers only new files. A worker cannot replace inherited evidence. Extra, missing, changed, linked or overlapping files fail the check. Use **Re-run all jobs** for a fresh attempt. A partial rerun cannot use another attempt's outputs.
+
+Open `maryport-regression-report` for the full result. Inspect `verification.json` for report hashes and `parallel/summary.json` for individual stage times. These overlap and exclude provisioning and file transfer. Use the GitHub elapsed time to compare workflows. The per-stage logs preserve raw output, including workshop notices. `digital-replay.log` concatenates those logs in stage order. Failed workers retain their partial results separately.
 
 ## Recover context
 
@@ -39,11 +57,11 @@ The [S1 finishing check](S1_FINISHING.md) follows both replays. Require the two 
 
 ## Diamond placement
 
-The [placement assessment](DIAMOND_PLACEMENT.md) runs alongside the R14 sheet replay after both earlier assembly workers exit. It checks the entire stock register, compares existing R15 sites with reconstructed joints, then tries each remaining location independently. The standalone command and the full workflow use the same worker. Inspect Diamonds/Coverage.csv for each decision. Use Coverage.json for the measured distances, control results and native trial identities. The final verifier reconciles every row, rechecks the R14 bore register and R15 limits, and hashes each saved trial on the exact commit. The existing master and CAM stay unchanged.
+The [placement assessment](DIAMOND_PLACEMENT.md) runs independently in CI. The local script starts it alongside the R14 sheet replay after both earlier assembly workers exit. It checks the entire stock register, compares existing R15 sites with reconstructed joints, then tries each remaining location independently. The standalone command and the full workflow use the same worker. Inspect Diamonds/Coverage.csv for each decision. Use Coverage.json for the measured distances, control results and native trial identities. The final verifier reconciles every row, rechecks the R14 bore register and R15 limits, and hashes each saved trial on the exact commit. The existing master and CAM stay unchanged.
 
 ## R15 internal reinforcement candidate
 
-The full workflow below runs [R15](R15_INTERNAL_GUSSETS.md) after the R12 assembly stage. It rebuilds from pinned R14, checks the saved assembly and measures the three joints independently. Inspect R15/assembly.json and Fixings.csv, then the [plate](R15_PLATE_CAM.md) and [web](R15_WEB_CAM.md) folders. The final step reconciles every fixing with saved CAM coordinates and matches six input webs to the retained sheet jobs in R14/cam. R15/sequence.json records these handoffs. The root verifier checks report and job hashes against R15/verified.json. Missing evidence fails the run. The procedure preserves all earlier checks and manufacturing holds.
+The local script runs [R15](R15_INTERNAL_GUSSETS.md) after the R12 assembly stage. CI starts R15 after the input checks. It rebuilds from pinned R14, checks the saved assembly and measures the three joints independently. Inspect R15/assembly.json and Fixings.csv, then the [plate](R15_PLATE_CAM.md) and [web](R15_WEB_CAM.md) folders. The final step reconciles every fixing with saved CAM coordinates and matches six input webs to the retained sheet jobs in R14/cam. R15/sequence.json records these handoffs. The root verifier checks report and job hashes against R15/verified.json. Missing evidence fails the run. The procedure preserves all earlier checks and manufacturing holds.
 
 ## R14 wiring candidate
 
@@ -57,7 +75,7 @@ Run the full workflow below. It retains R12 and adds the [R13 construction, nati
 
 ## Reproduce the complete workflow
 
-Use a clean committed checkout, the intended integration base, Python 3.12, GEOS 3.14 and a verified FreeCAD 1.0.0 command-line launcher for CAM. See [the workflow](../.github/workflows/regression.yml) for its checksum and installation. The [whole assembly](ASSEMBLY_REGRESSION.md) requires a separate FreeCAD 1.1.4 runtime.
+Use a clean committed checkout, the intended integration base, Python 3.12, GEOS 3.14 and a verified FreeCAD 1.0.0 command-line launcher for CAM. See [the shared action](../.github/actions/replay/action.yml) for its checksum and installation. The [whole assembly](ASSEMBLY_REGRESSION.md) requires a separate FreeCAD 1.1.4 runtime.
 
 ```bash
 base=$(git rev-parse origin/main)

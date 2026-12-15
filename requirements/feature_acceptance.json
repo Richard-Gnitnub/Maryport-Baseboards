@@ -874,6 +874,49 @@
     }
   },
   {
+    "id": "PARALLEL-CI",
+    "requirement": "MP-REL-002",
+    "description": "Require all independent digital checks, propagate failures and reject a missing stage before publishing the complete result.",
+    "paths": [
+      ".github/workflows/regression.yml",
+      ".github/actions/replay/action.yml",
+      "scripts/parallel_ci.py",
+      "scripts/replay_stage.py"
+    ],
+    "tests": {
+      "present": "test_parallel_ci.GateTests.test_present",
+      "missing": "test_parallel_ci.GateTests.test_missing",
+      "corrupt": "test_parallel_ci.GateTests.test_corrupt"
+    }
+  },
+  {
+    "id": "PARALLEL-EVIDENCE",
+    "requirement": "MP-REL-002",
+    "description": "Reconcile unique, intact output files for the same event base, commit, run, attempt and toolchain before consuming them.",
+    "paths": [
+      "scripts/parallel_evidence.py"
+    ],
+    "tests": {
+      "present": "test_parallel_evidence.EvidenceTests.test_present",
+      "missing": "test_parallel_evidence.EvidenceTests.test_missing",
+      "corrupt": "test_parallel_evidence.EvidenceTests.test_corrupt"
+    }
+  },
+  {
+    "id": "PARALLEL-FORMERS",
+    "requirement": "MP-REL-002",
+    "description": "Reassemble the ten verified former blanks and twelve seat setups in the original order, preserving all parent sheet identities and motion checks.",
+    "paths": [
+      "scripts/curves/former.py",
+      "scripts/run_curves.py"
+    ],
+    "tests": {
+      "present": "test_parallel_curves.FormerGroups.test_present",
+      "missing": "test_parallel_curves.FormerGroups.test_missing",
+      "corrupt": "test_parallel_curves.FormerGroups.test_corrupt"
+    }
+  },
+  {
     "id": "WEB07-DRAWING-DIMENSIONS",
     "requirement": "MP-GEO-002",
     "description": "Check the drawn fingers, positions of both pilots, section geometry, half-laps, stock deficits and C3B setback warning against the retained sections and the separately specified drawing options. No geometry approval.",

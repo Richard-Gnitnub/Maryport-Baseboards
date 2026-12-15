@@ -54,6 +54,12 @@ The owner selected C1A Web 07 as the curved end standard and requested SVG revie
 
 C1B 03 proposes a shorter 26 mm upper pitch to retain riser 10. C1B 09 and C3B 02 need replacement stock. A proposed 2 mm C3B axial trim fails the retained digital setback check at 3.083717 mm. The original tip remains an option. Six other single ends still need individual solutions. Integration awaits drawing review. No CAD, CAM, viewer, accepted test, reference or tolerance changed. Full replay of a revised layout and physical tests are NOT RUN. Manufacturing remains BLOCKED.
 
+## Parallel digital checks
+
+[PR #13](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/13) merged at `ef07b131afd87f3b6135652a1a6e33f9e77b086a`. Its tree matches head `e25b1e6ced734951a0a252bf26ff586f3662d58d`. The [previous check](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49647061304) took 76 min 14 s. All 274 tests, the retained input checks and the CAM archive check passed on the merged base.
+
+The owner requested a separate CI branch. The [parallel replay](docs/ENGINEERING_CHECKS.md#parallel-replay) changes scheduling and evidence transfer only. The 22 new tests cover worker results, evidence integrity and former sheet reconciliation. All 296 tests passed during development. Compare `verification.json` and `parallel/summary.json` from the exact candidate with a full local replay before accepting a timing or coverage claim. Existing geometry and CAM references remain unchanged. Physical validation is NOT RUN and manufacturing remains BLOCKED.
+
 ## All curved perimeters
 
 [PR #12](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/12) merged at `5eec1bfe527984f0fd175ee16fd7cabebb0c392d` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49627021428) on `8e93f9a3fa4f03eea91779f427330911f5f831b2`. The trees match. The base integrity, CAM archive, collar checks and 225 unit tests passed before editing the model.
