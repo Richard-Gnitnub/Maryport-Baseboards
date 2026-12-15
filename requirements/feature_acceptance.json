@@ -162,5 +162,110 @@
       "missing": "test_r13_sequence.SequenceTests.test_missing",
       "corrupt": "test_r13_sequence.SequenceTests.test_corrupt"
     }
+  },
+  {
+    "id": "R14-ROUTES",
+    "requirement": "MP-GEO-003",
+    "description": "Gauge both continuous wiring runs, the doorway jog, 12 module links and all 11 mating interfaces.",
+    "paths": [
+      "sources/R14/Maryport_R14_Wiring_Review.FCStd",
+      "scripts/r14/plan.py",
+      "scripts/r14/geometry.py",
+      "scripts/r14/native.py",
+      "scripts/r14/acceptance.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_wiring.WiringTests.test_routes_present",
+      "missing": "test_r14_wiring.WiringTests.test_routes_missing",
+      "corrupt": "test_r14_wiring.WiringTests.test_routes_corrupt"
+    }
+  },
+  {
+    "id": "R14-CORNERS",
+    "requirement": "MP-GEO-003",
+    "description": "Relocate C1 and C2 cheek pairs together on the measured adjacent web axes.",
+    "paths": [
+      "sources/R14/Maryport_R14_Wiring_Review.FCStd",
+      "scripts/r14/plan.py",
+      "scripts/r14/geometry.py",
+      "scripts/r14/native.py",
+      "scripts/r14/acceptance.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_wiring.WiringTests.test_corners_present",
+      "missing": "test_r14_wiring.WiringTests.test_corners_missing",
+      "corrupt": "test_r14_wiring.WiringTests.test_corners_corrupt"
+    }
+  },
+  {
+    "id": "R14-SKEW",
+    "requirement": "MP-GEO-003",
+    "description": "Keep the C3 global passage with four separate face-normal 30.4 mm bores on the skew cheeks.",
+    "paths": [
+      "sources/R14/Maryport_R14_Wiring_Review.FCStd",
+      "scripts/r14/plan.py",
+      "scripts/r14/geometry.py",
+      "scripts/r14/native.py",
+      "scripts/r14/acceptance.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_wiring.WiringTests.test_skew_present",
+      "missing": "test_r14_wiring.WiringTests.test_skew_missing",
+      "corrupt": "test_r14_wiring.WiringTests.test_skew_corrupt"
+    }
+  },
+  {
+    "id": "R14-WEB-LINES",
+    "requirement": "MP-GEO-003",
+    "description": "Add 19 Y-web openings and eight paired panel openings with continuous access and east bypasses.",
+    "paths": [
+      "sources/R14/Maryport_R14_Wiring_Review.FCStd",
+      "scripts/r14/plan.py",
+      "scripts/r14/geometry.py",
+      "scripts/r14/native.py",
+      "scripts/r14/acceptance.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_wiring.WiringTests.test_webs_present",
+      "missing": "test_r14_wiring.WiringTests.test_webs_missing",
+      "corrupt": "test_r14_wiring.WiringTests.test_webs_corrupt"
+    }
+  },
+  {
+    "id": "R14-SECTIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Measure the full-width web sections at 33 new openings, including Web006 steps.",
+    "paths": [
+      "sources/R14/Maryport_R14_Wiring_Review.FCStd",
+      "scripts/r14/plan.py",
+      "scripts/r14/geometry.py",
+      "scripts/r14/native.py",
+      "scripts/r14/acceptance.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_wiring.SectionTests.test_present",
+      "missing": "test_r14_wiring.SectionTests.test_missing",
+      "corrupt": "test_r14_wiring.SectionTests.test_corrupt"
+    }
+  },
+  {
+    "id": "R14-POCKETS",
+    "requirement": "MP-CAM-002",
+    "description": "Verify the R14 stock-space operations, saved and recomputed paths, bore sweeps and unchanged handoffs.",
+    "paths": [
+      "scripts/r14/cam.py",
+      "scripts/r14/cam_native.py",
+      "scripts/run_r14.py"
+    ],
+    "tests": {
+      "present": "test_r14_cam.CamTests.test_present",
+      "missing": "test_r14_cam.CamTests.test_missing",
+      "corrupt": "test_r14_cam.CamTests.test_corrupt"
+    }
   }
 ]

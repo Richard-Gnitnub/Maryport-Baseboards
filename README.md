@@ -2,6 +2,8 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
+**R14 wiring review** · [Open the complete FreeCAD model](sources/R14/Maryport_R14_Wiring_Review.FCStd) · [Inspect the layout and checks](docs/R14_WIRING.md) · [Find the CAM sheets](docs/R14_CAM.md) · [Compare reinforcing stars](docs/R14_REINFORCEMENT.md). Manufacturing remains blocked.
+
 **R13 corrective review** · [Open the whole FreeCAD assembly](sources/R13/Maryport_R13_Corrective_Review.FCStd) · [Review the changes and release holds](docs/R13_CORRECTIVE_REVIEW.md). The review candidate has separate geometry and CAM previews. Manufacturing remains blocked.
 
 The retained working package is **R12 Nine Sheets Holding Tabs**, imported from the owner's supplied Library archive on 11 December 2026. The package contains 32 sheet jobs and three trial FreeCAD documents. Open the files under [sources/R12/nine-sheet-holding-tabs/files](sources/R12/nine-sheet-holding-tabs/files).

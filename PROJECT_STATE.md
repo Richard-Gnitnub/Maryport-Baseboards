@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## R14 wiring candidate
+
+The owner requested [R14](docs/R14_WIRING.md) after the [R13 merge](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/7) at `3218a52f3be81f74b1c9a915aa347a62fcc7b49a`. Its [post-merge replay](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49522404590) passed. R14 has separate source bytes with SHA-256 `6a953c3b63b36b4e1e850ac7c26c87ab4fb4ff949af549c4e1674649a6979e19`. Retain R12 and R13 unchanged.
+
+The review proposes 96 retained, 12 relocated and 41 new wiring holes. Check [C3 and the stepped webs](docs/R14_CLEARANCES.md) before approving any design change. The [star investigation](docs/R14_REINFORCEMENT.md) recommends an underside trial at S1 only. The [17 replacement CAM jobs](docs/R14_CAM.md) and measured schedule are generated in the regression artifact. Check its root verification.json against the exact commit and event base. The 107-case local suite and native development checks passed. Exact integration results are recorded by the workflow. Physical tests remain outstanding. **Manufacturing remains BLOCKED.**
+
 ## R13 corrective candidate
 
 The owner requested correction of the FreeCAD review findings on main at `091622e4febfaab5fce6092aef85879262efe652`. [R13](docs/R13_CORRECTIVE_REVIEW.md) is a separate review candidate. It preserves all original inputs and adds a reproducible complete assembly, sheet and relief previews, permanent fault controls and a register of unresolved work. The [native assembly](sources/R13/Maryport_R13_Corrective_Review.FCStd) has SHA-256 `2f8ab3053abcf559c66b1fdd3eadde39554abf76a72d05a8747f3c66a1f14283`.
