@@ -1,6 +1,12 @@
 # Project state · 15 December 2026
 
-## C2 web clearance · positions for review
+## C2A Web 08 · parallel clearance for review
+
+The owner specified 40 mm minimum and 50 mm target for parallel webs only. The [revised plans](docs/c2-parallel/C2A-Web08-parallel.svg) supersede the two-move trial below. Only C2A Web 08 moves, up 35.12 mm to give 50 mm clear. The proposed web shortens 21.47 mm for a 2 mm tip setback. C2B Web 03 stays in place with an 18.36 mm corner gap. Both C2A shoulders need adaptation at integration.
+
+The pre-edit suite passed 322 cases. Three new tests cover the [position study](docs/c2-parallel/README.md), loss and geometric drift. Exact-commit results accompany the drawing. CAD, viewer and CAM remain unchanged. Revised assembly fit, simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+
+## C2 web clearance · superseded two-move trial
 
 The owner agreed 40 mm minimum and 50 mm target clearance from mating cheeks. The [matched plan views](docs/c2-clearance/C2-web-clearance.svg) compare C2A Web 08 and C2B Web 03 at Web 07 commit `1d5e5c12efc9376e290dd06d07bfe1256a75db65` with [two proposed moves](docs/c2-clearance/README.md). Each proposed tip is 2.00 mm inside both former curves. All four rear sockets require wider lands at the existing pitches. Current webs remain at their original positions pending review.
 

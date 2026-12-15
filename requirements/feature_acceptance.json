@@ -1133,5 +1133,22 @@
       "missing": "test_c2_cheek_clearance.C2Positions.test_missing",
       "corrupt": "test_c2_cheek_clearance.C2Positions.test_corrupt"
     }
+  },
+  {
+    "id": "C2-PARALLEL-WEB08",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the 40 mm minimum and 50 mm target to parallel webs only in the C2 drawing. Shift C2A Web 08 alone. Retain C2B Web 03 with its unchanged corner gap, both cheeks and the glue edge.",
+    "paths": [
+      "docs/c2-parallel/C2A-Web08-parallel.json",
+      "docs/c2-parallel/C2A-Web08-parallel.png",
+      "docs/c2-parallel/C2A-Web08-parallel.svg",
+      "docs/c2-parallel/README.md",
+      "docs/c2-parallel/draw.cjs"
+    ],
+    "tests": {
+      "present": "test_c2_parallel.ParallelClearance.test_present",
+      "missing": "test_c2_parallel.ParallelClearance.test_missing",
+      "corrupt": "test_c2_parallel.ParallelClearance.test_corrupt"
+    }
   }
 ]
