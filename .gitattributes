@@ -16,3 +16,4 @@ sources/R15/*.FCStd -text
 # Isolated S1 design trial and its FreeCAD views.
 sources/S1/*.FCStd -text
 docs/s1/*.png -text
+sources/S1/CAM/*.FCStd -text

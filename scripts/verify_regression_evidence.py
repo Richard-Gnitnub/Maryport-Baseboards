@@ -79,6 +79,8 @@ def verify(results):
     historical = report('S1/Historical06B.json')
     require(historical == audit(results/'R13/profiles/Sheet_06/Maryport_R13_06B_Tabs.FCStd'),
             'S1 historical socket evidence changed')
+    from run_s1_cam import validate as verify_sheet
+    files.update({'Sheet06B/'+k: v for k, v in verify_sheet(results/'Sheet06B', commit).items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

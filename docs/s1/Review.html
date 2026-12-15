@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--rule);border-bottom:0;padding:1.1rem 0 0;color
 <header><span>Maryport &nbsp; / &nbsp; S1 &nbsp; / &nbsp; FreeCAD</span><span>Design review only</span></header>
 <div class="heading">
 <div><h1>One curved perimeter</h1><p>Two ways to widen the strip where the webs meet it. The facing curve stays continuous.</p></div>
-<div class="open"><a href="../../sources/S1/S1_Perimeter.FCStd" download>S1 in FreeCAD ↓</a><a href="../../sources/S1/S1_Assembly.FCStd" download>Full assembly ↓</a></div>
+<div class="open"><a href="#exploded">Exploded views</a><a href="../../sources/S1/S1_Perimeter.FCStd" download>S1 in FreeCAD ↓</a><a href="../../sources/S1/S1_Assembly.FCStd" download>Full assembly ↓</a></div>
 </div>
 <div class="row">
 <figure class="viewer">
@@ -91,14 +91,24 @@ footer{border-top:1px solid var(--rule);border-bottom:0;padding:1.1rem 0 0;color
 <div class="detail">
 <section><h3>Four joints passed</h3><p>All eight fingers finish flush. All four pilots align. The checks rejected a missing joint, a restored web tip and a pilot displaced by 1 mm.</p><a href="../S1_PERIMETER.md#trial-dimensions-and-checks">Joint measurements</a></section>
 <section><h3>No new overlaps</h3><p>Four parts changed. The other 337 physical parts match R15. Checks covered 1,358 affected pairs, 149 wiring openings and 23 routes.</p><a href="../S1_PERIMETER.md#assembly-comparison">Assembly checks</a></section>
-<section><h3>Machining on hold</h3><p>The earlier 06B paths miss the four original slots. The new contours, slots and fixings still need CAM and simulation after design approval.</p><a href="#slots">See the four missing cuts</a></section>
+<section><h3>Eight slots covered</h3><p>The repaired S1 job clears all eight slots. The original job has a separate four-slot repair. Manufacturing remains on hold.</p><a href="#cuts">See the corrected paths</a></section>
 </div>
-<section id="slots"><div class="eyebrow">Original joint · Saved CAM</div>
+<section id="slots">
+<div class="eyebrow" id="exploded">S1 · Part key</div>
+<h2>Exploded assembly</h2>
+<p>Start with the ten parts. The next view takes the curved facing E away to show the four joints behind it.</p>
+<figure><a href="S1-assembly.png"><img src="S1-assembly.png" alt="Ten exploded components with their part identifiers"></a></figure>
+<figure><a href="S1-joints.png"><img src="S1-joints.png" alt="A and B separated from C and D, with the A and C detail"></a><figcaption>Red slots in formers A and B receive the projecting teal fingers on webs C and D. Blue marks the screw holes. The outer slot is nearest the curved facing.</figcaption></figure>
+<div class="eyebrow" id="cuts">06B · Corrected CAM</div>
+<h2>Four shoulders, eight slots</h2>
+<figure><a href="S1-06B-Cuts.png"><img src="S1-06B-Cuts.png" alt="Top and bottom slot paths in the widened strips"></a><figcaption>Each slot now has its own operation before the profile cuts. The S1 job also adds four through bores. Countersinks and web machining remain separate.</figcaption></figure>
+<p><a href="../../sources/S1/CAM/Maryport_06B_S1_8.FCStd" download>S1 eight-slot job</a> · <a href="../../sources/S1/CAM/Maryport_06B_Original_4.FCStd" download>Original four-slot repair</a>. These are alternatives for design review. Manufacturing remains blocked.</p>
+<div class="eyebrow">Original joint · Historical defect</div>
 <h2>Why the four slots matter</h2>
 <p>Each web needs one opening above and one below. These views show the original joints, before the second fingers were added.</p>
 <figure><img src="Original-joints.png" alt="The top and bottom strips pulled away from two webs. Red slots accept the teal fingers."></figure>
 <figure><img src="06B-slot.png" alt="A single drawing slot compared with the saved cut which misses the entire opening."><figcaption>The cutter follows both long edges. The wood in the hatched area would stop the finger seating.</figcaption></figure>
-<figure><img src="06B-all.png" alt="Four missed positions on the original upper and lower formers."><figcaption>The original four slots are absent from both saved jobs. The proposed double-finger version requires eight slots in total.</figcaption></figure>
+<figure><img src="06B-all.png" alt="Four missed positions on the original upper and lower formers."><figcaption>The retained R12 and R13 paths missed all four slots. Both new versions above include these cuts.</figcaption></figure>
 <a href="#top">Back to the trial</a></section>
 <footer><span>R15 &nbsp; / &nbsp; 301c0f1 &nbsp; / &nbsp; S1 trial only</span><a href="../S1_PERIMETER.md">Design notes &amp; verification</a></footer>
 </main>

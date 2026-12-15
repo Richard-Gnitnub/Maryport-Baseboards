@@ -27,7 +27,7 @@ The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported ma
 
 ## S1 perimeter trial
 
-The [S1 check](S1_PERIMETER.md) compares both native documents to the R15 source and checks the two web stations on both faces. The full run also reopens the R12 and replayed R13 saved paths. The four missed 06B slots serve as a required negative case. Inspect S1/Historical06B.json separately from S1/Joints.json and S1/Assembly.json. An expected failure of the old toolpaths provides no machining clearance for the new geometry.
+The [S1 check](S1_PERIMETER.md) compares both native documents to the R15 source and checks the two web stations on both faces. The full run also reopens the R12 and replayed R13 saved paths. The four missed 06B slots serve as a required negative case. Inspect S1/Historical06B.json separately from S1/Joints.json and S1/Assembly.json. The separate [06B replay](S1_PERIMETER.md#corrected-06b-jobs) requires both repaired jobs, fresh native geometry and clone checks, registered saved and recomputed slot cuts, correct fixture and tab retention, and matching Sheet06B report hashes. An expected failure of the old toolpaths provides no machining clearance for the new geometry.
 
 ## Diamond placement
 

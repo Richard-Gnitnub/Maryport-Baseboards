@@ -87,4 +87,5 @@ tail -n 2 "$results/placement.log"
 python3 scripts/run_s1.py "$results/S1" --runtime "$runtime"
 python3 scripts/s1/sockets.py --r13 "$results/R13/profiles/Sheet_06/Maryport_R13_06B_Tabs.FCStd" \
     > "$results/S1/Historical06B.json"
+python3 scripts/run_s1_cam.py "$results/Sheet06B" --runtime "$runtime"
 python3 scripts/verify_regression_evidence.py "$results"

@@ -403,5 +403,65 @@
       "missing": "test_s1_sockets.SocketTests.test_missing",
       "corrupt": "test_s1_sockets.SocketTests.test_corrupt"
     }
+  },
+  {
+    "id": "S1-06B-CLEARING",
+    "requirement": "MP-CAM-002",
+    "description": "Register all original and doubled slot centres in the retained 06B nest. Clear the complete finger rectangle and four reliefs at each of eight depths.",
+    "paths": [
+      "scripts/s1/slot_motion.py"
+    ],
+    "tests": {
+      "present": "test_s1_slot_motion.MotionTests.test_present",
+      "missing": "test_s1_slot_motion.MotionTests.test_missing",
+      "corrupt": "test_s1_slot_motion.MotionTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-06B-BRIDGES",
+    "requirement": "MP-CAM-003",
+    "description": "Fit both inner cuts to S1 while retaining all bridges, revising only three displaced positions. Verify fixture, waste and blank retention on both alternatives.",
+    "paths": [
+      "scripts/s1/inner.py",
+      "scripts/s1/bridges.py",
+      "scripts/s1/blank.py"
+    ],
+    "tests": {
+      "present": "test_s1_inner.InnerTests.test_present",
+      "missing": "test_s1_inner.InnerTests.test_missing",
+      "corrupt": "test_s1_inner.InnerTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-06B-SWEEP",
+    "requirement": "MP-CAM-005",
+    "description": "Check the swept sections of each saved and recomputed slot against the registered drawing, corner reliefs and analytic cutter envelope. Reject islands and overcuts.",
+    "paths": [
+      "scripts/s1/sweep.py"
+    ],
+    "tests": {
+      "present": "test_s1_sweep.SweepTests.test_present",
+      "missing": "test_s1_sweep.SweepTests.test_missing",
+      "corrupt": "test_s1_sweep.SweepTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-06B-CAM",
+    "requirement": "MP-CAM-002",
+    "description": "Require editable 06B jobs for the original and widened geometry. Check ordered socket operations before profiles, recomputed motion, registered models and clones and existing fixture handoff.",
+    "paths": [
+      "sources/S1/CAM/Maryport_06B_Original_4.FCStd",
+      "sources/S1/CAM/Maryport_06B_S1_8.FCStd",
+      "scripts/s1/cam_native.py",
+      "scripts/s1/sheet.py",
+      "scripts/run_s1_cam.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_s1_cam.SheetTests.test_present",
+      "missing": "test_s1_cam.SheetTests.test_missing",
+      "corrupt": "test_s1_cam.SheetTests.test_corrupt"
+    }
   }
 ]

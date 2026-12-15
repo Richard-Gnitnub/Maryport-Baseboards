@@ -4,7 +4,7 @@
 
 [Compare the two shoulders and see the four missing slot cuts](docs/S1_PERIMETER.md). The owner requested one perimeter first. The separate [S1 frame](sources/S1/S1_Perimeter.FCStd) and [full assembly](sources/S1/S1_Assembly.FCStd) derive from the retained R15 master at 301c0f1. The two formers and both corresponding web ends change. The facing and mating interfaces stay fixed. C3B clearance was accepted separately. Track risers come last.
 
-The initial FreeCAD 1.1.4 trial and independent reconstruction agree on eight flush fingers, four fixing axes and no new overlap in 1,358 affected pairs. R12 and R13 saved 06B paths **FAIL** coverage for the original four sockets. The regression requires this historical defect to remain detectable. Trial CAM, simulation and physical fit are **NOT RUN**. Manufacturing remains **BLOCKED**. Use the S1 reports and root verification.json for the exact tested revision.
+The initial FreeCAD 1.1.4 trial and independent reconstruction agree on eight flush fingers, four fixing axes and no new overlap in 1,358 affected pairs. R12 and R13 saved 06B paths **FAIL** coverage for the original four sockets. The regression requires this historical defect to remain detectable. The [corrected jobs](docs/S1_PERIMETER.md#corrected-06b-jobs) cover all four original slots and all eight S1 slots respectively. Native FreeCAD development checks passed with both saved and solved paths. The first-face bores and seven-layer blank replay passed. Three inner tabs move on the widened copy only. Countersinks, revised web CAM, physical fit and full machine validation remain open. Manufacturing remains **BLOCKED**. Use the S1 and Sheet06B reports and root verification.json for the exact tested revision.
 
 ## Diamond placement screening
 
