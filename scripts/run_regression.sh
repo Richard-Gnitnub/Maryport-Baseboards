@@ -23,6 +23,7 @@ python3 scripts/project_checks.py test --report "$results/unit.json" 2>&1 | tee 
 python3 scripts/verify_profile_controls.py --report "$results/R12_Profile_Controls.json"
 original=$(mktemp -d)
 cleanup() {
+    if [[ -n ${corrective_pid:-} ]]; then wait "$corrective_pid" || true; fi
     if [[ -n ${assembly_pid:-} ]]; then wait "$assembly_pid" || true; fi
     rm -rf -- "$original"
 }
@@ -30,6 +31,8 @@ trap cleanup EXIT
 # Use separate runtimes and scratch directories for the assembly and CAM.
 python3 scripts/run_assembly_regression.py "$results" --runtime "$runtime" > "$results/assembly-replay.log" 2>&1 &
 assembly_pid=$!
+python3 scripts/run_r13.py "$results" --runtime "$runtime" > "$results/r13-replay.log" 2>&1 &
+corrective_pid=$!
 cp -a sources/R12/nine-sheet-holding-tabs/files "$original/files"
 bash "$original/files/Regression/run_maryport_cam_regression.sh" "$results" 2>&1 | tee "$results/replay.log"
 bash scripts/run_collar_pilot_regression.sh "$results" 2>&1 | tee "$results/collar-replay.log"
@@ -40,4 +43,11 @@ if ! wait "$assembly_pid"; then
 fi
 assembly_pid=
 tail -n 2 "$results/assembly-replay.log"
+if ! wait "$corrective_pid"; then
+    corrective_pid=
+    tail -c 2500 "$results/r13-replay.log" >&2
+    exit 1
+fi
+corrective_pid=
+tail -n 2 "$results/r13-replay.log"
 python3 scripts/verify_regression_evidence.py "$results"

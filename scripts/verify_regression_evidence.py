@@ -57,6 +57,11 @@ def verify(results):
     for name, expected in verify_reports(results / 'assembly', json.loads((ROOT / MANIFEST).read_bytes())).items():
         require(assembly['report_sha256'][name] == expected, 'Assembly report identity changed')
         files['assembly/' + name] = expected
+    from run_r13 import validate, CANDIDATE_SHA256
+    corrective = report('R13/verified.json')
+    require(corrective['assembly_sha256'] == CANDIDATE_SHA256 and
+            corrective['reports'] == validate(results / 'R13'), 'R13 evidence changed during replay')
+    files.update({'R13/' + k: v for k, v in corrective['reports'].items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

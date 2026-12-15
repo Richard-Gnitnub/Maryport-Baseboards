@@ -1,6 +1,12 @@
 # Project state · 15 December 2026
 
-## Decision
+## R13 corrective candidate
+
+The owner requested correction of the FreeCAD review findings on main at `091622e4febfaab5fce6092aef85879262efe652`. [R13](docs/R13_CORRECTIVE_REVIEW.md) is a separate review candidate. It preserves all original inputs and adds a reproducible complete assembly, sheet and relief previews, permanent fault controls and a register of unresolved work. The [native assembly](sources/R13/Maryport_R13_Corrective_Review.FCStd) has SHA-256 `2f8ab3053abcf559c66b1fdd3eadde39554abf76a72d05a8747f3c66a1f14283`.
+
+Use the [complete replay](docs/ENGINEERING_CHECKS.md) and inspect the Actions artifact for the exact HEAD and integration base. The run binds both revisions in `verification.json`. The bonded stud concept, radiused reliefs, riser support changes and roughing allowances need owner review. Finishing and physical validation remain outstanding. **Manufacturing remains BLOCKED.**
+
+## R12 decision
 
 **R12 Nine Sheets Holding Tabs** is the owner-selected working package. The closed-perimeter design has historical approval. No repository commit is ratified as an engineering or manufacturing baseline. **Manufacturing remains BLOCKED.** All ten [recovered requirements](requirements/requirements.json) await provenance confirmation. The [framework dependency](integration/framework.json) has no approved revision.
 
