@@ -81,6 +81,9 @@ def verify(results):
             'S1 historical socket evidence changed')
     from run_s1_cam import validate as verify_sheet
     files.update({'Sheet06B/'+k: v for k, v in verify_sheet(results/'Sheet06B', commit).items()})
+    from run_s1_finishing import validate as verify_finishing
+    finishing = verify_finishing(results/'S1Finishing', results/'R14', commit)
+    files.update({'S1Finishing/'+k: v for k, v in finishing.items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

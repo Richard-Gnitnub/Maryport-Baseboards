@@ -463,5 +463,76 @@
       "missing": "test_s1_cam.SheetTests.test_missing",
       "corrupt": "test_s1_cam.SheetTests.test_corrupt"
     }
+  },
+  {
+    "id": "S1-FORMER-SEATS",
+    "requirement": "MP-CAM-002",
+    "description": "Require 14 Ø6.2 × 90° head seats on each exposed face. Register every original and added through bore independently against the 06B sheet.",
+    "paths": [
+      "scripts/s1/seat_axes.py",
+      "scripts/s1/seat_stock.py"
+    ],
+    "tests": {
+      "present": "test_s1_seat_axes.SeatTests.test_present",
+      "missing": "test_s1_seat_axes.SeatTests.test_missing",
+      "corrupt": "test_s1_seat_axes.SeatTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-WEB-BLANKS",
+    "requirement": "MP-CAM-003",
+    "description": "Retain the lower C and D finger stock on two separate copies of the R14 sheets. Preserve the remaining compensated paths, wiring, tabs, fixtures and handoffs.",
+    "paths": [
+      "scripts/s1/rough.py",
+      "scripts/s1/rough_native.py"
+    ],
+    "tests": {
+      "present": "test_s1_rough.RoughTests.test_present",
+      "missing": "test_s1_rough.RoughTests.test_missing",
+      "corrupt": "test_s1_rough.RoughTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-WEB-ENDS",
+    "requirement": "MP-CAM-002",
+    "description": "Replay the upper and lower pairs of end fingers, root reliefs and 2 mm web trim. Check against complete S1 native solids at the same stations as A and B.",
+    "paths": [
+      "scripts/s1/end_face.py",
+      "scripts/s1/end_stock.py"
+    ],
+    "tests": {
+      "present": "test_s1_end_face.EndTests.test_present",
+      "missing": "test_s1_end_face.EndTests.test_missing",
+      "corrupt": "test_s1_end_face.EndTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-WEB-PILOTS",
+    "requirement": "MP-CAM-002",
+    "description": "Require the inward Ø2 pilot on each web edge, 14 mm from the recessed shoulder including the drill point. Check tool, placement, manual park and stop after each setup.",
+    "paths": [
+      "scripts/s1/finish_native.py",
+      "scripts/s1/finishing.py"
+    ],
+    "tests": {
+      "present": "test_s1_finishing.PilotTests.test_present",
+      "missing": "test_s1_finishing.PilotTests.test_missing",
+      "corrupt": "test_s1_finishing.PilotTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FINISHING",
+    "requirement": "MP-CAM-005",
+    "description": "Verify both sheets and the chain of nominal S1 operations, including the retained C diamond, saved and solved paths, negative controls and all four seat-to-pilot axes against the assembly.",
+    "paths": [
+      "scripts/run_s1_finishing.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_s1_finishing.HandoffTests.test_present",
+      "missing": "test_s1_finishing.HandoffTests.test_missing",
+      "corrupt": "test_s1_finishing.HandoffTests.test_corrupt"
+    }
   }
 ]

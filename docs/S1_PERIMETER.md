@@ -27,6 +27,8 @@ A **finger** is the projecting part of the web. A **slot** is its matching openi
 
 ## Corrected 06B jobs
 
+[See the matching A–D setups and joint register](S1_FINISHING.md). The two former countersink jobs and the two web machining sequences apply only to the S1 widened design.
+
 | Alternative FreeCAD jobs | Finger slots | Through bores | Contours |
 |---|---:|---:|---|
 | [S1 widened formers](../sources/S1/CAM/Maryport_06B_S1_8.FCStd) | 8 | 28 | Revised inner edges around the four shoulders. |
@@ -93,4 +95,4 @@ The native check opens the committed documents, rebuilds from R15 and verifies t
 
 The [06B replay](../scripts/run_s1_cam.py) uses the separate FreeCAD 1.0.0 CAM runtime. It rebuilds both jobs from locked inputs and checks the saved documents and regenerated copies. The two slot inventories are independent. Results under Sheet06B include verified.json and one report for each variant. See the reports for the archive hashes, saved and solved motions, cross-sections, local scrap, through bores and stock retention.
 
-**Manufacturing remains BLOCKED.** The fix covers the missing 06B slot operations. The countersinks require separate tooling and face setups. Matching changes to the two web CAM jobs and their edge pilots, centre-cutting plunge capability, actual stock, fixture validation, controller handoff, full machine simulation and physical fit remain open. No postprocessed cutting files are supplied.
+**Manufacturing remains BLOCKED.** The [S1 finishing replay](S1_FINISHING.md) checks the separate head seats, replacement web blanks, end cuts and pilot operations. The physical setups, finishing, controller handoffs and full machine simulation remain open. No postprocessed cutting files are supplied.

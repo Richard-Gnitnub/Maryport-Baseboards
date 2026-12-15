@@ -2,7 +2,7 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
-**S1 perimeter trial** · [Exploded diagram and corrected 06B jobs](docs/S1_PERIMETER.md) · [Open S1 in FreeCAD](sources/S1/S1_Perimeter.FCStd) · [Full trial assembly](sources/S1/S1_Assembly.FCStd). Two alternative 06B repairs preserve the master layout and older jobs.
+**S1 perimeter trial** · [Exploded diagram and corrected 06B jobs](docs/S1_PERIMETER.md) · [Open S1 in FreeCAD](sources/S1/S1_Perimeter.FCStd) · [Full trial assembly](sources/S1/S1_Assembly.FCStd). [A–D finishing jobs and datums](docs/S1_FINISHING.md). Two alternative 06B repairs preserve the master layout and older jobs.
 
 **Diamond placement** · [See the whole-layout assessment and 27 additional options](docs/DIAMOND_PLACEMENT.md). FreeCAD screens all 45 full crossings, then saves independent trials for passing joints. The assembly still has three plates.
 
