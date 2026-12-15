@@ -1,0 +1,43 @@
+{
+  "name": "01-C1A-07",
+  "heading": "Web 07 standard",
+  "parts": {
+    "A": "04A-01",
+    "B": "03A-01",
+    "W": "05D-09"
+  },
+  "webs": [
+    "C1A07"
+  ],
+  "status": "Design review",
+  "title": "Maryport · Web 07 standard",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "plan",
+    "section"
+  ],
+  "stations_mm": {
+    "C1A07": {
+      "tip": 0,
+      "A": [
+        10,
+        28,
+        46
+      ],
+      "B": [
+        10,
+        33,
+        56
+      ],
+      "setback": 2,
+      "basis": "Measured reference"
+    }
+  },
+  "svg_sha256": "cefe9862273c003b4f2dc9723461e3e2433069852c9a017396284d235dee6711",
+  "png_sha256": "89d166a92fefbfc035c65dc7f4568a979ae4f15709540fe2e316b209c31fa634"
+}

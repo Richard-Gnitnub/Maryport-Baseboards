@@ -1,0 +1,43 @@
+{
+  "name": "03-C3B-02",
+  "heading": "Web 02 setback",
+  "parts": {
+    "A": "02A-01",
+    "B": "01A-01",
+    "W": "02A-02"
+  },
+  "webs": [
+    "C3B02"
+  ],
+  "status": "Design review",
+  "title": "Maryport · Web 02 setback",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "plan",
+    "section"
+  ],
+  "stations_mm": {
+    "C3B02": {
+      "tip": 2,
+      "A": [
+        12,
+        30,
+        48
+      ],
+      "B": [
+        12,
+        35,
+        58
+      ],
+      "setback": 3.084,
+      "basis": "Proposed axial trim. Fails current setback check."
+    }
+  },
+  "svg_sha256": "887df0223c53b87d6f014f7dc79ab61cb41609e1973d887a78b5b2a7cc85c961",
+  "png_sha256": "4d55485dc7d24408a0ba742cd4caf6c9ff533e155f2a4accdcbf1db5556bd1fb"
+}

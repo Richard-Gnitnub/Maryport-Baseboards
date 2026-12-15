@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## Web 07 drawing review · items 1–3
+
+The owner selected C1A Web 07 as the curved end standard and requested SVG review before integration. The [three review drawings](docs/web07/README.md) use the unchanged PR #13 head `e25b1e6ced734951a0a252bf26ff586f3662d58d`. The branch adds drawings, their provenance and nine tests. The 274 pre-existing cases passed before work. The expanded development suite passed 283 cases. Compare the exact checkout and its fresh test records before reliance.
+
+C1B 03 proposes a shorter 26 mm upper pitch to retain riser 10. C1B 09 and C3B 02 need replacement stock. A proposed 2 mm C3B axial trim fails the retained digital setback check at 3.083717 mm. The original tip remains an option. Six other single ends still need individual solutions. Integration awaits drawing review. No CAD, CAM, viewer, accepted test, reference or tolerance changed. Full replay of a revised layout and physical tests are NOT RUN. Manufacturing remains BLOCKED.
+
 ## All curved perimeters
 
 [PR #12](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/12) merged at `5eec1bfe527984f0fd175ee16fd7cabebb0c392d` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49627021428) on `8e93f9a3fa4f03eea91779f427330911f5f831b2`. The trees match. The base integrity, CAM archive, collar checks and 225 unit tests passed before editing the model.

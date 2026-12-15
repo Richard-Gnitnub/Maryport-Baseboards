@@ -1,0 +1,60 @@
+{
+  "name": "02-C1B-03-09",
+  "heading": "Crossing webs",
+  "parts": {
+    "A": "02B-01",
+    "B": "01B-01",
+    "W": "03D-01",
+    "X": "01C-04"
+  },
+  "webs": [
+    "C1B09",
+    "C1B03"
+  ],
+  "status": "Design review",
+  "title": "Maryport · Crossing webs",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "plan",
+    "section"
+  ],
+  "stations_mm": {
+    "C1B09": {
+      "tip": 0,
+      "A": [
+        42,
+        60,
+        78
+      ],
+      "B": [
+        42,
+        65,
+        88
+      ],
+      "setback": 2,
+      "basis": "Proposed new blank for lower finger"
+    },
+    "C1B03": {
+      "tip": 0,
+      "A": [
+        29.5,
+        42.5,
+        55.5
+      ],
+      "B": [
+        29.5,
+        52.5,
+        75.5
+      ],
+      "setback": 2,
+      "basis": "Proposed shorter upper pitch at riser 10"
+    }
+  },
+  "svg_sha256": "e23094df52c7044c4247c8ae470199d52ef94b4bfc78fe4f8c5afa9788bf2864",
+  "png_sha256": "e805351efaa5eb9a9d61386d8bccd399a9f1ec67de598ad2ee27fadd7e32422c"
+}

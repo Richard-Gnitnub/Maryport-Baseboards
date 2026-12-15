@@ -872,5 +872,56 @@
       "missing": "test_curves_handoff.JointTests.test_missing",
       "corrupt": "test_curves_handoff.JointTests.test_corrupt"
     }
+  },
+  {
+    "id": "WEB07-DRAWING-DIMENSIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Check the drawn fingers, positions of both pilots, section geometry, half-laps, stock deficits and C3B setback warning against the retained sections and the separately specified drawing options. No geometry approval.",
+    "paths": [
+      "docs/web07/study.json",
+      "docs/web07/sections.json",
+      "docs/web07/extract.py",
+      "docs/web07/geometry.cjs"
+    ],
+    "tests": {
+      "present": "test_web07_review.Dimensions.test_present",
+      "missing": "test_web07_review.Dimensions.test_missing",
+      "corrupt": "test_web07_review.Dimensions.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-DRAWING-RETENTION",
+    "requirement": "MP-REL-001",
+    "description": "Retain three independent drawings, proofs, generators and registers. Reject coordinated substitutions, mismatched parent, changed records, and missing sheets.",
+    "paths": [
+      "docs/web07/draw.cjs",
+      "docs/web07/01-C1A-07-exploded.json",
+      "docs/web07/01-C1A-07-exploded.png",
+      "docs/web07/01-C1A-07-exploded.svg",
+      "docs/web07/02-C1B-03-09-exploded.json",
+      "docs/web07/02-C1B-03-09-exploded.png",
+      "docs/web07/02-C1B-03-09-exploded.svg",
+      "docs/web07/03-C3B-02-exploded.json",
+      "docs/web07/03-C3B-02-exploded.png",
+      "docs/web07/03-C3B-02-exploded.svg"
+    ],
+    "tests": {
+      "present": "test_web07_review.DrawingRetention.test_present",
+      "missing": "test_web07_review.DrawingRetention.test_missing",
+      "corrupt": "test_web07_review.DrawingRetention.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-END-INVENTORY",
+    "requirement": "MP-GEO-001",
+    "description": "Keep a complete review list of all 15 curved contacts in both layers, preserving their original part and joint identities independently of the proposed changes.",
+    "paths": [
+      "docs/web07/scope.json"
+    ],
+    "tests": {
+      "present": "test_web07_review.EndInventory.test_present",
+      "missing": "test_web07_review.EndInventory.test_missing",
+      "corrupt": "test_web07_review.EndInventory.test_corrupt"
+    }
   }
 ]
