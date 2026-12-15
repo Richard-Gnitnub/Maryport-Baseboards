@@ -23,7 +23,7 @@ sys.path[:0] = [os.environ["WHEEL"], str(ROOT / "scripts/r13"), str(SOURCE / "Re
 import shapely as sh
 from approved_features import (feature_inventory, native_source_fingerprints, require,
                                verify_complete_features)
-from profile_checks import RADIUS, WITNESSES, read_segments, check_material, same_brep
+from profile_checks import RADIUS, WITNESSES, read_segments, check_material, same_brep, arc_motion_bound
 
 
 def digest(path):
@@ -68,17 +68,25 @@ def path_map(doc):
 
 def compare_paths(before, after, allowed):
     require(list(before) == list(after), "job order changed")
+    bounds = {}
     for name, raw in before.items():
         if name in allowed or raw == after[name]:
             continue
-        for one, two in zip(raw.splitlines(), after[name].splitlines(), strict=True):
+        first, second = raw.splitlines(), after[name].splitlines()
+        for index, (one, two) in enumerate(zip(first, second, strict=True)):
             if one == two:
                 continue
             fields, actual = one.split(), two.split()
-            require(fields[0] == actual[0] and len(fields) == len(actual)
+            if (fields[0] == actual[0] and len(fields) == len(actual)
                     and all(a[0] == b[0] and abs(float(a[1:]) - float(b[1:])) <= 0.00001
-                            for a, b in zip(fields[1:], actual[1:])),
-                    f"{name} saved motion changed {one} to {two}")
+                            for a, b in zip(fields[1:], actual[1:]))):
+                continue
+            require(index > 0 and len(fields) == len(actual), f"{name} command structure changed")
+            bound = arc_motion_bound(first[index-1], second[index-1], one, two)
+            require(bound <= 0.00001, f"{name} saved motion changed {one} to {two}")
+            bounds.setdefault(name, []).append({"command": index, "max_error_mm": bound,
+                                               "saved": one, "recomputed": two})
+    return bounds
 
 
 def reference_boxes():
@@ -178,14 +186,15 @@ def run_job(name, records, fingerprints, boxes):
         doc.recompute()
         require(all(list(obj.State) == ["Up-to-date"] for obj in doc.Objects), f"{name} stale objects")
         solved = path_map(doc)
-        compare_paths(saved, solved, set())
+        arc_bounds = compare_paths(saved, solved, set())
         numeric_match = all(same_brep(a, b) for a, b in zip(saved_models, material(), strict=True))
         if not numeric_match:
             verify_complete_features(doc, doc.Job, records, fingerprints)
         rows = [profile_audit(doc, rec, rec.part_id in changed, boxes) for rec in records]
         print("Verified", name, flush=True)
         return {"source": name, "path": str(dest.relative_to(OUT)), "sha256": digest(dest),
-                "profiles": rows, "operations": list(solved), "brep_field_match": numeric_match}
+                "profiles": rows, "operations": list(solved), "brep_field_match": numeric_match,
+                "arc_motion_bounds": arc_bounds}
     finally:
         App.closeDocument(doc.Name)
 

@@ -130,3 +130,49 @@ def same_brep(before, after):
     except ValueError:
         return False
     return True
+
+
+def arc_motion_bound(start1, start2, line1, line2):
+    """Bound XY motion difference over the whole minor arc when only I/J differ."""
+    import cmath
+
+    def fields(line):
+        op, *words = line.split()
+        values = {word[0]: float(word[1:]) for word in words}
+        if len(values) != len(words) or not all(map(math.isfinite, values.values())):
+            raise ValueError('Invalid arc parameters')
+        return op, values
+
+    if not start1 or not start2:
+        return math.inf
+    _, a = fields(start1)
+    _, b = fields(start2)
+    op, left = fields(line1)
+    after, right = fields(line2)
+    if (op not in ("G2", "G3") or op != after or not set("XYZ") <= a.keys()
+            or any(a[k] != b.get(k) for k in "XYZ")
+            or not set("XYIJ") <= left.keys() or left.keys() != right.keys()
+            or any(left[k] != right[k] for k in left.keys() - {"I", "J"})
+            or left.get("K", 0)):
+        return math.inf
+    start = complex(a["X"], a["Y"])
+    stop = complex(left["X"], left["Y"])
+    c, d = (complex(p["I"], p["J"]) for p in (left, right))
+    angles = []
+    sense = 1 if op == "G3" else -1
+    for offset in (c, d):
+        end_ray = stop - start - offset
+        if not offset or abs(abs(end_ray) - abs(offset)) > 0.00001:
+            return math.inf
+        angle = cmath.phase(end_ray / -offset)
+        if not 0 < sense * angle < math.pi / 2:
+            return math.inf
+        angles.append(angle)
+    u, v = angles
+    # q(t) = start + c*(1-exp(i*u*t)). The second derivative difference
+    # is bounded using |exp(i*u*t)-exp(i*v*t)| <= |u-v| for t in [0,1].
+    second = abs(c*u*u - d*v*v) + min(abs(c)*u*u, abs(d)*v*v) * abs(u-v)
+    endpoint = abs(c*(1-cmath.exp(1j*u)) - d*(1-cmath.exp(1j*v)))
+    rounding = 64 * math.ulp(max(abs(c), abs(d), abs(start), abs(stop)))
+    # Linear interpolation error on [0,1] is at most max |q''| / 8.
+    return endpoint + second / 8 + rounding
