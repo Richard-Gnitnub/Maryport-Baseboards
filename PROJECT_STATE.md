@@ -1,6 +1,14 @@
 # Project state · 15 December 2026
 
-## Flanged collar · item 4 for review
+## L and square collars · item 4 for review
+
+[Compare the two collars](docs/square-collar/01-Collar-types.svg) · [Exploded square collar](docs/square-collar/02-Square-collar-exploded.svg) · [Interfaces and evidence](docs/square-collar/README.md)
+
+Keep the L collar at supported corners such as C1-03. A four-sided sleeve at C1-02 and C2-04 would replace the curved supports and packers. The proposed flange clears the cheek by 2 mm and Web 02 by 2.25 mm. The approved parallel web rule remains unchanged. The trial requires moving both legs and replacing both open lower notches. The owner has yet to approve these dimensions or integration.
+
+The two sheets use the unchanged item 3a assembly at `24f8616`. The probes screen both corners. Three tests check drawing geometry, missing features and damaged variants. The local evidence bundle identifies the exact drawing commit and tool versions. No revised CAD, viewer or CAM. Physical validation and remote CI remain outstanding. Manufacturing remains blocked.
+
+## Earlier flanged L collar · superseded concept
 
 The [exploded proposal](docs/collar-review/C1A-collar.svg) shows a 4 mm integral flange at C1-02, mirrored at C2-04. [Interface measurements and options](docs/collar-review/README.md) use the retained Web 07 geometry and require identical local measurements on the item 3a assembly. Both supports and packers remain in CAD. Screw specification, material, tolerances, assembly access and strength need review before integration.
 

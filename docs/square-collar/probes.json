@@ -1,0 +1,475 @@
+{
+  "C1A": {
+    "bounding_box_candidates": [
+      "Module_C1AWeb02_1",
+      "WiringGuide",
+      "WiringGuide001"
+    ],
+    "flange": [
+      435.128073,
+      2019.0,
+      1434.0,
+      501.128073,
+      2085.0,
+      1438.0
+    ],
+    "flange_to_cheek": 2.0,
+    "flange_to_web": 2.25,
+    "leg": [
+      448.128073,
+      2032.0,
+      0,
+      488.128073,
+      2072.0,
+      1438.0
+    ],
+    "leg_bearing_mm2": 1095.452187,
+    "leg_bolt_stations": [
+      {
+        "driver_to_cheek": 31.0,
+        "driver_to_web": 31.25,
+        "uvz": [
+          22.8,
+          35,
+          1382
+        ]
+      },
+      {
+        "driver_to_cheek": 59.2,
+        "driver_to_web": 13.128073,
+        "uvz": [
+          47,
+          59.2,
+          1382
+        ]
+      },
+      {
+        "driver_to_cheek": 31.0,
+        "driver_to_web": 31.25,
+        "uvz": [
+          22.8,
+          35,
+          1412
+        ]
+      },
+      {
+        "driver_to_cheek": 59.2,
+        "driver_to_web": 13.128073,
+        "uvz": [
+          47,
+          59.2,
+          1412
+        ]
+      }
+    ],
+    "leg_centre": [
+      468.128073,
+      2052.0
+    ],
+    "leg_to_B": 0.6,
+    "leg_to_sleeve": 0.2,
+    "lower": {
+      "bearing_mm2": 645.12,
+      "bridge_poles": [
+        [
+          84.928332,
+          31.0
+        ],
+        [
+          86.140693,
+          47.666667
+        ],
+        [
+          87.425969,
+          64.333333
+        ],
+        [
+          88.73923,
+          81.0
+        ]
+      ],
+      "new_stock_under_envelope_mm2": 0,
+      "old_notch": [
+        [
+          28.799997,
+          0
+        ],
+        [
+          28.799997,
+          41.2
+        ],
+        [
+          70.000027,
+          41.2
+        ],
+        [
+          70.000027,
+          0
+        ]
+      ],
+      "restored_mm2": 418.436415,
+      "slot_to_cheek": 14.4,
+      "slot_to_glue_edge": 15.284162,
+      "slot_to_web_socket": 17.03503
+    },
+    "old_B_interference_mm3": 5509.919321,
+    "origin": [
+      421.128073,
+      2017.0,
+      1362
+    ],
+    "pilot_stations": [
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 3.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 59.25,
+        "pilot_inside_A": true,
+        "uv": [
+          19,
+          7
+        ],
+        "xy": [
+          440.128073,
+          2024.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 59.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 3.25,
+        "pilot_inside_A": true,
+        "uv": [
+          19,
+          63
+        ],
+        "xy": [
+          440.128073,
+          2080.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 3.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 73.698813,
+        "pilot_inside_A": true,
+        "uv": [
+          75,
+          7
+        ],
+        "xy": [
+          496.128073,
+          2024.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 59.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 41.706733,
+        "pilot_inside_A": true,
+        "uv": [
+          75,
+          63
+        ],
+        "xy": [
+          496.128073,
+          2080.0
+        ]
+      }
+    ],
+    "screened": 370,
+    "shift": [
+      -2.9,
+      14.9
+    ],
+    "sleeve": [
+      443.928073,
+      2027.8,
+      1362.0,
+      492.328073,
+      2076.2,
+      1434.0
+    ],
+    "upper": {
+      "bearing_mm2": 2723.84,
+      "bridge_poles": [
+        [
+          84.928332,
+          31.0
+        ],
+        [
+          86.140693,
+          47.666667
+        ],
+        [
+          87.425969,
+          64.333333
+        ],
+        [
+          88.73923,
+          81.0
+        ]
+      ],
+      "flange_to_glue_edge": 2.019151,
+      "flange_to_web_socket": 4.63503,
+      "new_stock_under_envelope_mm2": 92.559957,
+      "restored_mm2": 418.436356
+    },
+    "y_sign": 1
+  },
+  "C2A": {
+    "bounding_box_candidates": [
+      "Module_C2AWeb02_1",
+      "WiringGuide002",
+      "WiringGuide003"
+    ],
+    "flange": [
+      435.128045,
+      1255.0,
+      1434.0,
+      501.128045,
+      1321.0,
+      1438.0
+    ],
+    "flange_to_cheek": 2.0,
+    "flange_to_web": 2.25,
+    "leg": [
+      448.128045,
+      1268.0,
+      0,
+      488.128045,
+      1308.0,
+      1438.0
+    ],
+    "leg_bearing_mm2": 1095.452187,
+    "leg_bolt_stations": [
+      {
+        "driver_to_cheek": 31.0,
+        "driver_to_web": 31.25,
+        "uvz": [
+          22.8,
+          35,
+          1382
+        ]
+      },
+      {
+        "driver_to_cheek": 59.2,
+        "driver_to_web": 13.128045,
+        "uvz": [
+          47,
+          59.2,
+          1382
+        ]
+      },
+      {
+        "driver_to_cheek": 31.0,
+        "driver_to_web": 31.25,
+        "uvz": [
+          22.8,
+          35,
+          1412
+        ]
+      },
+      {
+        "driver_to_cheek": 59.2,
+        "driver_to_web": 13.128045,
+        "uvz": [
+          47,
+          59.2,
+          1412
+        ]
+      }
+    ],
+    "leg_centre": [
+      468.128045,
+      1288.0
+    ],
+    "leg_to_B": 0.6,
+    "leg_to_sleeve": 0.2,
+    "lower": {
+      "bearing_mm2": 645.12,
+      "bridge_poles": [
+        [
+          84.928424,
+          31.0
+        ],
+        [
+          86.147645,
+          47.666667
+        ],
+        [
+          87.424418,
+          64.333333
+        ],
+        [
+          88.750155,
+          81.0
+        ]
+      ],
+      "new_stock_under_envelope_mm2": 0,
+      "old_notch": [
+        [
+          28.799995,
+          0
+        ],
+        [
+          28.799995,
+          41.2
+        ],
+        [
+          70.000055,
+          41.2
+        ],
+        [
+          70.000055,
+          0
+        ]
+      ],
+      "restored_mm2": 418.540289,
+      "slot_to_cheek": 14.4,
+      "slot_to_glue_edge": 15.283157,
+      "slot_to_web_socket": 17.03503
+    },
+    "old_B_interference_mm3": 5509.91897,
+    "origin": [
+      421.128045,
+      1323.0,
+      1362
+    ],
+    "pilot_stations": [
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 3.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 59.25,
+        "pilot_inside_A": true,
+        "uv": [
+          19,
+          7
+        ],
+        "xy": [
+          440.128045,
+          1316.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 59.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 3.25,
+        "pilot_inside_A": true,
+        "uv": [
+          19,
+          63
+        ],
+        "xy": [
+          440.128045,
+          1260.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 3.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 73.698796,
+        "pilot_inside_A": true,
+        "uv": [
+          75,
+          7
+        ],
+        "xy": [
+          496.128045,
+          1316.0
+        ]
+      },
+      {
+        "B_blocks_axis": true,
+        "driver_to_cheek": 59.0,
+        "driver_to_sleeve": 1.374012,
+        "driver_to_web": 41.706705,
+        "pilot_inside_A": true,
+        "uv": [
+          75,
+          63
+        ],
+        "xy": [
+          496.128045,
+          1260.0
+        ]
+      }
+    ],
+    "screened": 370,
+    "shift": [
+      -2.9,
+      -14.9
+    ],
+    "sleeve": [
+      443.928045,
+      1263.8,
+      1362.0,
+      492.328045,
+      1312.2,
+      1434.0
+    ],
+    "upper": {
+      "bearing_mm2": 2723.84,
+      "bridge_poles": [
+        [
+          84.928424,
+          31.0
+        ],
+        [
+          86.147645,
+          47.666667
+        ],
+        [
+          87.424418,
+          64.333333
+        ],
+        [
+          88.750155,
+          81.0
+        ]
+      ],
+      "flange_to_glue_edge": 2.019127,
+      "flange_to_web_socket": 4.63503,
+      "new_stock_under_envelope_mm2": 92.523309,
+      "restored_mm2": 418.54022
+    },
+    "y_sign": -1
+  },
+  "cad": "d846febc4a678170df83048b88ce34d7991b760e0be22118bd397a59a5720d17",
+  "clearance": 3.2,
+  "commit": "24f86166169e90814558cefb0cfa879839ed8d20",
+  "driver": {
+    "diameter": 8,
+    "length": 45
+  },
+  "manufacturing": "BLOCKED",
+  "proposal": {
+    "bore": 40.4,
+    "centre": [
+      47,
+      35
+    ],
+    "flange": [
+      66,
+      66,
+      4
+    ],
+    "leg_bores": 6.2,
+    "opening_B": 41.2,
+    "sleeve_width": 48.4,
+    "wall": 4
+  },
+  "scope": "Drawing probes only. No revised CAD, hardware, machining or physical checks.",
+  "sections": "a111c620c5ec3ec9719cf4a752bb35414deb35a8b77069fc865509bf790d111f",
+  "trial_pilot": [
+    2,
+    9
+  ],
+  "units": "mm"
+}

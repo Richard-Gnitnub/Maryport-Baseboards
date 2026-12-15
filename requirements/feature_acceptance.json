@@ -1275,5 +1275,30 @@
       "missing": "test_collar_review.CollarReviewTests.test_missing",
       "corrupt": "test_collar_review.CollarReviewTests.test_corrupt"
     }
+  },
+  {
+    "id": "SQUARE-COLLAR-REVIEW",
+    "requirement": "MP-GEO-003",
+    "description": "Check the existing C1-03 L profile and proposed four-sided sleeve at C1-02 and C2-04. Verify trial flange clearances of 2 mm to the cheek and 2.25 mm to Web 02, the leg position, complete mounting pattern, direct upper bearing and closed lower opening on the review drawings. Keep native CAD and the parallel web rule unchanged.",
+    "paths": [
+      "docs/square-collar/01-Collar-types.json",
+      "docs/square-collar/01-Collar-types.png",
+      "docs/square-collar/01-Collar-types.svg",
+      "docs/square-collar/02-Square-collar-exploded.json",
+      "docs/square-collar/02-Square-collar-exploded.png",
+      "docs/square-collar/02-Square-collar-exploded.svg",
+      "docs/square-collar/README.md",
+      "docs/square-collar/draw.cjs",
+      "docs/square-collar/measure.py",
+      "docs/square-collar/measure_l.py",
+      "docs/square-collar/probes.json",
+      "docs/square-collar/projection.cjs",
+      "docs/square-collar/supported.json"
+    ],
+    "tests": {
+      "present": "test_square_collar.SquareCollars.test_present",
+      "missing": "test_square_collar.SquareCollars.test_missing",
+      "corrupt": "test_square_collar.SquareCollars.test_corrupt"
+    }
   }
 ]
