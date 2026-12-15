@@ -2,7 +2,8 @@
 
 import argparse
 import json
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from pathlib import Path
 
 from curves import accept, ends, handoff, source
@@ -140,8 +141,7 @@ def run(results, runtime):
     folder = results / "Curves"
     folder.mkdir()
 
-    def component(name, func):
-        report = func(results, folder / name, runtime)
+    def component(name, report):
         write(
             folder / (name + ".json"),
             dict(
@@ -153,10 +153,11 @@ def run(results, runtime):
         )
         print("PASS", name, len(report["jobs"]), "corner jobs", flush=True)
 
-    # One assembly runtime, two CAM groups. The four areas never share a document.
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    # The inherited stock adapter has a single GEOS context and WKT reader.
+    # Give concurrent callers separate interpreters and library contexts.
+    with ProcessPoolExecutor(max_workers=3, mp_context=get_context("spawn")) as pool:
         tasks = [
-            pool.submit(component, name, func)
+            (name, pool.submit(func, results, folder / name, runtime))
             for name, func in (
                 ("Assembly", accept.run),
                 ("Formers", former.run),
@@ -164,8 +165,9 @@ def run(results, runtime):
                 ("Ends", ends.run),
             )
         ]
-        for task in tasks:
-            task.result()
+        areas = {future: name for name, future in tasks}
+        for future in as_completed(areas):
+            component(areas[future], future.result())
     require(
         git("rev-parse", "HEAD").decode().strip() == commit
         and not git("status", "--porcelain"),
