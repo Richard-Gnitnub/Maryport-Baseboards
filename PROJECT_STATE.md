@@ -1,5 +1,9 @@
 # Project state · 15 December 2026
 
+## Corner survey
+
+The [six-run survey](docs/CURVED_PERIMETERS.md) records owner decisions, retained wall and collar interfaces, and a missed-socket defect on the S1 parent at `8e93f9a`. The pre-edit integrity, CAM import and collar checks and 225 tests passed. This checkpoint contains no geometry changes. Corner replay and physical trials are NOT RUN. Manufacturing remains BLOCKED.
+
 ## S1 curved fascia review
 
 [PR #11](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/11) merged at `2129619c0c96b8270f58dc1817331809411ee5eb` after [digital CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49609167783) on head `d3759803f5d9a4840d4933f4f46841d0c1e30fc9`. The merge and PR head trees match. On that base the local input, CAM and collar checks and 197 tests passed. Preserve the previous trial as a separate reference.
