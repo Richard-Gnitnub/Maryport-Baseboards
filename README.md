@@ -2,6 +2,8 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
+**All curved runs** · [Open the complete layout in FreeCAD](sources/Curves/Curves_Assembly.FCStd) · [Review corner joints, collar supports and CAM](docs/CURVED_PERIMETERS.md)
+
 **S1 curved fascia trial** · [Exploded SVG](docs/s1/flush/S1-exploded.svg) · [S1 in FreeCAD](sources/S1/Flush/S1_Perimeter.FCStd) · [Complete layout](sources/S1/Flush/S1_Assembly.FCStd) · [CAM selection and verification](docs/S1_FLUSH.md) · [Drawing standard](docs/drawing-standard/README.md). Only S1 changes. Use the current CAM selection in Flush.json.
 
 **Previous S1 perimeter trial** · [Exploded diagram and corrected 06B jobs](docs/S1_PERIMETER.md) · [Open S1 in FreeCAD](sources/S1/S1_Perimeter.FCStd) · [Full trial assembly](sources/S1/S1_Assembly.FCStd). [A–D finishing jobs and datums](docs/S1_FINISHING.md). Two alternative 06B repairs preserve the master layout and older jobs.

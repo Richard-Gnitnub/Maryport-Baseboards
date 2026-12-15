@@ -677,5 +677,200 @@
       "missing": "test_drawing_standard.DrawingTests.test_missing",
       "corrupt": "test_drawing_standard.DrawingTests.test_corrupt"
     }
+  },
+  {
+    "id": "CURVES-FASCIA",
+    "requirement": "MP-GEO-001",
+    "description": "All six remaining curved runs meet their cheeks flush. Retain straight walls and local collar lands. Verify both layers at all 15 curved contacts and compare the entire layout to S1.",
+    "paths": [
+      "sources/Curves/Curves_Assembly.FCStd",
+      "scripts/generate_curves.py",
+      "scripts/curves/gui.py",
+      "scripts/curves/source.py",
+      "scripts/curves/model.py",
+      "scripts/curves/rim.py",
+      "scripts/curves/wall_model.py",
+      "scripts/curves/accept.py",
+      "scripts/curves/accept_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_accept.CurvedInterfaces.test_present",
+      "missing": "test_curves_accept.CurvedInterfaces.test_missing",
+      "corrupt": "test_curves_accept.CurvedInterfaces.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-JOINTS",
+    "requirement": "MP-GEO-002",
+    "description": "Keep the 62 original sockets. Pair six eligible web ends on both layers with independent upper pitches at three existing riser feet.",
+    "paths": [
+      "scripts/curves/model.py",
+      "scripts/curves/plan.py",
+      "scripts/curves/accept_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_accept.CurveSockets.test_present",
+      "missing": "test_curves_accept.CurveSockets.test_missing",
+      "corrupt": "test_curves_accept.CurveSockets.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-ACCESS",
+    "requirement": "MP-GEO-003",
+    "description": "Match twelve new head clearances and pilots to the assembly. Check driver access and retain collar pilots and wiring routes.",
+    "paths": [
+      "scripts/curves/accept.py",
+      "scripts/curves/accept_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_accept.CurveAccess.test_present",
+      "missing": "test_curves_accept.CurveAccess.test_missing",
+      "corrupt": "test_curves_accept.CurveAccess.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-SLOTS",
+    "requirement": "MP-CAM-002",
+    "description": "Reproduce all 62 missing socket cuts in the parent and prove clearing of all 74 through sockets in saved and recomputed replacement jobs.",
+    "paths": [
+      "scripts/curves/former_slots.py",
+      "scripts/curves/former_native.py",
+      "scripts/curves/former.py"
+    ],
+    "tests": {
+      "present": "test_curves_formers.SocketTests.test_present",
+      "missing": "test_curves_formers.SocketTests.test_missing",
+      "corrupt": "test_curves_formers.SocketTests.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-PROFILES",
+    "requirement": "MP-CAM-003",
+    "description": "Preserve workholding, profile both contour families and retain neighbouring parts on the ten affected former sheets.",
+    "paths": [
+      "scripts/curves/former.py",
+      "scripts/curves/former_profile.py",
+      "scripts/curves/former_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_formers.ProfileTests.test_present",
+      "missing": "test_curves_formers.ProfileTests.test_missing",
+      "corrupt": "test_curves_formers.ProfileTests.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-SEATS",
+    "requirement": "MP-CAM-002",
+    "description": "Match 142 outward countersinks to the through bores of the twelve curved formers.",
+    "paths": [
+      "scripts/curves/former_seats.py",
+      "scripts/curves/former_drill.py"
+    ],
+    "tests": {
+      "present": "test_curves_formers.SeatTests.test_present",
+      "missing": "test_curves_formers.SeatTests.test_missing",
+      "corrupt": "test_curves_formers.SeatTests.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-WALLS",
+    "requirement": "MP-CAM-001",
+    "description": "Retire the six obsolete facing allowances and recover the two curved cheek ends. Preserve unrelated S1 cuts and the four straight interfaces.",
+    "paths": [
+      "scripts/curves/wall.py",
+      "scripts/curves/wall_data.py",
+      "scripts/curves/wall_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_walls.WallProfiles.test_present",
+      "missing": "test_curves_walls.WallProfiles.test_missing",
+      "corrupt": "test_curves_walls.WallProfiles.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-WALL-MILL",
+    "requirement": "MP-CAM-005",
+    "description": "Reproduce the finishing cuts for four straight walls and two independent local collar supports. Account for material remaining before drilling.",
+    "paths": [
+      "scripts/curves/wall_mill.py",
+      "scripts/curves/wall_mill_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_walls.WallMilling.test_present",
+      "missing": "test_curves_walls.WallMilling.test_missing",
+      "corrupt": "test_curves_walls.WallMilling.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-WALL-DRILL",
+    "requirement": "MP-CAM-002",
+    "description": "Check the three retained wing pilots in each of six wall and support pieces. Verify bridge holes, through bores and seats.",
+    "paths": [
+      "scripts/curves/wall_drill.py",
+      "scripts/curves/wall_tools.py"
+    ],
+    "tests": {
+      "present": "test_curves_walls.WallShots.test_present",
+      "missing": "test_curves_walls.WallShots.test_missing",
+      "corrupt": "test_curves_walls.WallShots.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-END-REWORK",
+    "requirement": "MP-CAM-005",
+    "description": "Simulate the six web end rebates and removal of the obsolete triangular ends on three shared cheeks. Preserve both layers of stock under every second finger.",
+    "paths": [
+      "scripts/curves/ends.py",
+      "scripts/curves/end_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_ends.EndCuts.test_present",
+      "missing": "test_curves_ends.EndCuts.test_missing",
+      "corrupt": "test_curves_ends.EndCuts.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-END-PILOTS",
+    "requirement": "MP-CAM-004",
+    "description": "Verify both registered edge pilots, depths and manual stops for each paired web.",
+    "paths": [
+      "scripts/curves/ends.py",
+      "scripts/curves/end_native.py"
+    ],
+    "tests": {
+      "present": "test_curves_ends.EndPilots.test_present",
+      "missing": "test_curves_ends.EndPilots.test_missing",
+      "corrupt": "test_curves_ends.EndPilots.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-SHEETS",
+    "requirement": "MP-CAM-001",
+    "description": "Select one profile per blank across 32 original setups, retaining the fixture sequence and S1 alterations. Reject older alternatives.",
+    "paths": [
+      "scripts/curves/handoff.py",
+      "scripts/run_curves.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_curves_handoff.SheetTests.test_present",
+      "missing": "test_curves_handoff.SheetTests.test_missing",
+      "corrupt": "test_curves_handoff.SheetTests.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVES-JOINT-HANDOFF",
+    "requirement": "MP-CAM-002",
+    "description": "Reconcile actual saved pilot locations against the corresponding head cycles in assembly coordinates for both layers of every new pair.",
+    "paths": [
+      "scripts/curves/handoff.py",
+      "scripts/curves/ends.py"
+    ],
+    "tests": {
+      "present": "test_curves_handoff.JointTests.test_present",
+      "missing": "test_curves_handoff.JointTests.test_missing",
+      "corrupt": "test_curves_handoff.JointTests.test_corrupt"
+    }
   }
 ]

@@ -1,5 +1,17 @@
 # Project state · 15 December 2026
 
+## All curved perimeters
+
+[PR #12](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/12) merged at `5eec1bfe527984f0fd175ee16fd7cabebb0c392d` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49627021428) on `8e93f9a3fa4f03eea91779f427330911f5f831b2`. The trees match. The base integrity, CAM archive, collar checks and 225 unit tests passed before editing the model.
+
+The owner requested S1 treatment on the remaining curved runs, four retained straight walls, two local collar supports and paired fingers and screws wherever space permits. The [corner candidate](docs/CURVED_PERIMETERS.md) changes 29 of 340 physical parts. The [whole assembly](sources/Curves/Curves_Assembly.FCStd) has SHA-256 `a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287`. Preserve S1 and the earlier references separately. The 2 mm setback and 16 mm support blanks are design proposals. No track riser moved. No strength testing was requested.
+
+Development checks cover 30 setbacks, 74 sockets, 12 fixing pairs, all 70 corner risers, 22 legs, 149 openings, 23 routes and 9,454 affected pairs. The corner bodies clear the door. Two pre-existing lip contacts remain unchanged. The six revised secondary web setups, three cheek tip cuts, wall and support operations and former sheet replays are digital studies. Check [the complete procedure](docs/ENGINEERING_CHECKS.md#curved-perimeter-replay), Curves.json and the exact commit in verification.json before relying on any test result. FreeCAD 1.1.4 checks the assembly and 1.0.0 checks CAM. Physical validation is NOT RUN. Manufacturing remains BLOCKED.
+
+## Corner survey
+
+The [six-run survey](docs/CURVED_PERIMETERS.md) records owner decisions, retained wall and collar interfaces, and a missed-socket defect on the S1 parent at `8e93f9a`. The pre-edit integrity, CAM import and collar checks and 225 tests passed. This checkpoint contains no geometry changes. Corner replay and physical trials are NOT RUN. Manufacturing remains BLOCKED.
+
 ## S1 curved fascia review
 
 [PR #11](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/11) merged at `2129619c0c96b8270f58dc1817331809411ee5eb` after [digital CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49609167783) on head `d3759803f5d9a4840d4933f4f46841d0c1e30fc9`. The merge and PR head trees match. On that base the local input, CAM and collar checks and 197 tests passed. Preserve the previous trial as a separate reference.
