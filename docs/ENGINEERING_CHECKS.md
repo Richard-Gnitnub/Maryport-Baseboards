@@ -2,6 +2,12 @@
 
 The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. This procedure applies to the subsequent controls. Manufacturing remains **BLOCKED**.
 
+## What the GitHub check means
+
+Only digital regression gates the pull request. GitHub waits for the test suite, CAD and CAM replay, digital negative controls and exact-commit evidence. The 60-minute job limit applies to those automated stages. No workshop action, inspection or physical sign-off is requested by CI. The progress log names each stage and shows elapsed time. The summary requires a successful replay and matching checkout. A failure still fails the pipeline.
+
+Read digital-replay.log in the Actions artifact for unedited standard output including older release notices. The live view separates those notices from the job result. Physical checks remain in the manufacturing record. Passing CI never authorises cutting.
+
 ## Recover context
 
 Check the remote, worktree, branch, exact HEAD, intended base and local edits before changing a model. Read [project state](../PROJECT_STATE.md), [requirements](../requirements/requirements.json) and the applicable decisions. Verify source hashes. Do this again after handoff or compaction. Preserve conflicting references and record the disagreement. A similarly named file, chat summary or passing historical report cannot replace a reviewed input.
@@ -24,6 +30,12 @@ The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported ma
 2. Add a unique record to [feature acceptance](../requirements/feature_acceptance.json). Use a requirement ID, acceptance description, exact changed paths and three distinct unittest IDs. Put new tests in a new module under `tests/`. The collar entry shows the format.
 3. The **present** test must accept an intact candidate. The **missing** test must detect omission. The **corrupt** test must detect a plausible defect, such as a shifted pilot retaining the same volume. Check the specific rejection reason. Use disposable copies and independent expectations. Repeat relevant native, assembly, export and manufacturing checks.
 4. The integration comparison checks source files, common CAD formats, build scripts and requirements against the Git event base. Existing inputs, tests, feature assignments and the lock are retained. Add new cases for new engineering paths. Reviewers must check that a claimed requirement and each test actually cover the change. New file types and unconventional generators require explicit coverage. Any intentional revision to a retained reference or approval requires separate owner review.
+
+## S1 perimeter trial
+
+The [S1 check](S1_PERIMETER.md) compares both native documents to the R15 source and checks the two web stations on both faces. The full run also reopens the R12 and replayed R13 saved paths. The four missed 06B slots serve as a required negative case. Inspect S1/Historical06B.json separately from S1/Joints.json and S1/Assembly.json. The separate [06B replay](S1_PERIMETER.md#corrected-06b-jobs) requires both repaired jobs, fresh native geometry and clone checks, registered saved and recomputed slot cuts, correct fixture and tab retention, and matching Sheet06B report hashes. An expected failure of the old toolpaths provides no machining clearance for the new geometry.
+
+The [S1 finishing check](S1_FINISHING.md) follows both replays. Require the two web sheet replacements, both C diamond setups, all eight finishing jobs and their saved and recomputed evidence. Check S1Finishing/verified.json against the S1 and Sheet06B reports and the R14 sheet identities. The original lower profiles must fail the finger-stock check.
 
 ## Diamond placement
 

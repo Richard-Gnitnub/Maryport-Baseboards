@@ -1,5 +1,15 @@
 # Project state · 15 December 2026
 
+## Digital CI and workshop validation
+
+The owner requested a separate digital result. The [CI procedure](docs/ENGINEERING_CHECKS.md#what-the-github-check-means) records stages and elapsed time. No workshop sign-off is required for a pull request. Existing release holds and retained evidence remain unchanged. The first PR #11 run was cancelled by owner request after the diamond checks. The revised reporting tests include a real failing pipeline and missing and stale reports. The local suite passed 197 cases. Use verification.json and the GitHub run for the exact tested revision.
+
+## S1 perimeter design trial
+
+[Compare the two shoulders and see the four missing slot cuts](docs/S1_PERIMETER.md). The owner requested one perimeter first. The separate [S1 frame](sources/S1/S1_Perimeter.FCStd) and [full assembly](sources/S1/S1_Assembly.FCStd) derive from the retained R15 master at 301c0f1. The two formers and both corresponding web ends change. The facing and mating interfaces stay fixed. C3B clearance was accepted separately. Track risers come last.
+
+The initial FreeCAD 1.1.4 trial and independent reconstruction agree on eight flush fingers, four fixing axes and no new overlap in 1,358 affected pairs. R12 and R13 saved 06B paths **FAIL** coverage for the original four sockets. The regression requires this historical defect to remain detectable. The [corrected jobs](docs/S1_PERIMETER.md#corrected-06b-jobs) cover all four original slots and all eight S1 slots respectively. Native FreeCAD development checks passed with both saved and solved paths. The first-face bores and seven-layer blank replay passed. Three inner tabs move on the widened copy only. The owner requested the [A–D finishing operations](docs/S1_FINISHING.md) for S1 only. Starting from ae9030f, keep both S1 documents and both 06B inputs unchanged. Native development replays passed 28 head seats, two web ends, four pilot axes and the retained C diamond operations. The original 09B and 01C profiles remove part of each new lower finger. The separate trial replacements preserve that stock. The local suite passed 194 tests. Check S1, Sheet06B and S1Finishing/verified.json against the tested commit and the root evidence in a full run. **Manufacturing remains BLOCKED** pending the inherited holds, physical setup, outer root finishing, rear-edge operations, fastener fit and machine validation. No other perimeter changed.
+
 ## Diamond placement screening
 
 [R15 merged in PR #9](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/9) at `c1fffb788d34d6b0d03e1e884889074399d2aa86` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49544259012) on `c73e2ab948b8e4df8415d6df89f015319215056f`. Their trees match. The owner requested placement tests and a whole-project assessment. Keep the assembly hash below, prior jobs and three installed sites unchanged. No additional plate locations were approved.

@@ -58,11 +58,23 @@ jobs:
           printf 'FREECAD_CMD=%s\n' "$tool_dir/freecadcmd" >> "$GITHUB_ENV"
       - name: Download the separate pinned assembly runtime
         run: bash scripts/install_assembly_runtime.sh "$RUNNER_TEMP/maryport-assembly-runtime"
-      - name: Verify inputs, acceptance cases, CAM, whole assembly and negative controls
+      - name: Digital checks · inputs, tests, CAD, CAM and negative controls
         shell: bash
         run: |
-          bash scripts/run_regression.sh "$BASE_COMMIT" \
-            "$RUNNER_TEMP/maryport-regression" "$RUNNER_TEMP/maryport-assembly-runtime"
+          set -euo pipefail
+          results="$RUNNER_TEMP/maryport-regression"
+          printf '%s\n' 'Digital checks only. Workshop trials are recorded separately.'
+          export PYTHONUNBUFFERED=1
+          bash scripts/run_regression.sh "$BASE_COMMIT" "$results" "$RUNNER_TEMP/maryport-assembly-runtime" |
+            tee "$RUNNER_TEMP/digital-replay.log" | python3 -B scripts/digital_ci.py
+          python3 -B scripts/digital_ci.py "$results/verification.json" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve unedited transcript
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/digital-replay.log" && -d "$RUNNER_TEMP/maryport-regression" ]]; then
+            mv "$RUNNER_TEMP/digital-replay.log" "$RUNNER_TEMP/maryport-regression/"
+          fi
       - name: Retain regression evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
