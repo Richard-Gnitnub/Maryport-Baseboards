@@ -1,0 +1,22 @@
+{
+  "title": "Maryport S1 · Exploded curved perimeter",
+  "status": "concept",
+  "source": "32ea300",
+  "parts": {
+    "A": "06B-02",
+    "B": "06B-01",
+    "C": "09B-03",
+    "D": "01C-02",
+    "J": "06D-11",
+    "K": "07D-01"
+  },
+  "details": [
+    "flush",
+    "inset"
+  ],
+  "excluded": [
+    "E"
+  ],
+  "svg_sha256": "36c9fd2c5f6c216730ba854f28db3ee0c14aecfdf730d0605d493d37867e54cd",
+  "png_sha256": "fe75afbb2fd4c0ba613e2b627b16c444a510001bb3811b5d4df888b28edc67fa"
+}

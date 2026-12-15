@@ -17,3 +17,9 @@ sources/R15/*.FCStd -text
 sources/S1/*.FCStd -text
 docs/s1/*.png -text
 sources/S1/CAM/*.FCStd -text
+
+# Keep native review documents and approved visual proofs byte-identical.
+sources/S1/Flush/*.FCStd -text
+docs/drawing-standard/reference/* -text
+docs/s1/flush/*.svg -text
+docs/s1/flush/*.png -text

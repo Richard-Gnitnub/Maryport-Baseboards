@@ -24,3 +24,9 @@ Use the [regression procedure](docs/ENGINEERING_CHECKS.md) and [feature register
 - Do not release G-code or recommend cutting until all mandatory engineering and workholding checks pass. Pin a verified Engineering Regression Framework version once available and approved. Do not invent adapter or simulation capabilities.
 - Work on feature branches. Submit all changes to main by pull request. The owner may review and merge their own passing pull requests. Agents must not approve, bypass protections or merge automatically. Permission to proceed does not grant permission to merge or override branch protections.
 - Update project state and traceability evidence for the exact commit before ending each development session. Record commands, tool versions, results, unresolved differences and next checks. Do not copy credentials, unrelated projects, private conversation text or third-party assets without permission.
+
+## Exploded assembly drawings
+
+Use the [review drawing standard](docs/drawing-standard/README.md) for every new or revised exploded assembly view. Begin with the common sheet template and the unchanged owner-selected example. Keep part letters stable across drawings, CAD and CAM. Record the native source digest. Supply the editable SVG, matching PNG, register and generator. Name new sheets *-exploded.svg under docs and identify their critical interfaces in plan and section.
+
+Render at the specified size. Check legibility, group movement, leaders, colour cues, omitted parts and alignment against the recomputed model. Compare visually with the reference at full and half size. Run the structural tests and retain the browser proof. Add a reproducible CAD-to-drawing comparison for each new design. Never treat a diagram as a clearance measurement or manufacturing approval. Do not replace the approved example to make a test pass.

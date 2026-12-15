@@ -133,7 +133,7 @@ def generate(doc, trial, models, records):
     doc.saveAs(str(OUT / sheet.FILES[trial]))
 
 
-def inspect(doc, trial, models, records, hashes, validated):
+def inspect(doc, trial, models, records, hashes, validated, centres=None, model_sha=None):
     require(
         all(
             j.Fixtures == ["G54"] and not j.PostProcessor and not j.PostProcessorOutputFile
@@ -155,7 +155,7 @@ def inspect(doc, trial, models, records, hashes, validated):
         require(obj.SourceCADObject == rec.source, "Source link changed")
         if trial:
             require(
-                not obj.ApprovedSolidSHA256 and obj.S1ModelSHA256 == MODELS["S1_Perimeter.FCStd"],
+                not obj.ApprovedSolidSHA256 and obj.S1ModelSHA256 == (model_sha or MODELS["S1_Perimeter.FCStd"]),
                 "Trial provenance",
             )
         for part in (obj, clone):
@@ -177,7 +177,8 @@ def inspect(doc, trial, models, records, hashes, validated):
     )
     op = doc.ApprovedBores001
     ((ref, links),) = op.Base
-    centres = sheet.holes(trial)
+    if centres is None:
+        centres = sheet.holes(trial)
     require(
         op.FinalDepth.Value == -12
         and op.StartDepth.Value == 0

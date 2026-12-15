@@ -1,0 +1,23 @@
+{
+  "title": "Maryport S1 · Flush curved perimeter",
+  "status": "Design review",
+  "source": "efdf0259",
+  "parts": {
+    "A": "06B-02",
+    "B": "06B-01",
+    "C": "09B-03",
+    "D": "01C-02",
+    "J": "06D-11",
+    "K": "07D-01"
+  },
+  "details": [
+    "flush",
+    "inset"
+  ],
+  "excluded": [
+    "E"
+  ],
+  "cad_sha256": "efdf02590530853855cd021b9915b133b9aea21764c0cce6ee0f56fe4a4afe67",
+  "svg_sha256": "7e09417cf8d064171c3d8416a60e8143b78d718bf6d6b7ec7ef0d2637dd89c3a",
+  "png_sha256": "8c02dd147bb0f517f4ece7ab0307dfb5c308fdd88768eacfd5eca0d7aede4a84"
+}

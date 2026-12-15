@@ -47,9 +47,9 @@ def pilot_volume():
     return math.pi * (14 - 2 / 3 / math.tan(math.radians(59)))
 
 
-def cycles(mark, stage, commands):
+def cycles(mark, stage, commands, flush=False):
     if stage == "Seats":
-        return seat_axes.validate(mark, commands)
+        return seat_axes.validate(mark, commands, flush)
     x, y = pilot(mark, stage)["local_xy"]
     clear = ("G0", {"Z": 12, "F": 0})
     require(
@@ -76,13 +76,13 @@ def cycles(mark, stage, commands):
     return [cut]
 
 
-def check_path(mark, stage, commands, stop):
+def check_path(mark, stage, commands, stop, flush=False):
     require(stop == PARK, "Changed stop or park")
     if stage == "Face":
         from s1 import end_face
 
         return end_face.validate(mark, commands)
-    return cycles(mark, stage, commands)
+    return cycles(mark, stage, commands, flush)
 
 
 def signature(commands):
@@ -94,7 +94,7 @@ def signature(commands):
     return sha256(json.dumps(rows, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
-def archived(path, mark, stage):
+def archived(path, mark, stage, flush=False):
     """Read raw active paths, registration, links and tooling before a native solve."""
     with ZipFile(path) as z:
         require(
@@ -142,18 +142,18 @@ def archived(path, mark, stage):
             for name, p in commands[:-1]:
                 if name in ("G0", "G81"):
                     p["F"] = 0
-        check_path(mark, stage, commands, list(path_commands(z, objects["Stop"])))
+        check_path(mark, stage, commands, list(path_commands(z, objects["Stop"])), flush)
         return signature(commands)
 
 
-def reconcile(joints, jobs):
+def reconcile(joints, jobs, flush=False):
     """Check the saved cycles in assembly space against four independent CAD rows."""
     expected = {(row["former"], row["part"]): row for row in joints}
     require(len(joints) == len(expected) == 4, "Missing joint evidence")
     pairs = []
     for former in ("A", "B"):
         seats = jobs[(former, "Seats")]
-        rows = seat_axes.register(former)
+        rows = seat_axes.register(former, flush)
         require(len(seats) == len(rows), "Missing head seat")
         for mark in ("C", "D"):
             stage = "Upper" if former == "A" else "Lower"

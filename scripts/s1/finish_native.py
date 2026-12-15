@@ -67,9 +67,9 @@ def controller(doc, job, number):
 FLAGS = ("PeckEnabled", "DwellEnabled", "KeepToolDown", "feedRetractEnabled", "AddTipLength")
 
 
-def drill_spec(mark, stage):
+def drill_spec(mark, stage, flush=False):
     seat = stage == "Seats"
-    points = seat_axes.points(mark) if seat else [spec.pilot(mark, stage)["local_xy"]]
+    points = seat_axes.points(mark, flush) if seat else [spec.pilot(mark, stage)["local_xy"]]
     settings = {
         "StartDepth": 0 if seat else -12,
         "FinalDepth": -2.1 if seat else -26,
@@ -80,7 +80,7 @@ def drill_spec(mark, stage):
     return [V(x, y, settings["StartDepth"]) for x, y in points], settings
 
 
-def build(path, mark, stage, raw, target):
+def build(path, mark, stage, raw, target, flush=False):
     number = spec.STAGES[stage]
     doc = App.newDocument("S1Secondary")
     try:
@@ -118,7 +118,7 @@ def build(path, mark, stage, raw, target):
             op = doc.addObject("Path::FeaturePython", "Cut")
             op.Proxy = Drilling.ObjectDrilling(op, op.Name, job)
             op.Base = []
-            locations, settings = drill_spec(mark, stage)
+            locations, settings = drill_spec(mark, stage, flush)
             op.Locations = locations
             for key, val in settings.items():
                 op.setExpression(key, None)
@@ -127,7 +127,7 @@ def build(path, mark, stage, raw, target):
                 setattr(op, flag, False)
             op.ExtraOffset = "None"
             op.Label = (
-                f"{mark} · 14 outward head seats · Ø6.2 × 90°"
+                f"{mark} · {len(locations)} outward head seats · Ø6.2 × 90°"
                 if stage == "Seats"
                 else spec.pilot(mark, stage)["joint"] + " · Ø2 edge pilot · 14 mm including point"
             )
@@ -188,7 +188,7 @@ def active(doc):
     )
 
 
-def verify(doc, mark, stage, raw, target, signature):
+def verify(doc, mark, stage, raw, target, signature, flush=False):
     active(doc)
     job = doc.JobS1
     op = doc.Cut
@@ -212,7 +212,7 @@ def verify(doc, mark, stage, raw, target, signature):
     )
     tool_check(doc, stage)
     commands = web.motions(op)
-    cuts = spec.check_path(mark, stage, commands, web.motions(doc.Stop))
+    cuts = spec.check_path(mark, stage, commands, web.motions(doc.Stop), flush)
     require(spec.signature(commands) == signature, "Saved and solved S1 motion mismatch")
     stock_in = job.Stock.Shape
     errors = [
@@ -229,7 +229,7 @@ def verify(doc, mark, stage, raw, target, signature):
         )
         evidence["profile"] = end_stock.compare(mark, stock_in, target, commands)
     else:
-        locations, settings = drill_spec(mark, stage)
+        locations, settings = drill_spec(mark, stage, flush)
         require(
             type(op.Proxy) is Drilling.ObjectDrilling
             and not op.Base
@@ -241,7 +241,7 @@ def verify(doc, mark, stage, raw, target, signature):
             "S1 drill setup",
         )
         if stage == "Seats":
-            actual = seat_stock.simulate(mark, stock_in, commands)
+            actual = seat_stock.simulate(mark, stock_in, commands, flush)
         else:
             actual = stock_in.cut(web.drill(cuts, 1, 118)).removeSplitter()
             require(
@@ -266,7 +266,7 @@ def verify(doc, mark, stage, raw, target, signature):
             evidence["pilot_bound_mm3"] = bound
             errors.append(residual + bound)
         if stage == "Seats":
-            evidence["seats"] = seat_stock.difference(actual, target, mark, commands)
+            evidence["seats"] = seat_stock.difference(actual, target, mark, commands, flush)
             errors.append(evidence["seats"]["max_difference_mm3"])
         evidence["cuts"] = cuts
     return dict(
@@ -278,7 +278,7 @@ def verify(doc, mark, stage, raw, target, signature):
     )
 
 
-def controls(doc, mark, stage):
+def controls(doc, mark, stage, flush=False):
     # Change the actual editable operation, then check the new FreeCAD path.
     op = doc.Cut
 
@@ -287,14 +287,14 @@ def controls(doc, mark, stage):
         setattr(obj, key, damaged)
         solve(doc)
         try:
-            spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop))
+            spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop), flush)
         except ValueError as exc:
             require(str(exc) == reason, "Unexpected failure for " + key)
         else:
             raise ValueError("Accepted invalid " + key)
         setattr(obj, key, original)
         solve(doc)
-        spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop))
+        spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop), flush)
 
     if stage == "Face":
         lines = list(op.Gcode)
@@ -330,7 +330,7 @@ def controls(doc, mark, stage):
         op.FinalDepth = depth + 0.2
         solve(doc)
         try:
-            spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop))
+            spec.check_path(mark, stage, web.motions(op), web.motions(doc.Stop), flush)
         except ValueError as exc:
             reason = (
                 "Incorrect T4 countersink cycle"
@@ -355,20 +355,20 @@ def controls(doc, mark, stage):
     return spec.CONTROLS + ([] if stage == "Face" else ["shallow cut"])
 
 
-def trial(out, mark, stage, raw, target):
+def trial(out, mark, stage, raw, target, flush=False):
     (name,) = [k for k, v in spec.JOBS.items() if v == (mark, stage)]
     path = out / name
     require(not path.exists(), "Stale S1 job")
     print("Checking " + name, flush=True)
-    build(path, mark, stage, raw, target)
+    build(path, mark, stage, raw, target, flush)
     checksum = digest(path)
-    signature = spec.archived(path, mark, stage)
+    signature = spec.archived(path, mark, stage, flush)
     doc = App.openDocument(str(path))
     try:
-        saved = verify(doc, mark, stage, raw, target, signature)
+        saved = verify(doc, mark, stage, raw, target, signature, flush)
         solve(doc)
-        solved = verify(doc, mark, stage, raw, target, signature)
-        faults = controls(doc, mark, stage)
+        solved = verify(doc, mark, stage, raw, target, signature, flush)
+        faults = controls(doc, mark, stage, flush)
     finally:
         App.closeDocument(doc.Name)
     require(digest(path) == checksum, "CAM archive changed")

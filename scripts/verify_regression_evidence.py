@@ -84,6 +84,8 @@ def verify(results):
     from run_s1_finishing import validate as verify_finishing
     finishing = verify_finishing(results/'S1Finishing', results/'R14', commit)
     files.update({'S1Finishing/'+k: v for k, v in finishing.items()})
+    from run_flush import validate as verify_flush
+    files.update(verify_flush(results, results/'R14', commit))
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

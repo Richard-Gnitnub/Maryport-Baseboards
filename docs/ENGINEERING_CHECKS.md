@@ -51,6 +51,8 @@ The full workflow also [rebuilds R14](R14_WIRING.md) in FreeCAD 1.1.4. The nativ
 
 ## R13 review candidate
 
+The [S1 curved fascia](S1_FLUSH.md) runs after the original S1 checks. Node.js 22 or newer runs the vector generator with built-in modules. The independent assembly worker uses the pinned FreeCAD 1.1.4 runtime. It supplies recomputed contours for a byte comparison with the SVG. See the [drawing standard](drawing-standard/README.md) for visual review and the separate browser proof.
+
 Run the full workflow below. It retains R12 and adds the [R13 construction, native controls, whole assembly and CAM replay](R13_CORRECTIVE_REVIEW.md). Inspect the root verification report and the R13 folder together. A failed, skipped or incomplete stage blocks the review. Resolve design decisions separately before release.
 
 ## Reproduce the complete workflow
