@@ -23,7 +23,7 @@ def local(mark, shape):
     return work
 
 
-def _inspect(mark, solid, seated):
+def _inspect(mark, solid, seated, flush=False):
     """Verify the cylindrical wall and both cone rims at every registered centre."""
     require(solid.isValid() and len(solid.Solids) == 1, "Invalid former geometry")
     walls = []
@@ -34,8 +34,9 @@ def _inspect(mark, solid, seated):
             walls.append(face)
         if isinstance(surf, Part.Cone):
             cones.append(face)
-    require(len(walls) == 14 and len(cones) == (14 if seated else 0), "Former bore count")
-    for x, y in seat_axes.points(mark):
+    count = 12 if flush else 14
+    require(len(walls) == count and len(cones) == (count if seated else 0), "Former bore count")
+    for x, y in seat_axes.points(mark, flush):
 
         def centred(faces, x=x, y=y):
             matches = [
@@ -73,30 +74,30 @@ def _inspect(mark, solid, seated):
             )
 
 
-def blank(mark, target):
-    """Fill only the 14 seats. Retain all Ø3.5 through holes and the S1 profiles."""
-    _inspect(mark, target, True)
+def blank(mark, target, flush=False):
+    """Fill only the seats. Retain all Ø3.5 through holes and the S1 profiles."""
+    _inspect(mark, target, True, flush)
     plugs, bores = [], []
-    for x, y in seat_axes.points(mark):
+    for x, y in seat_axes.points(mark, flush):
         plugs.append(Part.makeCylinder(3.2, 2, V(x, y, -2)))
         bores.append(Part.makeCylinder(1.75, 14, V(x, y, -13)))
     raw = target.fuse(Part.makeCompound(plugs)).cut(Part.makeCompound(bores)).removeSplitter()
-    _inspect(mark, raw, False)
-    require(abs(raw.Volume - target.Volume - seat_axes.removed()) < 1e-4, "Former blank volume")
+    _inspect(mark, raw, False, flush)
+    require(abs(raw.Volume - target.Volume - seat_axes.removed(flush)) < 1e-4, "Former blank volume")
     return raw.Solids[0]
 
 
-def simulate(mark, stock, commands):
+def simulate(mark, stock, commands, flush=False):
     """Subtract the T4 tip sweep ending at the actual G81 depth, flat Ø2 to Ø8."""
-    cuts = seat_axes.validate(mark, commands)
+    cuts = seat_axes.validate(mark, commands, flush)
     cutters = [Part.makeCone(1, 4, 3, V(row["X"], row["Y"], row["Z"])) for row in cuts]
     result = stock.cut(Part.makeCompound(cutters)).removeSplitter()
-    _inspect(mark, result, True)
-    require(abs(stock.Volume - result.Volume - seat_axes.removed()) < 1e-4, "Former seat volume")
+    _inspect(mark, result, True, flush)
+    require(abs(stock.Volume - result.Volume - seat_axes.removed(flush)) < 1e-4, "Former seat volume")
     return result.Solids[0]
 
 
-def difference(actual, target, mark, commands):
+def difference(actual, target, mark, commands, flush=False):
     """Guard against near-coincident OCCT surfaces in six-decimal saved paths."""
     for s in (actual, target):
         require(s.isValid() and len(s.Solids) == 1 and s.Volume > 0, "Invalid former")
@@ -108,7 +109,7 @@ def difference(actual, target, mark, commands):
     )
     # At sub-micrometre offsets a direct Boolean can return the entire solid.
     # Bound the displacement analytically in addition to the geometric comparison.
-    bound = seat_axes.displacement_bound(mark, commands)
+    bound = seat_axes.displacement_bound(mark, commands, flush)
     tolerance = 1e-6
     residual = abs(actual.cut(target, tolerance).Volume) + abs(target.cut(actual, tolerance).Volume)
     require(residual + bound < 1e-4, "Former symmetric difference")

@@ -1,5 +1,13 @@
 # Project state · 15 December 2026
 
+## S1 curved fascia review
+
+[PR #11](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/11) merged at `2129619c0c96b8270f58dc1817331809411ee5eb` after [digital CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49609167783) on head `d3759803f5d9a4840d4933f4f46841d0c1e30fc9`. The merge and PR head trees match. On that base the local input, CAM and collar checks and 197 tests passed. Preserve the previous trial as a separate reference.
+
+The owner approved the [exploded concept](docs/drawing-standard/reference/approved-example.svg) and removal of the two old front notches. The [S1-only revision](docs/S1_FLUSH.md) removes E, extends the two glue edges to the mating cheeks and keeps C and D inside the curve. The 2.00 mm minimum setback is provisional. The proposed work changes no other module or track riser. The new [drawing standard](docs/drawing-standard/README.md) keeps the accepted example, a reusable template, browser proof, native projection replay and independent callout checks together.
+
+Development checks passed 225 tests. The trial uses FreeCAD 1.1.4 for the two native documents and 1.0.0 for revised CAM. Check the [source hashes](scripts/flush/source.py) and inspect Flush.json for the exact commit, 16 active jobs, four pilot matches and drawing evidence. Use the [full replay](docs/ENGINEERING_CHECKS.md) to bind those reports to the integration base. The pre-existing door contacts are confined to LipWell and LipWall at Z 1500.2–1500.4 mm. Neither changed. Keep them separate from the S1 frame check. Physical validation is NOT RUN. Manufacturing remains BLOCKED.
+
 ## Digital CI and workshop validation
 
 The owner requested a separate digital result. The [CI procedure](docs/ENGINEERING_CHECKS.md#what-the-github-check-means) records stages and elapsed time. No workshop sign-off is required for a pull request. Existing release holds and retained evidence remain unchanged. The first PR #11 run was cancelled by owner request after the diamond checks. The revised reporting tests include a real failing pipeline and missing and stale reports. The local suite passed 197 cases. Use verification.json and the GitHub run for the exact tested revision.

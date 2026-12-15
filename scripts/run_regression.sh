@@ -101,5 +101,7 @@ stage 'Recomputing 06B sheet paths'
 python3 scripts/run_s1_cam.py "$results/Sheet06B" --runtime "$runtime"
 stage 'Recomputing S1 seat and pilot jobs'
 python3 scripts/run_s1_finishing.py "$results" --runtime "$runtime"
+stage 'Checking the flush S1 assembly, CAD drawing, cheek sheets and former jobs'
+python3 scripts/run_flush.py "$results" --runtime "$runtime"
 stage 'Validating evidence for this commit'
 python3 scripts/verify_regression_evidence.py "$results"

@@ -56,7 +56,7 @@ def diamond(folder, record):
     return files
 
 
-def verify_motion(mark, stage, result, signature):
+def verify_motion(mark, stage, result, signature, flush=False):
     require(
         result["signature"] == signature and 0 <= result["max_difference_mm3"] < 1e-4,
         "S1 path signature or stock residual",
@@ -80,7 +80,7 @@ def verify_motion(mark, stage, result, signature):
     for words in result["cuts"]:
         commands.extend([("G0", {"X": words["X"], "Y": words["Y"], "F": 0}), ("G81", words)])
     commands.extend([("G80", {}), clear, ("G0", {"Z": 12})])
-    spec.cycles(mark, stage, commands)
+    spec.cycles(mark, stage, commands, flush)
     require(
         result["commands"] == len(commands) and spec.signature(commands) == signature,
         "S1 cycle mismatch",
@@ -88,11 +88,11 @@ def verify_motion(mark, stage, result, signature):
     if stage == "Seats":
         seat = result["seats"]
         require(
-            abs(result["removed_mm3"] - seat_axes.removed()) < 1e-4
+            abs(result["removed_mm3"] - seat_axes.removed(flush)) < 1e-4
             and abs(seat["signed_delta_mm3"]) < 1e-4
             and seat["boolean_tolerance_mm"] == 1e-6
             and seat["boolean_residual_mm3"] >= 0
-            and seat["displacement_bound_mm3"] == seat_axes.displacement_bound(mark, commands)
+            and seat["displacement_bound_mm3"] == seat_axes.displacement_bound(mark, commands, flush)
             and seat["boolean_residual_mm3"] + seat["displacement_bound_mm3"]
             == seat["max_difference_mm3"]
             <= result["max_difference_mm3"],

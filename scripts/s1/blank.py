@@ -20,8 +20,8 @@ from verify_profile_controls import (
 FIXTURE_SHA = "137e47334de0949c9f17a871b86e7d0bab7f07acc7d3cb8f9beea4680e364664"
 
 
-def _profiles(raw, source, trial):
-    """Compare saved tabs to the archived schedule. Only three inner centres can move."""
+def _profiles(raw, source, trial, outer=None):
+    """Compare saved tabs to the archived schedule. The flush trial also shifts four outer tabs."""
     with reference_archive() as package:
         schedule = tab_schedules(package)[source]
         retained = package.read(source)
@@ -34,9 +34,13 @@ def _profiles(raw, source, trial):
             "06B holding tab inventory changed",
         )
         for name in tags:
-            if trial and name.startswith("InnerTabs"):
+            if trial and (name.startswith("InnerTabs") or outer is not None):
                 part = name[-6:].replace("_", "-")
-                points = list(map(tuple, bridges.positions(part)))
+                points = (
+                    list(map(tuple, bridges.positions(part)))
+                    if name.startswith("InnerTabs")
+                    else outer[name]
+                )
                 compare_fields(
                     expected[name],
                     actual[name],
@@ -53,7 +57,7 @@ def _profiles(raw, source, trial):
             check_tabs(candidate, actual[name], points)
 
 
-def replay(path, trial, order, inner_report, boundaries):
+def replay(path, trial, order, inner_report, boundaries, outer=None):
     """Require valid source hashes before loading the retained stock replay."""
     job, _, opening, _, _ = sockets.register()
     (fixture,) = [
@@ -81,7 +85,7 @@ def replay(path, trial, order, inner_report, boundaries):
     )
     stage["after"] = operations_after
     raw = path.read_bytes()
-    _profiles(raw, job["path"], trial)
+    _profiles(raw, job["path"], trial, outer)
     openings = opening["openings"]
     if trial:
         bridges.verify(inner_report)
@@ -108,7 +112,7 @@ def replay(path, trial, order, inner_report, boundaries):
     require(
         [row["operation"] for row in features] == operations_after[:-4]
         and all(row["floor_mm"] == -12 for row in features)
-        and features[0]["openings"] == (28 if trial else 24)
+        and features[0]["openings"] == (28 if trial and outer is None else 24)
         and all(row["openings"] == 1 for row in features[1:]),
         "06B missing through-cuts in stock replay",
     )

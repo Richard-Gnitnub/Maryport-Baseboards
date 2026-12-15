@@ -549,5 +549,133 @@
       "missing": "test_digital_ci.DigitalTests.test_missing",
       "corrupt": "test_digital_ci.DigitalTests.test_corrupt"
     }
+  },
+  {
+    "id": "S1-FLUSH-FRAME",
+    "requirement": "MP-GEO-002",
+    "description": "Replace E with a continuous tangent glue edge on both S1 formers. Close the two cheek ends, retain all other joints, measure both web setbacks and check the affected assembly.",
+    "paths": [
+      "sources/S1/Flush/S1_Perimeter.FCStd",
+      "sources/S1/Flush/S1_Assembly.FCStd",
+      "scripts/flush/source.py",
+      "scripts/flush/model.py",
+      "scripts/flush/gui.py",
+      "scripts/generate_flush.py",
+      "scripts/flush/accept.py",
+      "scripts/flush/check.py",
+      "scripts/run_flush_assembly.py"
+    ],
+    "tests": {
+      "present": "test_flush_assembly.FlushAssemblyTests.test_present",
+      "missing": "test_flush_assembly.FlushAssemblyTests.test_missing",
+      "corrupt": "test_flush_assembly.FlushAssemblyTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FLUSH-CHEEKS",
+    "requirement": "MP-CAM-002",
+    "description": "Eliminate the front recess cut on both mating cheeks at every depth. Verify saved and recomputed profiles, bevel stock and unrelated operations.",
+    "paths": [
+      "scripts/flush/cheeks.py",
+      "scripts/flush/cheek_native.py",
+      "scripts/run_flush_cheeks.py"
+    ],
+    "tests": {
+      "present": "test_flush_cheeks.CheekTests.test_present",
+      "missing": "test_flush_cheeks.CheekTests.test_missing",
+      "corrupt": "test_flush_cheeks.CheekTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FLUSH-02D",
+    "requirement": "MP-CAM-001",
+    "description": "Retire only the 02D-04 facing allowance and its six tabs from the original nest. Preserve all companions, fixtures, handoffs and tool changes.",
+    "paths": [
+      "scripts/flush/cheeks.py",
+      "scripts/flush/cheek_native.py",
+      "scripts/run_flush_cheeks.py"
+    ],
+    "tests": {
+      "present": "test_flush_cheeks.FacingTests.test_present",
+      "missing": "test_flush_cheeks.FacingTests.test_missing",
+      "corrupt": "test_flush_cheeks.FacingTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FLUSH-06B",
+    "requirement": "MP-CAM-002",
+    "description": "Require matching 06B sheet profiles, eight slots, 24 remaining clearances, all inner and outer retaining tabs and no obsolete E features.",
+    "paths": [
+      "scripts/flush/former.py",
+      "scripts/flush/former_native.py",
+      "scripts/run_flush_formers.py",
+      "scripts/s1/blank.py",
+      "scripts/s1/cam_native.py"
+    ],
+    "tests": {
+      "present": "test_flush_formers.FormerTests.test_present",
+      "missing": "test_flush_formers.FormerTests.test_missing",
+      "corrupt": "test_flush_formers.FormerTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FLUSH-SEATS",
+    "requirement": "MP-CAM-002",
+    "description": "Keep twelve head seats per revised former. Verify the new part and clone, active cycles, stock removal and manual stop against the retained axes.",
+    "paths": [
+      "scripts/flush/former_native.py",
+      "scripts/run_flush_formers.py",
+      "scripts/run_s1_finishing.py",
+      "scripts/s1/finish_native.py",
+      "scripts/s1/finishing.py",
+      "scripts/s1/seat_axes.py",
+      "scripts/s1/seat_stock.py"
+    ],
+    "tests": {
+      "present": "test_flush_formers.SeatTests.test_present",
+      "missing": "test_flush_formers.SeatTests.test_missing",
+      "corrupt": "test_flush_formers.SeatTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-FLUSH-HANDOFF",
+    "requirement": "MP-CAM-005",
+    "description": "Select the six applicable sheet jobs and ten associated setups. Match both saved and recomputed seat cycles to all four retained web pilots and native axes.",
+    "paths": [
+      "scripts/flush/handoff.py",
+      "scripts/run_flush.py",
+      "scripts/verify_regression_evidence.py",
+      "scripts/run_regression.sh"
+    ],
+    "tests": {
+      "present": "test_flush_handoff.HandoffTests.test_present",
+      "missing": "test_flush_handoff.HandoffTests.test_missing",
+      "corrupt": "test_flush_handoff.HandoffTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-REVIEW-DRAWING",
+    "requirement": "MP-REL-001",
+    "description": "Retain the selected visual example, part keys, plan and section, and reproduce the S1 exploded sheet from recomputed CAD faces.",
+    "paths": [
+      "docs/drawing-standard/README.md",
+      "docs/drawing-standard/reference/approved-example.svg",
+      "docs/drawing-standard/reference/approved-example.png",
+      "docs/drawing-standard/reference/approved-example.json",
+      "docs/drawing-standard/check.py",
+      "docs/drawing-standard/render.cjs",
+      "docs/drawing-standard/sheet.cjs",
+      "docs/s1/flush/draw.cjs",
+      "docs/s1/flush/S1-exploded.svg",
+      "docs/s1/flush/S1-exploded.png",
+      "docs/s1/flush/S1-exploded.json",
+      "scripts/flush/proof.py",
+      "scripts/flush/drawing.py"
+    ],
+    "tests": {
+      "present": "test_drawing_standard.DrawingTests.test_present",
+      "missing": "test_drawing_standard.DrawingTests.test_missing",
+      "corrupt": "test_drawing_standard.DrawingTests.test_corrupt"
+    }
   }
 ]
