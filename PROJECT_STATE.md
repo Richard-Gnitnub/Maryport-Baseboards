@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## C2 web clearance · positions for review
+
+The owner agreed 40 mm minimum and 50 mm target clearance from mating cheeks. The [matched plan views](docs/c2-clearance/C2-web-clearance.svg) compare C2A Web 08 and C2B Web 03 at Web 07 commit `1d5e5c12efc9376e290dd06d07bfe1256a75db65` with [two proposed moves](docs/c2-clearance/README.md). Each proposed tip is 2.00 mm inside both former curves. All four rear sockets require wider lands at the existing pitches. Current webs remain at their original positions pending review.
+
+The pre-edit suite passed 319 cases. Three new tests check the drawing and reject loss or displacement. Exact-commit evidence accompanies the review. No CAD, viewer or CAM changes. Revised assembly fit, manufacturing simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+
 ## Web 07 · items 1–3 integrated for design review
 
 [Design and joint register](docs/WEB07_INTEGRATION.md) · [Native assembly](sources/Web07/Curves_Assembly.FCStd) · [Review viewer](sources/Web07/Curves.html)

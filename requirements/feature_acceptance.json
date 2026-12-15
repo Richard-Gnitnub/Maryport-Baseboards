@@ -1114,5 +1114,24 @@
       "missing": "test_web07_viewer.ViewerTests.test_missing",
       "corrupt": "test_web07_viewer.ViewerTests.test_corrupt"
     }
+  },
+  {
+    "id": "C2-WEB-CHEEK-POSITIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Compare the current and proposed C2A Web 08 and C2B Web 03 positions in plan. Require the 40 mm cheek clearance boundary and 50 mm trial edge gaps, fixed cheek positions, both movements, unchanged 2 mm tip setbacks and a digest-verified Web 07 reference. Drawing only.",
+    "paths": [
+      "docs/c2-clearance/C2-web-clearance.json",
+      "docs/c2-clearance/C2-web-clearance.png",
+      "docs/c2-clearance/C2-web-clearance.svg",
+      "docs/c2-clearance/README.md",
+      "docs/c2-clearance/draw.cjs",
+      "docs/c2-clearance/measure.py",
+      "docs/c2-clearance/positions.json"
+    ],
+    "tests": {
+      "present": "test_c2_cheek_clearance.C2Positions.test_present",
+      "missing": "test_c2_cheek_clearance.C2Positions.test_missing",
+      "corrupt": "test_c2_cheek_clearance.C2Positions.test_corrupt"
+    }
   }
 ]
