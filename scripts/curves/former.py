@@ -28,6 +28,14 @@ from verify_profile_controls import (
     tab_schedules,
 )
 
+# Group by measured replay time. Keep each seat setup with its source blank.
+GROUPS = {
+    "Formers-a": ("03A", "09A", "01B"),
+    "Formers-b": ("05A", "04A", "02A"),
+    "Formers-c": ("08A", "01A", "06A", "02B"),
+}
+ORDER = sorted(slots.SHEETS, key=lambda k: -len(slots.parts(k)))
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -330,7 +338,7 @@ def replay(out, blank, source):
     }
 
 
-def run(results, out, runtime):
+def build(results, out, runtime, blanks):
     inputs()
     wheel = runtime / "shapely.whl"
     require(
@@ -349,15 +357,21 @@ def run(results, out, runtime):
             with ZipFile(wheel) as z:
                 z.extractall(work / "wheel")
             with ThreadPoolExecutor(max_workers=3) as pool:
-                order = sorted(parents, key=lambda k: -len(slots.parts(k)))
-                tasks = {k: pool.submit(launch, results, out, work, k, parents[k]) for k in order}
+                tasks = {k: pool.submit(launch, results, out, work, k, parents[k]) for k in blanks}
                 rows = []
                 for k, task in tasks.items():
                     task.result()
                     rows.append(replay(out, k, parents[k]))
     finally:
         sys.path.remove(directory)
-    jobs = sorted([name(k) for k in parents] + [seats.filename(k) for k in slots.PRIOR])
+    return rows
+
+
+def summarize(out, rows):
+    """Apply the same complete inventory checks regardless of worker order."""
+    require(sorted(r["blank"] for r in rows) == slots.SHEETS, "Missing or duplicate former")
+    rows = sorted(rows, key=lambda r: ORDER.index(r["blank"]))
+    jobs = sorted([name(k) for k in ORDER] + [seats.filename(k) for k in slots.PRIOR])
     metrics = {
         k: sum(row[k] for row in rows)
         for k in ("through", "prior_missing", "slots", "moved_tabs", "seats")
@@ -382,3 +396,44 @@ def run(results, out, runtime):
         files={p.name: digest(p) for p in out.iterdir() if p.suffix in (".json", ".FCStd")},
         **metrics,
     )
+
+
+def run(results, out, runtime):
+    return summarize(out, build(results, out, runtime, ORDER))
+
+
+def group_report(out, group, rows, commit):
+    blanks = GROUPS[group]
+    require([r["blank"] for r in rows] == list(blanks), "Wrong former group")
+    files = []
+    for row in rows:
+        k = row["blank"]
+        setups = [seats.filename(p) for p in slots.parts(k)]
+        require(row["sheet"] == name(k) and row["seat_setups"] == setups, "Wrong former setups")
+        files.extend((name(k), k + ".json", k + "_stock.json", *setups))
+    require(
+        all((out / f).is_file() and not (out / f).is_symlink() for f in files),
+        "Missing former output",
+    )
+    return {
+        "group": group,
+        "commit": commit,
+        "model": SHA,
+        "wheel": WHEEL_SHA256,
+        "sequence": rows,
+        "hashes": {f: digest(out / f) for f in files},
+    }
+
+
+def assemble(out, reports, parents, commit):
+    require(reports.keys() == GROUPS.keys(), "Missing or unexpected former group")
+    rows = []
+    for group, report in reports.items():
+        batch = report["sequence"]
+        require(report == group_report(out, group, batch, commit), "Stale former group " + group)
+        for row in batch:
+            require(
+                row["prior_sha256"] == parents[row["blank"]][1]["sha256"], "Changed parent sheet"
+            )
+        rows.extend(batch)
+    return summarize(out, rows)

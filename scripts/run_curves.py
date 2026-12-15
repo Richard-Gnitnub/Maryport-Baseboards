@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from multiprocessing import get_context
 from pathlib import Path
 
-from curves import accept, ends, handoff, source
+from curves import accept, ends, former, handoff, source, wall
 from engineering_integrity import git
 from r14.plan import ROOT, digest, require
 
@@ -128,54 +128,86 @@ def validate(results, commit):
     return {**record["files"], path.name: digest(path)}
 
 
-def run(results, runtime):
-    from curves import former, wall
-
+def checkout(results, *, flush=False):
     commit = git("rev-parse", "HEAD").decode().strip()
     require(
         not git("status", "--porcelain")
-        and not results.is_relative_to(ROOT)
-        and handoff.read(results / "Flush.json")["commit"] == commit,
-        "Fresh S1 results required",
+        and not results.resolve().is_relative_to(ROOT)
+        and not (results / "Curves").is_symlink()
+        and not (results / "parallel").is_symlink()
+        and digest(source.MODEL) == source.SHA,
+        "Use a clean candidate and separate corner results",
     )
-    folder = results / "Curves"
-    folder.mkdir()
-
-    def component(name, report):
-        write(
-            folder / (name + ".json"),
-            dict(
-                commit=commit,
-                model=source.SHA,
-                report=report,
-                hashes=artifacts(folder / name),
-            ),
+    if flush:
+        require(
+            handoff.read(results / "Flush.json")["commit"] == commit, "Fresh S1 results required"
         )
-        print("PASS", name, len(report["jobs"]), "corner jobs", flush=True)
+    return commit
 
+
+def component(folder, name, report, commit):
+    write(
+        folder / (name + ".json"),
+        {
+            "commit": commit,
+            "model": source.SHA,
+            "report": report,
+            "hashes": artifacts(folder / name),
+        },
+    )
+    print("PASS", name, len(report["jobs"]), "corner jobs", flush=True)
+
+
+def run_component(results: Path, runtime: Path, name: str):
+    """One isolated worker. Only walls read the three substituted S1 cheek sheets."""
+    workers = {"Assembly": accept.run, "Ends": ends.run, "Walls": wall.run, "Formers": former.run}
+    require(name in workers or name in former.GROUPS, "Unknown corner component")
+    commit = checkout(results, flush=name == "Walls")
+    folder = results / "Curves"
+    folder.mkdir(parents=True, exist_ok=True)
+    if name in former.GROUPS:
+        out = folder / "Formers"
+        rows = former.build(results, out, runtime, former.GROUPS[name])
+        record = former.group_report(out, name, rows, commit)
+        (results / "parallel").mkdir(exist_ok=True)
+        write(results / "parallel" / (name + ".json"), record)
+        print("PASS", name, len(rows), "corner blanks", flush=True)
+    else:
+        report = workers[name](results, folder / name, runtime)
+        component(folder, name, report, commit)
+    require(checkout(results) == commit, "Candidate changed during corner replay")
+
+
+def finish(results, commit):
+    require(checkout(results, flush=True) == commit, "Candidate changed during corner replay")
+    write(results / "Curves.json", compile_reports(results, commit))
+    validate(results, commit)
+    print("PASS six curved runs · 32 sheet selections · 12 matched fixing pairs")
+
+
+def finish_parallel(results: Path, runtime: Path):
+    commit = checkout(results, flush=True)
+    require(digest(runtime / "shapely.whl") == former.WHEEL_SHA256, "Wrong former runtime")
+    folder = results / "Curves"
+    reports = {p.stem: handoff.read(p) for p in (results / "parallel").glob("Formers-*.json")}
+    report = former.assemble(folder / "Formers", reports, former.sources(results), commit)
+    component(folder, "Formers", report, commit)
+    finish(results, commit)
+
+
+def run(results, runtime):
+    commit = checkout(results, flush=True)
+    (results / "Curves").mkdir()
     # The inherited stock adapter has a single GEOS context and WKT reader.
     # Give concurrent callers separate interpreters and library contexts.
     with ProcessPoolExecutor(max_workers=3, mp_context=get_context("spawn")) as pool:
         tasks = [
-            (name, pool.submit(func, results, folder / name, runtime))
-            for name, func in (
-                ("Assembly", accept.run),
-                ("Formers", former.run),
-                ("Walls", wall.run),
-                ("Ends", ends.run),
-            )
+            pool.submit(run_component, results, runtime, name)
+            for name in ("Assembly", "Formers", "Walls", "Ends")
         ]
-        areas = {future: name for name, future in tasks}
-        for future in as_completed(areas):
-            component(areas[future], future.result())
-    require(
-        git("rev-parse", "HEAD").decode().strip() == commit
-        and not git("status", "--porcelain"),
-        "Candidate changed during corner replay",
-    )
-    write(results / "Curves.json", compile_reports(results, commit))
-    validate(results, commit)
-    print("PASS six curved runs · 32 sheet selections · 12 matched fixing pairs")
+        for future in as_completed(tasks):
+            future.result()
+    finish(results, commit)
 
 
 if __name__ == "__main__":
