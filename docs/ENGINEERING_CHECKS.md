@@ -4,7 +4,7 @@ The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at
 
 ## What the GitHub check means
 
-Only digital regression gates the pull request. GitHub waits for the test suite, CAD and CAM replay, digital negative controls and exact-commit evidence. The 60-minute job limit applies to those automated stages. No workshop action, inspection or physical sign-off is requested by CI. The progress log names each stage and shows elapsed time. The summary requires a successful replay and matching checkout. A failure still fails the pipeline.
+Only digital regression gates the pull request. GitHub waits for the test suite, CAD and CAM replay, digital negative controls and exact-commit evidence. The 90-minute job limit includes the twelve corner formers and the complete saved and recomputed CAM replay. No workshop action, inspection or physical sign-off is requested by CI. The progress log names each stage and shows elapsed time. The summary requires a successful replay and matching checkout. A failure still fails the pipeline.
 
 Read digital-replay.log in the Actions artifact for unedited standard output including older release notices. The live view separates those notices from the job result. Physical checks remain in the manufacturing record. Passing CI never authorises cutting.
 
@@ -75,3 +75,14 @@ Inspect `verification.json` for the tested commit and report digests. Profile ch
 Local setup installs the pre-push guard without overwriting other hooks. Run `bash scripts/install_main_guard.sh` to install it in another checkout. This covers only that clone.
 
 `bash scripts/protect_main.sh` applies the owner-selected policy only to an unprotected Maryport main. GitHub requires a pull request, the current GitHub Actions `maryport-regression` check on an up-to-date branch and resolved conversations. These rules apply to administrators. Force pushes and branch deletion are disabled. Zero mandatory approvals allow the owner to review and merge their own passing pull requests. Agents have no automatic merge authority.
+
+## Curved perimeter replay
+
+The full run calls `scripts/run_curves.py` after the S1 controls. It requires a clean tree, a fresh output directory for each stage, the current commit's Flush.json and the original R13–R15 job registers. It runs the complete FreeCAD assembly and isolated CAM sessions. Curves.json binds the results to the candidate commit, source model, S1 parent report, component reports and active jobs. To repeat only this last stage, use the pinned runtimes and freshly verified results through S1 from the same commit.
+
+~~~bash
+python3 -B scripts/run_curves.py "$results" --runtime "$MARYPORT_RUNTIME"
+python3 -B scripts/verify_regression_evidence.py "$results"
+~~~
+
+The [scope and setup register](CURVED_PERIMETERS.md) explains which wall, former and secondary jobs to inspect. A superseded file is comparison evidence only. The root verifier checks report digests, active sheet substitutions, paired pilot and seat coordinates, manual stops and the inventory before writing verification.json.

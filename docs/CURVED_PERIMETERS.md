@@ -1,4 +1,4 @@
-# Curved perimeter survey and decisions
+# Curved perimeter review
 
 ## Scope
 
@@ -29,3 +29,45 @@ A trial screw 30 mm inboard of the end runs into the lower half-lap of C1B web 0
 * Compare saved and recomputed native solids with the parent. Check the complete layout, wiring, fastener axes, driver access, clearances, collisions and the door envelope. Preserve unrelated parts and matching straight joints.
 * The parent toolpaths miss all 62 existing socket centres across the 12 formers at Z −11.95. Reproduce this defect. Verify each original and added socket through the stock, separately from its outer profile. Match the sheet jobs, secondary operations, pilots, workholding, pauses and retained parts to the revised geometry.
 * Keep physical work outside digital CI. This survey records the starting conditions. It supplies no new CAD, toolpath verification or manufacturing approval.
+
+## Implemented corner candidate
+
+[Open the complete layout in FreeCAD](../sources/Curves/Curves_Assembly.FCStd). The parent S1 files remain intact. In the new layout, gold marks the twelve corner formers, green marks the six webs with new paired joints and blue marks the four retained front walls and two local collar supports. The door envelope stays available as a hidden reference. No scenic fascia is modelled.
+
+The [generator](../scripts/curves/model.py) builds directly on the S1 assembly. Each new glue curve consists of tangent circular arcs through the measured contact stations. One side of each seam carries a straight 12 mm land over the cheek. Removing just the original triangular tips from both edges of 06D-03, 05D-05 and 02D-10 makes room for these lands. At the S1 ends, 06D-09 and 06D-10 recover their front stock across the old 25 mm notch and angled pilot. The four working straight cheek joints keep their original geometry.
+
+The wall trims are at X 769 on C1B, X 1065 on C2B, X 1905 on C3A and Y 844 on C3B. C1A retains Y 2048–2098 and C2A retains Y 1242–1292 as local blocks. These blocks span less than 16 mm in X. Use the dedicated 16 mm stock studies to inspect their shape and the original wing, packing and bridge interfaces. A straight 12 mm replacement would lose stock at the contact faces.
+
+### Web joint schedule
+
+All dimensions are in mm. The first finger stays fixed. Pitch is centre to centre. The pilot is midway between fingers. The last two columns measure along the web from its outer end. Each fresh socket copies the original corner relief and is nominally 12.2 × 12.2 for a 12 × 12 finger. The former shoulder has an R4 transition. Each new fixing has a Ø3.5 clearance, a Ø6.2 × 90° outward seat and a matching Ø2 pilot 14 deep including its point.
+
+| Web | Part | Upper pitch | Lower pitch | Pilot from end, upper | Pilot from end, lower |
+|---|---|---:|---:|---:|---:|
+| C1A 07 | 05D-09 | 36 | 46 | 28 | 33 |
+| C1A 08 | 03D-06 | 46 | 46 | 33 | 33 |
+| C2A 09 | 03D-07 | 26 | 46 | 23 | 33 |
+| C2B 03 | 02A-03 | 43 | 65 | 32.5 | 43.5 |
+| C3A 01 | 02C-10 | 46 | 46 | 33 | 33 |
+| C3B 06 | 02C-09 | 46 | 46 | 33 | 33 |
+
+Using the lower pitch on both faces initially removed 1.800 mm² of bearing at C1 riser 19 and 4.624 mm² at each of C2 risers 17 and 25. The shorter upper pitches retain the full contact surfaces. No riser moves. The S1 bearing advisory remains separate.
+
+Nine curved ends retain single joints. The C1B 03/09 and C2B 04/07 crossings occupy the fixing station. C1A 06 and C2A 10 run into the W02 half-laps just beyond the proposed second finger. C2A 08 and C3B 02 have deep lower cutouts at the split. C3A 05 already carries the opposite cheek joint in a web only 60.30 long. C2B 05 and C1B 04/05 keep their existing straight wall interfaces.
+
+### Read the CAM evidence
+
+Use the [regression procedure](ENGINEERING_CHECKS.md#curved-perimeter-replay). In the resulting Curves.json, `sheets` identifies exactly one current profile for each of the 32 blanks. The `active_jobs` map gives the SHA-256 of each selected FreeCAD job. Paths beginning with `sources/` refer to the repository. Other paths start in the regression output folder. The job inventory includes multiple setups on the same part. Use the recorded fixture and operation sequence. Never combine a superseded parent and its replacement.
+
+| Area | Jobs | Scope |
+|---|---:|---|
+| Curves/Formers | 22 | Ten complete sheet replacements and twelve outward countersink setups. Inspect 62 original and 12 new through sockets, 177 through bores and 142 head seats. |
+| Curves/Walls | 40 | Six sheet replacements, eight wall and support milling setups and 26 drilling setups. These retain the four straight joints and all 18 collar wing pilots. |
+| Curves/Ends | 21 | Six broad faces and twelve edge pilots for the paired webs, plus the three A-side cheek tips. These secondary cuts use the existing profiled parts. Finish the retained C2A diamond operations on 03D-07 before its new end cuts. |
+| Inherited | 62 | Sixteen other sheet profiles, 16 relief and nine collar jobs, eleven retained R15 jobs and ten S1 secondary jobs. |
+
+The retained R12 06D collar job uses the earlier outline as its drill reference. The six pilot axes on 06D-09 still match the current part. The revised 06D sheet controls the actual profile. Keep these distinct when reviewing the two files.
+
+For secondary end work, X increases inward from the original end. The broad-face Y coordinate is assembly Z minus 1350. Change registration for each edge. The outermost finger edge is the height datum. The pilot starts at −12 and ends at −26. Eight T1 passes clear the open rebates on each broad face. Manual stops separate setups. The [reconciliation](../scripts/curves/handoff.py) compares the archived pilot cycles with the corresponding former seat operations in both saved and recomputed evidence.
+
+**Manufacturing remains BLOCKED.** Complete stock qualification, dressing the two support faces, removal of residual lands, internal corner cleanup, registration and workholding trials, hardware and glue trials, real machine simulation and controller validation before release. Prior holds remain open. The CAM documents are editable review jobs. No cutting program is issued.
