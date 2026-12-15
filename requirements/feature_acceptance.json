@@ -923,5 +923,34 @@
       "missing": "test_web07_review.EndInventory.test_missing",
       "corrupt": "test_web07_review.EndInventory.test_corrupt"
     }
+  },
+  {
+    "id": "WEB07-GLOBAL-STANDARD",
+    "requirement": "MP-GEO-002",
+    "description": "Record C1A Web 07 as the global curved-end standard. Preserve the selected drawing, upper and lower pitches and manufacturing hold.",
+    "paths": [
+      "docs/c1b-return/decision.json"
+    ],
+    "tests": {
+      "present": "test_c1b_return.ApprovedStandard.test_present",
+      "missing": "test_c1b_return.ApprovedStandard.test_missing",
+      "corrupt": "test_c1b_return.ApprovedStandard.test_corrupt"
+    }
+  },
+  {
+    "id": "C1B-RETURN-A-R2",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the material beside callout A in the C1B drawing. Continue the 94 mm shoulder to the existing edge with an R4 inside corner. Preserve both webs, lower former, slots and screw axes.",
+    "paths": [
+      "docs/c1b-return/draw.cjs",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.json",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.png",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.svg"
+    ],
+    "tests": {
+      "present": "test_c1b_return.UpperReturn.test_present",
+      "missing": "test_c1b_return.UpperReturn.test_missing",
+      "corrupt": "test_c1b_return.UpperReturn.test_corrupt"
+    }
   }
 ]

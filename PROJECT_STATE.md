@@ -1,5 +1,13 @@
 # Project state · 15 December 2026
 
+## Approved curved web standard and C1B drawing R2
+
+The owner approved [C1A Web 07](docs/web07/01-C1A-07-exploded.svg) at `f401d39c75ae566380370b84e336d5506bd5e9f8` as the global standard for curved web ends, including singles. The [decision record](docs/c1b-return/decision.json) preserves this scope. Apply it when the affected designs are integrated. Individual variations still require review.
+
+The owner requested one drawing revision on [C1B, upper former A](docs/c1b-return/02-C1B-03-09-R2-exploded.svg). Continue the Web 09 shoulder at 94 mm to the retained edge at transverse offset −25.73048 mm, with an R4 inside corner. This fills the recess and preserves the 0.15 mm model gap at Web 09. Both plan windows extend to show the return. The lower former, webs, fixing positions, existing drawings, native CAD and CAM are unchanged. C3B remains open. No geometry integration, machining release or physical validation follows from this review.
+
+Reproduce from the unchanged Web 07 native sections using the [reference replay](docs/web07/README.md#reproduction). Run `node docs/c1b-return/draw.cjs NEW_DIRECTORY` for this sheet. Use the unchanged drawing standard for rendering and verification. The pre-edit 283 tests passed. Six additional acceptance cases cover the approved standard and the revised return. See exact-commit evidence for test results. Physical validation is NOT RUN and manufacturing remains BLOCKED.
+
 ## Web 07 drawing review · items 1–3
 
 The owner selected C1A Web 07 as the curved end standard and requested SVG review before integration. The [three review drawings](docs/web07/README.md) use the unchanged PR #13 head `e25b1e6ced734951a0a252bf26ff586f3662d58d`. The branch adds drawings, their provenance and nine tests. The 274 pre-existing cases passed before work. The expanded development suite passed 283 cases. Compare the exact checkout and its fresh test records before reliance.

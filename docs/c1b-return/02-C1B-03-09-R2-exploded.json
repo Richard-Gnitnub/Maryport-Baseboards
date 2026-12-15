@@ -1,0 +1,63 @@
+{
+  "name": "02-C1B-03-09-R2",
+  "heading": "Crossing webs",
+  "parts": {
+    "A": "02B-01",
+    "B": "01B-01",
+    "W": "03D-01",
+    "X": "01C-04"
+  },
+  "webs": [
+    "C1B09",
+    "C1B03"
+  ],
+  "status": "Design review",
+  "title": "Maryport · Crossing webs",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "plan",
+    "section"
+  ],
+  "stations_mm": {
+    "C1B09": {
+      "tip": 0,
+      "A": [
+        42,
+        60,
+        78
+      ],
+      "B": [
+        42,
+        65,
+        88
+      ],
+      "setback": 2,
+      "basis": "Proposed new blank for lower finger"
+    },
+    "C1B03": {
+      "tip": 0,
+      "A": [
+        29.5,
+        42.5,
+        55.5
+      ],
+      "B": [
+        29.5,
+        52.5,
+        75.5
+      ],
+      "setback": 2,
+      "basis": "Proposed shorter upper pitch at riser 10"
+    }
+  },
+  "revision": "R2",
+  "change": "Retain stock on the upper former beside leader A. Continue the shoulder to the existing return with an R4 blend.",
+  "previous_review": "f401d39c75ae566380370b84e336d5506bd5e9f8",
+  "svg_sha256": "a9344cd0d110cc26660f5bce64a7965b8ce457d0eb5d5893d8ebf49dd9bc7db2",
+  "png_sha256": "b2c7709fb4af29bd9dc9f3733b8428b1d39dbd638a3e2c6a9e8ceb542d49add4"
+}

@@ -1,0 +1,17 @@
+{
+  "source_commit": "f401d39c75ae566380370b84e336d5506bd5e9f8",
+  "owner_decision": "C1A Web 07 is the approved global standard for curved perimeter web ends, including current singles. Retain the two flush fingers, centred screw and rounded shoulders at both layers.",
+  "reference_sheet": "docs/web07/01-C1A-07-exploded.svg",
+  "reference_sha256": "cefe9862273c003b4f2dc9723461e3e2433069852c9a017396284d235dee6711",
+  "reference_blank": "05D-09",
+  "reference_mm": {
+    "finger": [12, 12],
+    "socket": [12.2, 12.2],
+    "shoulder_radius": 4,
+    "upper_first_pilot_second": [10, 28, 46],
+    "lower_first_pilot_second": [10, 33, 56]
+  },
+  "scope": "All curved ends in the retained scope register. Check departures at individual crossings and risers before integration. No approval of an altered setback or of manufacturing.",
+  "iteration": "C1B only. Keep the material in the recess beside leader A on upper former 02B-01. Leave B, both webs and all fixings unchanged. Drawing review precedes integration.",
+  "manufacturing": "BLOCKED"
+}
