@@ -984,5 +984,24 @@
       "missing": "test_c3b_options.TipOptions.test_missing",
       "corrupt": "test_c3b_options.TipOptions.test_corrupt"
     }
+  },
+  {
+    "id": "C3B-WEB02-LATERAL",
+    "requirement": "MP-GEO-002",
+    "description": "Compare the native C3B Web 02 against a 35 mm rightward drawing trial with Web 07 pairs. Verify the whole axis moves, the glue edge stays fixed and the minimum gap remains 2 mm on both layers.",
+    "paths": [
+      "docs/c3b-lateral/C3B-02-lateral.json",
+      "docs/c3b-lateral/C3B-02-lateral.png",
+      "docs/c3b-lateral/C3B-02-lateral.svg",
+      "docs/c3b-lateral/README.md",
+      "docs/c3b-lateral/draw.cjs",
+      "docs/c3b-lateral/measure.py",
+      "docs/c3b-lateral/profiles.json"
+    ],
+    "tests": {
+      "present": "test_c3b_lateral.LateralMove.test_present",
+      "missing": "test_c3b_lateral.LateralMove.test_missing",
+      "corrupt": "test_c3b_lateral.LateralMove.test_corrupt"
+    }
   }
 ]

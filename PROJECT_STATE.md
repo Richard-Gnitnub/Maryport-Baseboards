@@ -1,4 +1,11 @@
 # Project state · 15 December 2026
+
+## C3B Web 02 · lateral move under review
+
+The owner clarified the whole web moves right in the joint viewer. The [lateral comparison](docs/c3b-lateral/README.md) supersedes the earlier tip options. The 35 mm offset is illustrative. Keeping the native curved edge and 2 mm minimum setback at X 2285 requires another 65.190126 mm of length. Both former layers use the Web 07 finger and fixing pattern. The upper shoulder widens. The current fixed-end check would reject this relocation. No protected reference or check changed.
+
+The rear mortise, two half-laps, lower tab and rebate, riser bearing and wiring need assembly review. The owner deferred collar work. CAD and CAM are unchanged. The prior 295 cases passed before editing. Three new cases check the drawing. See the local exact-commit evidence for results. Remote enforcement of new cases awaits integration. Full revised assembly replay, CAM simulation and physical validation are NOT RUN. Manufacturing is BLOCKED.
+
 ## Crossing rule approved · C3B Web 02 options open
 
 The owner approved [C1B R2](docs/c1b-return/02-C1B-03-09-R2-exploded.svg) at `4ccf68aa148f34dbdb384b6942df100f06588ca3`. The [global crossing rule](docs/crossings/README.md) retains material through the shoulder to the existing return on both layers. The register covers 15 curved ends, including current singles. Fourteen have crossings. C3A 05 ends at a cheek. Individual pitches and exceptions still need review.
