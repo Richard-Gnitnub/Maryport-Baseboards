@@ -23,6 +23,7 @@ python3 scripts/project_checks.py test --report "$results/unit.json" 2>&1 | tee 
 python3 scripts/verify_profile_controls.py --report "$results/R12_Profile_Controls.json"
 original=$(mktemp -d)
 cleanup() {
+    if [[ -n ${wiring_pid:-} ]]; then wait "$wiring_pid" || true; fi
     if [[ -n ${corrective_pid:-} ]]; then wait "$corrective_pid" || true; fi
     if [[ -n ${assembly_pid:-} ]]; then wait "$assembly_pid" || true; fi
     rm -rf -- "$original"
@@ -33,6 +34,8 @@ python3 scripts/run_assembly_regression.py "$results" --runtime "$runtime" > "$r
 assembly_pid=$!
 python3 scripts/run_r13.py "$results" --runtime "$runtime" > "$results/r13-replay.log" 2>&1 &
 corrective_pid=$!
+python3 scripts/run_r14.py "$results" --runtime "$runtime" --stage assembly > "$results/r14-replay.log" 2>&1 &
+wiring_pid=$!
 cp -a sources/R12/nine-sheet-holding-tabs/files "$original/files"
 bash "$original/files/Regression/run_maryport_cam_regression.sh" "$results" 2>&1 | tee "$results/replay.log"
 bash scripts/run_collar_pilot_regression.sh "$results" 2>&1 | tee "$results/collar-replay.log"
@@ -50,4 +53,11 @@ if ! wait "$corrective_pid"; then
 fi
 corrective_pid=
 tail -n 2 "$results/r13-replay.log"
+if ! wait "$wiring_pid"; then
+    wiring_pid=
+    tail -c 2500 "$results/r14-replay.log" >&2
+    exit 1
+fi
+wiring_pid=
+python3 scripts/run_r14.py "$results" --runtime "$runtime" --stage jobs 2>&1 | tee -a "$results/r14-replay.log"
 python3 scripts/verify_regression_evidence.py "$results"

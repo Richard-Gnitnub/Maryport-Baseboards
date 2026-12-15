@@ -8,3 +8,4 @@ requirements/*.json text eol=lf
 baselines/R12/*.json text eol=lf
 tests/*.py text eol=lf
 sources/R13/*.FCStd -text
+sources/R14/*.FCStd -text

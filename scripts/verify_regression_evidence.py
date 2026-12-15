@@ -62,6 +62,10 @@ def verify(results):
     require(corrective['assembly_sha256'] == CANDIDATE_SHA256 and
             corrective['reports'] == validate(results / 'R13'), 'R13 evidence changed during replay')
     files.update({'R13/' + k: v for k, v in corrective['reports'].items()})
+    from run_r14 import validate as verify_wiring
+    wiring = report('R14/verified.json')
+    require(wiring == verify_wiring(results), 'R14 assembly or CAM evidence changed during replay')
+    files.update({'R14/' + k: v for k, v in wiring['reports'].items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

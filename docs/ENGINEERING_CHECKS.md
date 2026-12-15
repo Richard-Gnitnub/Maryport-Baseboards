@@ -25,6 +25,10 @@ The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported ma
 3. The **present** test must accept an intact candidate. The **missing** test must detect omission. The **corrupt** test must detect a plausible defect, such as a shifted pilot retaining the same volume. Check the specific rejection reason. Use disposable copies and independent expectations. Repeat relevant native, assembly, export and manufacturing checks.
 4. The integration comparison checks source files, common CAD formats, build scripts and requirements against the Git event base. Existing inputs, tests, feature assignments and the lock are retained. Add new cases for new engineering paths. Reviewers must check that a claimed requirement and each test actually cover the change. New file types and unconventional generators require explicit coverage. Any intentional revision to a retained reference or approval requires separate owner review.
 
+## R14 wiring candidate
+
+The full workflow also [rebuilds R14](R14_WIRING.md) in FreeCAD 1.1.4. The native stage checks the saved layout, both doorway ends, contact changes, Web006, C3, linked passages and damaged controls. After R13 passes, FreeCAD 1.0.0 rebuilds 17 editable replacement jobs. The verifier reconciles all 149 drawing centres with the measured sheet paths. The root verification.json binds the R14 reports and job hashes to the exact tested tree. A missing or changed report fails the run. [CAM inspection](R14_CAM.md) and physical review remain separate.
+
 ## R13 review candidate
 
 Run the full workflow below. It retains R12 and adds the [R13 construction, native controls, whole assembly and CAM replay](R13_CORRECTIVE_REVIEW.md). Inspect the root verification report and the R13 folder together. A failed, skipped or incomplete stage blocks the review. Resolve design decisions separately before release.
