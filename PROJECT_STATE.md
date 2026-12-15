@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## R15 internal reinforcement candidate
+
+The owner approved selective flush internal crossings and requested a broader transition. [R15](docs/R15_INTERNAL_GUSSETS.md) uses a nominal 160 mm diamond at S1, C2A and C3B. It changes six webs and introduces three plates and twelve fixing pairs. Dimensions and physical performance remain under review. Preserve R12, R13 and the merged [R14](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/8) at `bf54677d1c58935e4485902c40938ad863dc7566` ([integration replay](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49533013662)). The new assembly SHA-256 is `289f12fb8aa29f99838d9b6e1262b6f18038cfe2de8656fe41391ca5185330e0`.
+
+The local 127-test suite and development replays passed. The [full check](docs/ENGINEERING_CHECKS.md) uses FreeCAD 1.1.4 with OCCT 7.8.1 for the assembly and FreeCAD 1.0.0 with OCCT 7.7.2 for 13 supplemental jobs. Check verification.json for the exact commit, event base and evidence hashes. Physical checks are NOT RUN. All inherited release holds remain. **Manufacturing remains BLOCKED.**
+
 ## R14 wiring candidate
 
 The owner requested [R14](docs/R14_WIRING.md) after the [R13 merge](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/7) at `3218a52f3be81f74b1c9a915aa347a62fcc7b49a`. Its [post-merge replay](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49522404590) passed. R14 has separate source bytes with SHA-256 `6a953c3b63b36b4e1e850ac7c26c87ab4fb4ff949af549c4e1674649a6979e19`. Retain R12 and R13 unchanged.

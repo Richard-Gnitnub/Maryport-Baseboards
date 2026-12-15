@@ -66,6 +66,10 @@ def verify(results):
     wiring = report('R14/verified.json')
     require(wiring == verify_wiring(results), 'R14 assembly or CAM evidence changed during replay')
     files.update({'R14/' + k: v for k, v in wiring['reports'].items()})
+    from run_r15 import validate as verify_gussets
+    gussets = report('R15/verified.json')
+    require(gussets == verify_gussets(results), 'R15 assembly or CAM evidence changed during replay')
+    files.update({'R15/' + k: v for k, v in gussets['reports'].items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

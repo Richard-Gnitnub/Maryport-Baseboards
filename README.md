@@ -2,6 +2,8 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
+**R15 internal reinforcement** · [Open the complete FreeCAD assembly](sources/R15/Maryport_R15_Internal_Gussets.FCStd) · [Inspect the fitted and exploded joints](docs/R15_INTERNAL_GUSSETS.md) · [Plate CAM](docs/R15_PLATE_CAM.md) · [Web CAM](docs/R15_WEB_CAM.md). Three flush trial plates. Manufacturing remains blocked.
+
 **R14 wiring review** · [Open the complete FreeCAD model](sources/R14/Maryport_R14_Wiring_Review.FCStd) · [Inspect the layout and checks](docs/R14_WIRING.md) · [Find the CAM sheets](docs/R14_CAM.md) · [Compare reinforcing stars](docs/R14_REINFORCEMENT.md). Manufacturing remains blocked.
 
 **R13 corrective review** · [Open the whole FreeCAD assembly](sources/R13/Maryport_R13_Corrective_Review.FCStd) · [Review the changes and release holds](docs/R13_CORRECTIVE_REVIEW.md). The review candidate has separate geometry and CAM previews. Manufacturing remains blocked.
