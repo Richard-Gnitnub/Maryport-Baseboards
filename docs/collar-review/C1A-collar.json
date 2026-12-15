@@ -1,0 +1,89 @@
+{
+  "title": "Maryport · C1A leg collar · Integral flange",
+  "source": "9e528e5b",
+  "cad_sha256": "9e528e5b72dbdc5eb739c6a401fdc1db372072971d0d60ce934835b10246dbe6",
+  "commit": "1d5e5c12efc9376e290dd06d07bfe1256a75db65",
+  "survey_sha256": "a111c620c5ec3ec9719cf4a752bb35414deb35a8b77069fc865509bf790d111f",
+  "status": "Design review",
+  "parts": {
+    "A": "04A-01",
+    "B": "03A-01",
+    "L": "C1-02",
+    "P": "C1-02"
+  },
+  "details": [
+    "plan",
+    "section"
+  ],
+  "excluded": [
+    "E"
+  ],
+  "native": {
+    "A": "Module_C1AUpperFormer",
+    "B": "Module_C1ALowerFormer",
+    "L": "Module_C1ALeg02",
+    "P": "Module_C1ACollar02"
+  },
+  "mirror": {
+    "leg": "C2-04",
+    "A": "06A-01",
+    "B": "05A-01",
+    "cheek": "06D-10"
+  },
+  "retained_cheek": "06D-09",
+  "remove": [
+    "09D-02",
+    "C1-02 packing",
+    "02D-02",
+    "C2-04 packing"
+  ],
+  "proposal_mm": {
+    "size": [
+      70,
+      68,
+      4
+    ],
+    "holes": [
+      [
+        9,
+        59
+      ],
+      [
+        61,
+        59
+      ]
+    ],
+    "clearance": 3.2,
+    "pilot": [
+      2,
+      9
+    ],
+    "leg_relief": 0.5,
+    "web_gap": 2.25
+  },
+  "retained_mm": {
+    "leg": [
+      40,
+      40
+    ],
+    "collar_height": 72,
+    "leg_bores": [
+      6.2,
+      6.2
+    ],
+    "bolt_stations": [
+      20,
+      50
+    ],
+    "cheek_stations": [
+      14,
+      32,
+      50
+    ]
+  },
+  "projection": "View from -X, +Y, +Z. Exploded along Z and X. Local sections only.",
+  "scope": "Review only. Retain the tip of the leg against A. Retire outboard wings and their fixing paths. Restore both former edges. Hardware and neighbouring framing omitted.",
+  "manufacturing": "BLOCKED",
+  "svg_sha256": "528b1d48f63e91c6d6d44cae10cc283b40455e8ff4689753483d421319b1536f",
+  "png_sha256": "47d962b2510bea47ef85b1a762e2583625d40d360973ff4e09ca3a85177f2960"
+}

@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## Flanged collar · item 4 for review
+
+The [exploded proposal](docs/collar-review/C1A-collar.svg) shows a 4 mm integral flange at C1-02, mirrored at C2-04. [Interface measurements and options](docs/collar-review/README.md) use the retained Web 07 geometry and require identical local measurements on the item 3a assembly. Both supports and packers remain in CAD. Screw specification, material, tolerances, assembly access and strength need review before integration.
+
+Item 3a at `24f86166169e90814558cefb0cfa879839ed8d20` passed all 359 tests, the seven-part FreeCAD replay and 60 browser views. The unchanged C2B corner gap remains outside the parallel rule. Three additional tests cover the collar drawing and reject missing or altered detail. Evidence is delivered with each local revision. No revised collar CAD, CAM, physical validation, remote CI or manufacturing release.
+
 ## Parallel webs · item 3a integrated
 
 [Assembly and checks](docs/PARALLEL_WEBS.md) · [Viewer](sources/ParallelWeb/Curves.html) · [FreeCAD](sources/ParallelWeb/Curves_Assembly.FCStd)

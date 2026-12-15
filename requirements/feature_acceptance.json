@@ -1256,5 +1256,24 @@
       "missing": "test_parallel_viewer.ParallelViewer.test_missing",
       "corrupt": "test_parallel_viewer.ParallelViewer.test_corrupt"
     }
+  },
+  {
+    "id": "CURVED-COLLAR-REVIEW",
+    "requirement": "MP-GEO-003",
+    "description": "Verify the drawing only for C1A leg C1-02 and mirror C2A C2-04. Replace two curved supports in concept, keep direct leg contact, the cheek and all four leg fixings. Check the 4 mm trial flange, two screw axes, Web 02 gap and driver access before B. Compare the retained and revised assembly interfaces.",
+    "paths": [
+      "docs/collar-review/C1A-collar.json",
+      "docs/collar-review/C1A-collar.png",
+      "docs/collar-review/C1A-collar.svg",
+      "docs/collar-review/README.md",
+      "docs/collar-review/draw.cjs",
+      "docs/collar-review/measure.py",
+      "docs/collar-review/sections.json"
+    ],
+    "tests": {
+      "present": "test_collar_review.CollarReviewTests.test_present",
+      "missing": "test_collar_review.CollarReviewTests.test_missing",
+      "corrupt": "test_collar_review.CollarReviewTests.test_corrupt"
+    }
   }
 ]
