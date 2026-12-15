@@ -8,3 +8,4 @@ if [[ ! -e .venv ]]; then
 fi
 .venv/bin/python scripts/project_checks.py doctor
 .venv/bin/python scripts/project_checks.py test
+bash scripts/install_main_guard.sh

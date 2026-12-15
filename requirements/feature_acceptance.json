@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R12-COLLAR",
+    "requirement": "MP-CAM-002",
+    "description": "All eligible collar pilots are present at scheduled centres.",
+    "paths": [
+      "baselines/R12/collar_pilot_sequence.json"
+    ],
+    "tests": {
+      "present": "test_collar_cam.CollarCamTests.test_saved_path_is_accepted",
+      "missing": "test_collar_cam.CollarCamTests.test_missing_pilot_is_rejected",
+      "corrupt": "test_collar_cam.CollarCamTests.test_shifted_pilot_is_rejected"
+    }
+  },
+  {
+    "id": "R12-TRIAL-KERFS",
+    "requirement": "MP-CAM-002",
+    "description": "Retain trial kerfs and positions against the owner archive.",
+    "paths": [
+      "baselines/R12/holding_tabs_manifest.json"
+    ],
+    "tests": {
+      "present": "test_profile_controls.ProfileControls.test_intact_sheet_and_trial",
+      "missing": "test_profile_controls.ProfileControls.test_missing_kerf_operation",
+      "corrupt": "test_profile_controls.ProfileControls.test_shifted_trial_kerfs"
+    }
+  },
+  {
+    "id": "R12-ASSEMBLY",
+    "requirement": "MP-GEO-001",
+    "description": "Exact closed-perimeter assembly, source pack and regression fixtures.",
+    "paths": [
+      "sources/R12/assembly-review/Maryport_R12_Closed_Perimeters_Review.FCStd",
+      "sources/R12/assembly-review/Maryport_R12_Closed_Perimeters_Review_Pack.zip",
+      "sources/R12/assembly-review/Maryport_R12_Regression_Fixtures.zip"
+    ],
+    "tests": {
+      "present": "test_assembly_regression.AssemblyRegressionTests.test_verified_assembly_inputs",
+      "missing": "test_assembly_regression.AssemblyRegressionTests.test_missing_assembly_rejected",
+      "corrupt": "test_assembly_regression.AssemblyRegressionTests.test_corrupt_assembly_rejected"
+    }
+  }
+]

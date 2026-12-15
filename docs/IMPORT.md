@@ -18,4 +18,5 @@ Obtain the R12 closed-perimeter review pack, original assembly and source profil
 Recover exact dimensions, tolerances, feature IDs and component inventory from native source. Verify per-part geometry, openings, bores, joint/mating interfaces, stock, toolpaths, tab geometry, workholding, fixing-hole sequence, controlled pause/resume, controller compatibility and actual material removal simulation. The release remains BLOCKED until all applicable tests pass against the exact candidate revision. Keep unsupported or manual checks explicitly outstanding.
 
 ## Owner governance
-CODEOWNERS declares the intended reviewer; it does not enforce a rule by itself. Enable protection or a ruleset on main with owner review, stale-review dismissal, required checks, conversation resolution, and no force push/deletion or bypass. Private-repository rules may require a paid GitHub plan. Use an independent contributor identity where needed to allow owner review. Keep this repository private; do not change visibility to obtain protection without permission.
+
+The owner made Maryport public on 15 December 2026. [Main protection](ENGINEERING_CHECKS.md#main-branch) requires an up-to-date passing pull request and resolved review conversations. CODEOWNERS identifies the reviewer. The owner may merge their own passing pull request.

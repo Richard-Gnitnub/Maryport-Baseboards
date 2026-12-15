@@ -1,0 +1,47 @@
+# Maryport regression and feature acceptance
+
+The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. This procedure applies to the subsequent controls. Manufacturing remains **BLOCKED**.
+
+## Recover context
+
+Check the remote, worktree, branch, exact HEAD, intended base and local edits before changing a model. Read [project state](../PROJECT_STATE.md), [requirements](../requirements/requirements.json) and the applicable decisions. Verify source hashes. Do this again after handoff or compaction. Preserve conflicting references and record the disagreement. A similarly named file, chat summary or passing historical report cannot replace a reviewed input.
+
+Run these checks before executing the retained simulation scripts.
+
+```bash
+git status --short --branch
+git rev-parse HEAD origin/main
+.venv/bin/python scripts/project_checks.py cam
+.venv/bin/python scripts/project_checks.py test
+.venv/bin/python scripts/project_checks.py collar
+```
+
+The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported manifests, original test files, ten draft requirements, assembly sources and mandatory tests. Its digest is pinned in the checker. Test discovery fails on an empty suite, missing or duplicate identities, unexpected skips, expected failures and incomplete execution. The quick collar check validates editable pilot locations, park, handoffs, work offsets and saved commands. Native replay additionally forces a new FreeCAD solve, compares motions and checks every part and linked clone before and after recomputation.
+
+## Admit a new engineering feature
+
+1. Record the requirement, independent source, affected interfaces, unchanged features and permitted tolerances. Retain existing inputs. Give a successor a separate revision and source directory.
+2. Add a unique record to [feature acceptance](../requirements/feature_acceptance.json). Use a requirement ID, acceptance description, exact changed paths and three distinct unittest IDs. Put new tests in a new module under `tests/`. The collar entry shows the format.
+3. The **present** test must accept an intact candidate. The **missing** test must detect omission. The **corrupt** test must detect a plausible defect, such as a shifted pilot retaining the same volume. Check the specific rejection reason. Use disposable copies and independent expectations. Repeat relevant native, assembly, export and manufacturing checks.
+4. The integration comparison checks source files, common CAD formats, build scripts and requirements against the Git event base. Existing inputs, tests, feature assignments and the lock are retained. Add new cases for new engineering paths. Reviewers must check that a claimed requirement and each test actually cover the change. New file types and unconventional generators require explicit coverage. Any intentional revision to a retained reference or approval requires separate owner review.
+
+## Reproduce the complete workflow
+
+Use a clean committed checkout, the intended integration base, Python 3.12, GEOS 3.14 and a verified FreeCAD 1.0.0 command-line launcher for CAM. See [the workflow](../.github/workflows/regression.yml) for its checksum and installation. The [whole assembly](ASSEMBLY_REGRESSION.md) requires a separate FreeCAD 1.1.4 runtime.
+
+```bash
+base=$(git rev-parse origin/main)
+run=$(mktemp -d)
+bash scripts/install_assembly_runtime.sh "$run/runtime"
+FREECAD_CMD=/path/to/freecadcmd bash scripts/run_regression.sh "$base" "$run/results" "$run/runtime"
+```
+
+The runner requires a new results directory. It uses the previous integration commit's integrity checker when available. The first installation accepts only the exact historical R12 merge as its bootstrap base. GitHub also compares retained paths before running project code. Subsequent changes to the workflow itself still require independent owner review.
+
+Inspect `verification.json` for the tested commit and report digests. Profile checks compare saved paths with the original ZIP, tab coordinates with the independent schedules and trial kerfs with the retained operations. Missing or stale evidence fails. Passing these checks does not establish machine readiness.
+
+## Main branch
+
+Local setup installs the pre-push guard without overwriting other hooks. Run `bash scripts/install_main_guard.sh` to install it in another checkout. This covers only that clone.
+
+`bash scripts/protect_main.sh` applies the owner-selected policy only to an unprotected Maryport main. GitHub requires a pull request, the current GitHub Actions `maryport-regression` check on an up-to-date branch and resolved conversations. These rules apply to administrators. Force pushes and branch deletion are disabled. Zero mandatory approvals allow the owner to review and merge their own passing pull requests. Agents have no automatic merge authority.

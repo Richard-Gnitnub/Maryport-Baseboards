@@ -6,6 +6,7 @@ import io
 import json
 import math
 import re
+import struct
 import sys
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
@@ -15,6 +16,7 @@ from zipfile import BadZipFile, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PLAN = Path('baselines/R12/collar_pilot_sequence.json')
 MANIFEST = Path('baselines/R12/holding_tabs_manifest.json')
 SOURCE = Path('sources/R12/nine-sheet-holding-tabs/files')
 JOBS = Path('sources/R12/collar-pilot-jobs')
@@ -114,6 +116,63 @@ def collar_inventory(fixing):
     return eligible, blocked
 
 
+def check_sequence(plan):
+    stages = plan['stages']
+    require(plan['schema_version'] == 1 and plan['revision'] == 'R12' and plan['status'] == 'PREVIEW', 'Wrong sequence revision or status')
+    require([(stage['id'], stage['document'], stage['freecad_job'], stage['tool_diameter_mm']) for stage in stages] == [
+        ('fixture', 'source_fcstd', 'JobFixture', 3.175),
+        ('collar_drill', 'collar_fcstd', 'JobCollarPilots', 2.0),
+        ('profile', 'source_fcstd', 'Job', 3.175),
+    ], 'Expected separate fixture, drill and profile jobs in that order')
+    handoffs = plan['manual_handoffs']
+    require([(step['after'], step['before'], step['workholding_change']) for step in handoffs] == [
+        ('fixture', 'collar_drill', 'stage_1_screw_down'),
+        ('collar_drill', 'profile', None),
+    ], 'Missing manual handoff or original screw-down step')
+    for step in handoffs:
+        require(all(step.get(key) is True for key in ('park_at_saved_xyz', 'tool_change', 'preserve_xy_datum',
+                                                  'reset_tool_z_at_stock_top', 'wait_for_operator_start')),
+                f"Incomplete manual handoff before {step['before']}")
+
+
+@dataclass(frozen=True)
+class CollarSetup:
+    entries: list[dict]
+    eligible: dict[str, list[Pilot]]
+    blocked: list[Pilot]
+    fixtures: dict[str, dict]
+    sources: dict[str, str]
+    sequence_sha256: str
+
+
+def load_setup(root):
+    """Match both manual handoffs and every blank to the independent source records."""
+    fixing, fixtures, sources = load_source(root)
+    eligible, blocked = collar_inventory(fixing)
+    fixtures = {item['blank_id']: item for item in fixtures['jobs']}
+    plan_data = (root / PLAN).read_bytes()
+    plan = json.loads(plan_data)
+    check_sequence(plan)
+    require(plan['fixing_schedule_sha256'] == sources[FIXING_SCHEDULE] and
+            plan['fixture_plan_sha256'] == sources[FIXTURE_PLAN], 'Plan source hashes changed')
+    entries = plan['blanks']
+    require(len(entries) == len(eligible) and {entry['blank_id'] for entry in entries} == set(eligible),
+            'Sequence omits or duplicates a collar blank')
+    for entry in entries:
+        blank = entry['blank_id']
+        fixture = fixtures[blank]
+        require(entry['collar_fcstd'] == f'Maryport_R12_{blank}_Collar_Pilots.FCStd',
+                f'{blank}: sequence points at a different collar job than the coverage check')
+        source = f'Sheet_{blank[:2]}/Maryport_R12_{blank}_Tabs.FCStd'
+        require(entry['source_fcstd'] == fixture['path'] == source and
+                digest((root / SOURCE / source).read_bytes()) == entry['source_sha256'] == fixture['file_sha256'],
+                f'{blank}: source identity changed')
+        require(fixture['fixture_stage']['manual_job_boundary'] is True and
+                entry['park_xyz_mm'] == fixture['fixture_stage']['park_xyz_mm'], f'{blank}: original park changed')
+        require(entry['programmed_pilots'] == len(eligible[blank]), f'{blank}: plan omits a scheduled pilot')
+    return CollarSetup(entries, eligible, blocked, fixtures, sources, digest(plan_data))
+
+
 def prop(obj, name):
     node = obj.find(f"./Properties/Property[@name='{name}']/*")
     require(node is not None, f'{obj.get("name")}: missing {name}.')
@@ -133,7 +192,11 @@ def verify_placement(obj, *, z=0):
 
 def path_commands(archive, obj):
     raw = archive.read(prop(obj, 'Path').attrib['file']).decode('utf-8')
-    for line in raw.splitlines():
+    yield from parse_commands(raw.splitlines())
+
+
+def parse_commands(lines):
+    for line in lines:
         command, _, args = line.partition('(')[0].partition(';')[0].strip().partition(' ')
         if not command:
             continue
@@ -195,7 +258,8 @@ def check_drill_path(commands, pilots, fixture):
 def verify_job(path, pilots, fixture, fixing_sha256):
     data = path.read_bytes()
     with ZipFile(io.BytesIO(data)) as archive:
-        require(archive.namelist().count('Document.xml') == 1, 'Invalid native CAM document inventory.')
+        names = archive.namelist()
+        require(len(names) == len(set(names)) and 'Document.xml' in names, 'Invalid native CAM document inventory.')
         root = ElementTree.fromstring(archive.read('Document.xml'))
         objects = {obj.attrib['name']: obj for obj in root.findall('./ObjectData/Object')}
         native_jobs = [name for name, obj in objects.items()
@@ -244,34 +308,47 @@ def verify_job(path, pilots, fixture, fixing_sha256):
                 and close(float(value(tool, 'TipAngle')), 118, 0.0001),
                 'Collar CAM must use the portable Ø2 mm, 118-degree tip drill.')
         require(close(float(value(drill, 'FinalDepth')), -9), 'Collar drilling operation depth changed.')
+        require(prop(drill, 'Proxy').get('module') == 'Path.Op.Drilling'
+                and prop(park, 'Proxy').get('module') == 'Path.Op.Custom',
+                'Collar drill or park is no longer an editable native operation.')
         checked = check_drill_path(list(path_commands(archive, drill)), pilots, fixture)
         x, y, z = fixture['fixture_stage']['park_xyz_mm']
-        require(list(path_commands(archive, park)) == [('G0', {'Z': z}), ('G0', {'X': x, 'Y': y})],
+        expected_park = [('G0', {'Z': z}), ('G0', {'X': x, 'Y': y})]
+        require(list(path_commands(archive, park)) == expected_park,
                 'Collar CAM must retract and return to the archived tool-change park.')
+
+        # FreeCAD saves the editable locations separately from the cached drill path.
+        raw = archive.read(prop(drill, 'Locations').attrib['file'])
+        require(len(raw) == 4 + 24 * len(pilots) and struct.unpack_from('<I', raw)[0] == len(pilots)
+                and Counter(struct.iter_unpack('<ddd', raw[4:])) == Counter(p.entry_xyz_mm for p in pilots),
+                'Editable drill locations differ from the fixing schedule.')
+        require(value(park, 'Source') == '0' and
+                list(parse_commands(line.attrib['value'] for line in prop(park, 'Gcode'))) == expected_park,
+                'Editable park differs from the archived tool-change park.')
     return {'sha256': digest(data), 'pilots': checked}
 
 
 def verify(root=ROOT):
-    fixing, fixtures, sources = load_source(root)
-    eligible, blocked = collar_inventory(fixing)
-    fixtures = {item['blank_id']: item for item in fixtures['jobs']}
-    expected = {f'Maryport_R12_{blank}_Collar_Pilots.FCStd': blank for blank in eligible}
+    setup = load_setup(root)
+    expected = {entry['collar_fcstd']: entry['blank_id'] for entry in setup.entries}
     actual = {path.name for path in (root / JOBS).glob('*.FCStd')}
     require(actual == set(expected),
             f'Collar job inventory differs: missing {sorted(set(expected) - actual)}, extra {sorted(actual - set(expected))}.')
     jobs = []
     for name, blank in sorted(expected.items()):
         path = root / JOBS / name
+        require(not path.is_symlink() and path.resolve() == path.absolute(), f'{name}: redirected collar source.')
         try:
-            native = verify_job(path, eligible[blank], fixtures[blank], sources[FIXING_SCHEDULE])
+            native = verify_job(path, setup.eligible[blank], setup.fixtures[blank], setup.sources[FIXING_SCHEDULE])
         except (ValueError, KeyError, BadZipFile, ElementTree.ParseError) as exc:
             raise ValueError(f'{name}: {exc}') from exc
         jobs.append({'path': (JOBS / name).as_posix(), 'blank_id': blank,
-                     'expected_archived_job_sha256': fixtures[blank]['file_sha256'], **native})
-    return {'source_sha256': sources, 'job_count': len(jobs),
+                     'expected_archived_job_sha256': setup.fixtures[blank]['file_sha256'], **native})
+    return {'sequence_sha256': setup.sequence_sha256, 'source_sha256': setup.sources,
+            'job_count': len(jobs),
             'verified_pilot_count': sum(len(job['pilots']) for job in jobs),
-            'blocked_pilot_count': len(blocked), 'jobs': jobs,
-            'blocked_pilots': [asdict(pilot) for pilot in blocked]}
+            'blocked_pilot_count': len(setup.blocked), 'jobs': jobs,
+            'blocked_pilots': [asdict(pilot) for pilot in setup.blocked]}
 
 
 def main():
@@ -283,7 +360,7 @@ def main():
         if arguments.report:
             arguments.report.parent.mkdir(parents=True, exist_ok=True)
             arguments.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'FAIL: collar CAM coverage: {exc}', file=sys.stderr)
         return 1
     print(f"PASS: {report['verified_pilot_count']} top-face pilots in {report['job_count']} saved collar CAM jobs")
