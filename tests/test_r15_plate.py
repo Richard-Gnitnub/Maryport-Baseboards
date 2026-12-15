@@ -80,6 +80,14 @@ class PlateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stage order"):
             plate.check_paths(paths)
 
+    def test_tool_change(self):
+        for number in (3, 4, 1):
+            good = [("M6", {"T": number})]
+            plate.tool_change(number, good)
+            for bad in ([], [("M6", {"T": 2})], [("M0", {"T": number})], good * 2):
+                with self.assertRaisesRegex(ValueError, "Incorrect plate tool change"):
+                    plate.tool_change(number, bad)
+
     def test_blended_slots(self):
         paths = preview()
         layers = plate_stock.tracks(paths["Slots"], False)

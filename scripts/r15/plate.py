@@ -132,6 +132,11 @@ def signature(paths):
     return sha256(json.dumps(paths, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
+def tool_change(number, commands):
+    """The stored or recomputed M6 must select the tool linked to this operation."""
+    check(number in TOOLS and list(commands) == [("M6", {"T": number})], "Incorrect plate tool change")
+
+
 def archived(path, sources):
     """Read the actual stored operation group and individual paths without opening FreeCAD."""
     with ZipFile(path) as archive:
@@ -163,6 +168,7 @@ def archived(path, sources):
             tc = objects[value(op, "ToolController")]
             bit = objects[value(tc, "Tool")]
             number = STAGES[name]
+            tool_change(number, path_commands(archive, tc))
             check(value(op, "Active") == "true" and int(value(tc, "ToolNumber")) == number and
                   all(float(value(bit, k)) == v for k, v in TOOLS[number][1].items()), name + " tool")
             check(all(float(value(tc, k)) == 0 for k in

@@ -182,6 +182,7 @@ def paths(doc):
     tools = {tc.ToolNumber: tc for tc in job.Tools.Group}
     check(len(job.Tools.Group) == 3 and tools.keys() == p.TOOLS.keys(), "Unexpected tools")
     for number, tc in tools.items():
+        p.tool_change(number, p.parse_commands(tc.Path.toGCode().splitlines()))
         template, params = p.TOOLS[number]
         bit = tc.Tool
         check(all(not getattr(tc, k) for k in RATES) and bit.BitShape == template+".fcstd" and

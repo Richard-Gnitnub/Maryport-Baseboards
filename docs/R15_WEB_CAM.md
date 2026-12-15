@@ -4,7 +4,7 @@
 
 ## Find a part
 
-Open `R15/web/web.json` in the regression artifact. The files in `R15/web/` follow the handoffs recorded in `R15/sequence.json`. For each part inspect `<part>-Face.FCStd` followed by `<part>-Edge.FCStd` in FreeCAD 1.0.0. For example, `03D-04-Face.FCStd` contains the two S1 seats on the Y member. Its matching edge job contains the south and north pilots. All dimensions are in mm.
+Open `R15/web/web.json` in the regression artifact. The files in `R15/web/` follow the handoffs recorded in `R15/sequence.json`. For each part inspect `<part>-Face.FCStd` followed by `<part>-Edge.FCStd` in FreeCAD 1.0.0. For example, `03D-04-Face.FCStd` contains the two S1 seats on the X grid web running along Y. Its matching edge job contains the south and north pilots. All dimensions are in mm.
 
 | Joint | Intersection X, Y in assembly | Along Y, south then north | Along X, west then east |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ The report retains full-precision coordinates, part and tool IDs, input and job 
 
 ## Datums and order
 
-1. **Broad face up.** Fixture X follows the positive assembly axis of the web. X0 is the crossing of the two midplanes. Fixture Y is assembly Z minus 1350. Z0 is the broad surface on the positive assembly X side for a Y member and the negative assembly Y side for an X member. The opposite face is at Z−12. The virtual crossing can lie in an existing notch. The replay checks two untouched reference lands at absolute X from 60 to 72, extending 8 into the lower edge across the full 12 thickness.
+1. **Broad face up.** Fixture X follows the positive assembly axis of the web. X0 is the crossing of the two midplanes. Fixture Y is assembly Z minus 1350. Z0 is the broad surface on the positive assembly X side for a web running along Y and the negative assembly Y side for a web running along X. The opposite face is at Z−12. The virtual crossing can lie in an existing notch. The replay checks two untouched reference lands at absolute X from 60 to 72, extending 8 into the lower edge across the full 12 thickness.
 2. **Seat operation.** T1 is a nominal Ø3.175 flat end mill. Eight passes of 1.5 mm each through the thickness form each 6 mm deep underside seat in X bands −56 to −32 and +32 to +56. Two overlapping lanes and the longer side strokes leave a full-width floor. Four R1.5875 T-bone reliefs have centres at absolute X 33.5875 and 54.4125 on Y6. The deepest point reaches Y7.5875. No seat crosses the middle 64.
 3. **Manual change.** The face job retracts to Z18, parks at X0 Y−25, stops the spindle and pauses with M0. The edge job requires a separate operator start after reorientation, tool change to T2 and fresh XYZ registration. Both jobs use local G54. The physical origin changes.
 4. **Lower edge up.** The new coordinates from the face fixture are (X, Z+6, −Y). The old lower edge is Z0. T2 is a Ø2 drill with a 118° point. Two cycles on Y0 at X−44 and X+44 start in the seats at Z−6. The tips finish at Z−20, giving 14 including the point. Assembly entry and tip elevations are 1356 and 1370. A second retract, park, spindle stop and M0 marks unloading and restoration of T1 before any next face job.

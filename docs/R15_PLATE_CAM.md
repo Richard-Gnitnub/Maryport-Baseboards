@@ -28,7 +28,7 @@ The uncut diamond has a 160 mm diagonal. The continuous centre cross uses two in
 | Profiles | T1 cuts the three outlines. Each plate retains four nominal 6 × 1.5 bridges. A 9.175 lift span allows for the cutter diameter. |
 | FinishPark | Retract, park and stop spindle. Inspection and manual bridge removal remain outstanding. |
 
-The cutting and parking paths are native drilling and custom FreeCAD operations. Tool changes require operator intervention. No postprocessor, feeds, spindle speeds or controller files are supplied.
+The cutting and parking paths are native drilling and custom FreeCAD operations. The saved M6 command and the command after recomputation must each select the linked tool. Tool changes require operator intervention. No postprocessor, feeds, spindle speeds or controller files are supplied.
 
 ## Verification and limits
 

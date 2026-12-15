@@ -14,13 +14,13 @@ The owner requested selective internal reinforcement with flush fingers, screws 
 
 All dimensions are millimetres. The assembly axes meet at each existing half-lap. Gaps to surrounding parts are minimum solid distances, rounded to 0.01 mm.
 
-| Site | Y web × X web | Centre X, Y | To closest mating cheek | To closest edge part |
+| Site | Along Y × along X | Centre X, Y | To closest mating cheek | To closest edge part |
 |---|---|---|---:|---:|
 | S1 | 03D-04 × 09B-03 | 251.564037, 1558.333333 | 837.86 | 89.48 |
 | C2A | 03D-02 × 03D-07 | 222.5, 890 | 169.57 | 88.65 |
 | C3B | 01D-02 × 04D-06 | 2500, 500 | 211.23 | 116.15 |
 
-C2A moves in from Web006. C3B stays inside the skew boundary. No mating cheek, seam, perimeter part, leg collar or other web receives a new cut. The six selected webs keep their original 12 mm thickness and depth outside the local seats and pilots.
+FreeCAD names each web for its fixed grid coordinate. The X grid web runs along Y and the Y grid web runs along X. C2A moves in from Web006. C3B stays inside the skew boundary. No mating cheek, seam, perimeter part, leg collar or other web receives a new cut. The six selected webs keep their original 12 mm thickness and depth outside the local seats and pilots.
 
 ## How the joint fits
 
@@ -32,7 +32,7 @@ C2A moves in from Web006. C3B stays inside the skew boundary. No mating cheek, s
 
 All 149 R14 openings and 23 cable paths stay in place. The nearby S1 pair on 09B-03 serves two distinct runs. Their centres at X287.5 and X333.128073 leave 15.628 mm of material between Ø30 bores. Neither hole becomes a fixing. See the [wiring register](R14_WIRING.md).
 
-| Site | Least gap from a wiring wall to a new seat or pilot | Existing minimum on the affected X web, retained |
+| Site | Least gap from a wiring wall to a new seat or pilot | Existing minimum on the web running along X, retained |
 |---|---:|---:|
 | S1 | 16.065 | 14.365 |
 | C2A | 16.181 | 15.628 |
