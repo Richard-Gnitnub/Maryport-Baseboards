@@ -1,5 +1,13 @@
 # Project state · 15 December 2026
 
+## Web 07 · items 1–3 integrated for design review
+
+[Design and joint register](docs/WEB07_INTEGRATION.md) · [Native assembly](sources/Web07/Curves_Assembly.FCStd) · [Review viewer](sources/Web07/Curves.html)
+
+The owner approved the rear-only C3B Web 02 detail for both former layers and integration of the common Web 07 and crossing rules. The new candidate has 14 paired ends and one rear-only end on each layer. The 35 mm shift includes both half-laps, the rear mortise and fixing, wiring and support under unmoved risers 09 and 11. The separate review file retains the previous design for regression.
+
+The retained 301 cases and native parent passed before editing. See the exact-commit Web07/Verified.json and unit evidence with the delivery for the revised checks. The pre-integration status entries below describe earlier revisions. The updated CAD needs new manufacturing inputs. Revised CAM, remote CI and physical validation are NOT RUN locally. Manufacturing remains BLOCKED. Collar redesign, square cheek ends and smoothing the west edge remain separate decisions.
+
 ## C3B Web 02 · single rear finger
 
 The owner selected the second finger in the lateral comparison. The [revised plan](docs/c3b-single/README.md) retains the upper finger at 46 mm and screw at 28 mm. Omit the front finger and its socket. A corresponding lower finger at 56 mm with screw at 33 mm is an assumption for review. This C3B exception leaves the global standard unchanged.

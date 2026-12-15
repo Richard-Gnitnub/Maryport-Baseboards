@@ -105,5 +105,7 @@ stage 'Checking the flush S1 assembly, CAD drawing, cheek sheets and former jobs
 python3 scripts/run_flush.py "$results" --runtime "$runtime"
 stage 'Replaying the six corner runs, paired joints, wall and collar jobs'
 python3 scripts/run_curves.py "$results" --runtime "$runtime"
+stage 'Rebuilding Web 07 and checking both former layers'
+python3 scripts/run_web07.py "$results/Web07" --runtime "$runtime"
 stage 'Validating evidence for this commit'
 python3 scripts/verify_regression_evidence.py "$results"

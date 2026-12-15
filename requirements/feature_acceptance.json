@@ -1020,5 +1020,99 @@
       "missing": "test_c3b_single.SingleFinger.test_missing",
       "corrupt": "test_c3b_single.SingleFinger.test_corrupt"
     }
+  },
+  {
+    "id": "WEB07-END-STATIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the Web 07 pattern at all 15 curved ends on both layers. Preserve retained contacts and use the controlled local pitches to clear laps, risers and the cheek. Require the original 1.95 to 2.05 mm setback.",
+    "paths": [
+      "scripts/web07/ends.py",
+      "scripts/web07/limits.py",
+      "scripts/web07/verify.py",
+      "docs/WEB07_INTEGRATION.md"
+    ],
+    "tests": {
+      "present": "test_web07_integration.EndStations.test_present",
+      "missing": "test_web07_integration.EndStations.test_missing",
+      "corrupt": "test_web07_integration.EndStations.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-CROSSINGS",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the approved upper shoulder and both half-laps. Check the paired crossings of C1B and C2B on both layers, including the lower pilot clear of the existing C2B07 lap.",
+    "paths": [
+      "scripts/web07/cross.py",
+      "scripts/web07/check_cross.py"
+    ],
+    "tests": {
+      "present": "test_web07_cross.CrossJoints.test_present",
+      "missing": "test_web07_cross.CrossJoints.test_missing",
+      "corrupt": "test_web07_cross.CrossJoints.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-REAR-ONLY",
+    "requirement": "MP-GEO-002",
+    "description": "Move C3B Web 02 35 mm right and keep only the 46 and 56 mm rear fingers. Check the two laps, wall mortise, wiring, risers, tab and both fixing stations.",
+    "paths": [
+      "scripts/web07/c3b.py"
+    ],
+    "tests": {
+      "present": "test_web07_c3b.C3BShift.test_present",
+      "missing": "test_web07_c3b.C3BShift.test_missing",
+      "corrupt": "test_web07_c3b.C3BShift.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Save the native review separately. Lock the parent and candidate identities. Reopen and compare every part with the independent parent or a clean rebuild and retain the assembly hierarchy.",
+    "paths": [
+      "scripts/web07/build.py",
+      "scripts/web07/appearance.py",
+      "sources/Web07/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_web07_integration.AssemblyProof.test_present",
+      "missing": "test_web07_integration.AssemblyProof.test_missing",
+      "corrupt": "test_web07_integration.AssemblyProof.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-REPLAY",
+    "requirement": "MP-GEO-002",
+    "description": "Require all six native reports on this commit and run. Include assembly access, wiring, support, door sweep, retained interfaces, defect rejection and interference checks before accepting fresh design evidence.",
+    "paths": [
+      "scripts/run_web07.py",
+      "scripts/web07/access.py",
+      "scripts/verify_regression_evidence.py",
+      "scripts/run_regression.sh"
+    ],
+    "tests": {
+      "present": "test_web07_integration.ReplayEvidence.test_present",
+      "missing": "test_web07_integration.ReplayEvidence.test_missing",
+      "corrupt": "test_web07_integration.ReplayEvidence.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-VIEWER",
+    "requirement": "MP-GEO-002",
+    "description": "Regenerate the review page from saved native sections. Match all fifteen web IDs, fingers, fixings and the C3B exception on both layers. Reject stale parent profiles and the former nose slot.",
+    "paths": [
+      "sources/Web07/Curves.html",
+      "scripts/web07/viewer/browser.cjs",
+      "scripts/web07/viewer/build.py",
+      "scripts/web07/viewer/link.cjs",
+      "scripts/web07/viewer/native.py",
+      "scripts/web07/viewer/register.json",
+      "scripts/web07/viewer/retained.json",
+      "scripts/web07/viewer/review.html"
+    ],
+    "tests": {
+      "present": "test_web07_viewer.ViewerTests.test_present",
+      "missing": "test_web07_viewer.ViewerTests.test_missing",
+      "corrupt": "test_web07_viewer.ViewerTests.test_corrupt"
+    }
   }
 ]

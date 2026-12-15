@@ -26,3 +26,5 @@ docs/s1/flush/*.png -text
 
 # Whole-layout curved perimeter review.
 sources/Curves/*.FCStd -text
+
+sources/Web07/*.FCStd -text
