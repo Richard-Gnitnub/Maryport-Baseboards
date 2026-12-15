@@ -39,5 +39,128 @@
       "missing": "test_assembly_regression.AssemblyRegressionTests.test_missing_assembly_rejected",
       "corrupt": "test_assembly_regression.AssemblyRegressionTests.test_corrupt_assembly_rejected"
     }
+  },
+  {
+    "id": "R13-HALF-LAPS",
+    "requirement": "MP-GEO-002",
+    "description": "Clear all 45 grid crossings in saved solids and measured cutter sweeps.",
+    "paths": [
+      "scripts/r13/web.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_web.WebTests.test_present",
+      "missing": "test_r13_web.WebTests.test_missing",
+      "corrupt": "test_r13_web.WebTests.test_corrupt"
+    }
+  },
+  {
+    "id": "R13-MOUNTS",
+    "requirement": "MP-GEO-003",
+    "description": "Keep eight M5 axes, clear legs and collars and check provisional retention.",
+    "paths": [
+      "scripts/r13/mount.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_mount.MountTests.test_intact_mounts",
+      "missing": "test_r13_mount.MountTests.test_missing_retention",
+      "corrupt": "test_r13_mount.MountTests.test_proud_stud"
+    }
+  },
+  {
+    "id": "R13-WIRING",
+    "requirement": "MP-GEO-003",
+    "description": "Preserve the C1 through passage for 25 mm beyond each cheek.",
+    "paths": [
+      "scripts/r13/interfaces.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_interfaces.InterfaceTests.test_wire_present",
+      "missing": "test_r13_interfaces.InterfaceTests.test_wire_missing",
+      "corrupt": "test_r13_interfaces.InterfaceTests.test_wire_corrupt"
+    }
+  },
+  {
+    "id": "R13-PILOTS",
+    "requirement": "MP-GEO-003",
+    "description": "Remove residual material from six formed pilot entrances and verify all 126.",
+    "paths": [
+      "scripts/r13/interfaces.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_interfaces.InterfaceTests.test_pilot_present",
+      "missing": "test_r13_interfaces.InterfaceTests.test_pilot_missing",
+      "corrupt": "test_r13_interfaces.InterfaceTests.test_pilot_corrupt"
+    }
+  },
+  {
+    "id": "R13-RISERS",
+    "requirement": "MP-GEO-002",
+    "description": "Keep supported contact on both sides of 107 risers at the retained bed heights.",
+    "paths": [
+      "scripts/r13/interfaces.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_interfaces.InterfaceTests.test_feet_present",
+      "missing": "test_r13_interfaces.InterfaceTests.test_feet_missing",
+      "corrupt": "test_r13_interfaces.InterfaceTests.test_feet_corrupt"
+    }
+  },
+  {
+    "id": "R13-ORDER",
+    "requirement": "MP-GEO-003",
+    "description": "Verify module-first driver access and retain the 36 late-stage conflicts as controls.",
+    "paths": [
+      "scripts/r13/interfaces.py",
+      "sources/R13/Maryport_R13_Corrective_Review.FCStd"
+    ],
+    "tests": {
+      "present": "test_r13_interfaces.InterfaceTests.test_access_present",
+      "missing": "test_r13_interfaces.InterfaceTests.test_access_missing",
+      "corrupt": "test_r13_interfaces.InterfaceTests.test_access_corrupt"
+    }
+  },
+  {
+    "id": "R13-ROUGHING",
+    "requirement": "MP-CAM-002",
+    "description": "Prevent exterior profile intrusions, retain tabs, and identify the work requiring secondary finishing.",
+    "paths": [
+      "scripts/r13/profile.py"
+    ],
+    "tests": {
+      "present": "test_r13_profile.R13ProfileTests.test_present",
+      "missing": "test_r13_profile.R13ProfileTests.test_missing",
+      "corrupt": "test_r13_profile.R13ProfileTests.test_corrupt"
+    }
+  },
+  {
+    "id": "R13-FINISHING",
+    "requirement": "MP-CAM-002",
+    "description": "Preserve the 05B-01 reference wire and hold seven stepped panels and six local datum pilots.",
+    "paths": [
+      "scripts/r13/finishing.py"
+    ],
+    "tests": {
+      "present": "test_r13_finishing.FinishingTests.test_intact_schedule",
+      "missing": "test_r13_finishing.FinishingTests.test_missing_hold",
+      "corrupt": "test_r13_finishing.FinishingTests.test_shifted_pilot"
+    }
+  },
+  {
+    "id": "R13-HANDOFF",
+    "requirement": "MP-CAM-004",
+    "description": "Preserve tool-change pauses, blank order and fixing holds before the corrected profile passes.",
+    "paths": [
+      "scripts/r13/sequence.py"
+    ],
+    "tests": {
+      "present": "test_r13_sequence.SequenceTests.test_present",
+      "missing": "test_r13_sequence.SequenceTests.test_missing",
+      "corrupt": "test_r13_sequence.SequenceTests.test_corrupt"
+    }
   }
 ]

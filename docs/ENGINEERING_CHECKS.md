@@ -25,6 +25,10 @@ The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported ma
 3. The **present** test must accept an intact candidate. The **missing** test must detect omission. The **corrupt** test must detect a plausible defect, such as a shifted pilot retaining the same volume. Check the specific rejection reason. Use disposable copies and independent expectations. Repeat relevant native, assembly, export and manufacturing checks.
 4. The integration comparison checks source files, common CAD formats, build scripts and requirements against the Git event base. Existing inputs, tests, feature assignments and the lock are retained. Add new cases for new engineering paths. Reviewers must check that a claimed requirement and each test actually cover the change. New file types and unconventional generators require explicit coverage. Any intentional revision to a retained reference or approval requires separate owner review.
 
+## R13 review candidate
+
+Run the full workflow below. It retains R12 and adds the [R13 construction, native controls, whole assembly and CAM replay](R13_CORRECTIVE_REVIEW.md). Inspect the root verification report and the R13 folder together. A failed, skipped or incomplete stage blocks the review. Resolve design decisions separately before release.
+
 ## Reproduce the complete workflow
 
 Use a clean committed checkout, the intended integration base, Python 3.12, GEOS 3.14 and a verified FreeCAD 1.0.0 command-line launcher for CAM. See [the workflow](../.github/workflows/regression.yml) for its checksum and installation. The [whole assembly](ASSEMBLY_REGRESSION.md) requires a separate FreeCAD 1.1.4 runtime.
