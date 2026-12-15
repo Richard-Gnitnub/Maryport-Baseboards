@@ -1,4 +1,11 @@
 # Project state · 15 December 2026
+## Crossing rule approved · C3B Web 02 options open
+
+The owner approved [C1B R2](docs/c1b-return/02-C1B-03-09-R2-exploded.svg) at `4ccf68aa148f34dbdb384b6942df100f06588ca3`. The [global crossing rule](docs/crossings/README.md) retains material through the shoulder to the existing return on both layers. The register covers 15 curved ends, including current singles. Fourteen have crossings. C3A 05 ends at a cheek. Individual pitches and exceptions still need review.
+
+The [C3B Web 02 comparison](docs/c3b-options/README.md) places two tips side by side on the same proposed paired joint. Keeping the tip retains a minimum 2.000 mm gap. Trimming 2 mm axially leaves 3.083717 mm and fails the fixed-end and setback checks. The owner has not selected an option. Keep both checks in force.
+
+The 289 pre-edit cases passed. Six new cases cover the rule and comparison. Replay the saved and recomputed crossing inventory and the Web 07 source sections with the verified runtime. See the exact-commit reports for local results. No native CAD, CAM, protected reference or existing test changed. The new checks are local until owner-reviewed integration. Revised assembly fit, full CAM replay and physical validation are NOT RUN. Manufacturing is BLOCKED.
 
 ## Approved curved web standard and C1B drawing R2
 

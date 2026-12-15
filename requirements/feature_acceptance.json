@@ -952,5 +952,37 @@
       "missing": "test_c1b_return.UpperReturn.test_missing",
       "corrupt": "test_c1b_return.UpperReturn.test_corrupt"
     }
+  },
+  {
+    "id": "CROSSING-RETURN-R2",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the approved C1B R2 continuous shoulder to both layers at curved web crossings. Preserve the existing first fingers, laps and required clearances. Reject missing ends or extra recesses.",
+    "paths": [
+      "docs/crossings/README.md",
+      "docs/crossings/rule.json",
+      "docs/crossings/verify.py"
+    ],
+    "tests": {
+      "present": "test_crossing_rule.CrossingRule.test_present",
+      "missing": "test_crossing_rule.CrossingRule.test_missing",
+      "corrupt": "test_crossing_rule.CrossingRule.test_corrupt"
+    }
+  },
+  {
+    "id": "C3B-WEB02-TIP-OPTIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Show C3B Web 02 with the original tip and a 2 mm axial trim side by side. Preserve both paired joints and fixing axes. Record the shortest gap on both formers and the failed trim checks.",
+    "paths": [
+      "docs/c3b-options/C3B-02-options.json",
+      "docs/c3b-options/C3B-02-options.png",
+      "docs/c3b-options/C3B-02-options.svg",
+      "docs/c3b-options/README.md",
+      "docs/c3b-options/draw.cjs"
+    ],
+    "tests": {
+      "present": "test_c3b_options.TipOptions.test_present",
+      "missing": "test_c3b_options.TipOptions.test_missing",
+      "corrupt": "test_c3b_options.TipOptions.test_corrupt"
+    }
   }
 ]

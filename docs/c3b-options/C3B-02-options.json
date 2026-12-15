@@ -1,0 +1,65 @@
+{
+  "title": "Maryport · C3B Web 02 · Tip comparison",
+  "status": "Design review",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "parts": {
+    "A": "02A-01",
+    "B": "01A-01",
+    "W": "02A-02"
+  },
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "keep",
+    "trim"
+  ],
+  "web_axis_x_mm": 2250,
+  "decision": "OPEN",
+  "release": "BLOCKED",
+  "stations": "First finger, fixing, second finger measured inward from each tip in mm.",
+  "options": {
+    "keep": {
+      "trim_mm": 0,
+      "tip_y_mm": 619.770852,
+      "nearest_xy_mm": [
+        2242.32797745,
+        620.86827653
+      ],
+      "minimum_gap_mm": 2,
+      "A": [
+        12,
+        30,
+        48
+      ],
+      "B": [
+        12,
+        35,
+        58
+      ]
+    },
+    "trim": {
+      "trim_mm": 2,
+      "tip_y_mm": 617.770852,
+      "nearest_xy_mm": [
+        2241.39458244,
+        619.42043077
+      ],
+      "minimum_gap_mm": 3.083717,
+      "A": [
+        10,
+        28,
+        46
+      ],
+      "B": [
+        10,
+        33,
+        56
+      ]
+    }
+  },
+  "svg_sha256": "a3b2aaef62799834fe4ad6d9470efe2fa3e166181387bd854eb93f9187f816bd",
+  "png_sha256": "8f08bf055e950613e726094d4530ceeee0c60767953552eb0ccaa0cad34e6b44"
+}
