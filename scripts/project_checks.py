@@ -5,7 +5,7 @@ import json
 import shutil
 import subprocess
 import sys
-import unittest
+import engineering_integrity
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -76,16 +76,18 @@ def doctor():
     return int(bool(failures))
 
 
-def run_tests():
-    suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'))
-    return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['doctor', 'test', 'references', 'cam', 'collar', 'import', 'release'])
+    parser.add_argument('--report', type=Path)
     parser.add_argument('archive', nargs='?', type=Path)
     args = parser.parse_args()
+    if args.command in {'import', 'references', 'cam', 'release'}:
+        try:
+            engineering_integrity.check_inputs()
+        except (OSError, ValueError, KeyError) as exc:
+            print(f'FAIL: {exc}', file=sys.stderr)
+            return 1
     if args.command == 'import':
         if args.archive is None:
             parser.error('import requires the recovered reference ZIP path')
@@ -98,7 +100,11 @@ def main():
     if args.command == 'doctor':
         return doctor()
     if args.command == 'test':
-        return run_tests()
+        try:
+            return engineering_integrity.run_tests(args.report)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f'FAIL: {exc}', file=sys.stderr)
+            return 1
     if args.command == 'references':
         return reference_check()
     if args.command == 'cam':
@@ -106,7 +112,7 @@ def main():
     if args.command == 'collar':
         return subprocess.call([sys.executable, str(ROOT / 'scripts/verify_collar_cam.py')], cwd=ROOT)
     reference_check()
-    print('BLOCKED: no ratified native baseline, pinned framework, engineering regression or actual CAM simulation evidence')
+    print('BLOCKED: unratified engineering baseline, unapproved framework and open manufacturing evidence')
     return 1
 
 

@@ -1,0 +1,153 @@
+{
+  "revision": "R12",
+  "status": "CANDIDATE_ASSEMBLY_REVIEW",
+  "manufacturing_release": "BLOCKED",
+  "provenance": {
+    "archive": "Original closed-perimeter review ZIP retained by the owner in baseboards-r12-site/.sites-checkout/content/files. ZIP and native member identities match Approved_Features/Feature_Source_Alignment.json in the R12 CAM import.",
+    "fixtures": "Only required regression inputs from the Maryport project directories below. All member bytes retained under original paths. Six reference file hashes match Verification/Assembly_Regression.json. The 100 mm trial is a deliberate negative control from Verification/Old_Open_Negative.json.",
+    "fixing_controls": "Expected coupon control digest from the independent 15 December 2026 assembly review."
+  },
+  "files": {
+    "Maryport_R12_Closed_Perimeters_Review.FCStd": {
+      "bytes": 5591641,
+      "sha256": "593ba4d089bff68d4e2089e32c42f0684438df5babfc6bff0be9489e1b7492ca"
+    },
+    "Maryport_R12_Closed_Perimeters_Review_Pack.zip": {
+      "bytes": 6396209,
+      "sha256": "b988d4e807482dde498a4358a41aab55d90c44bb351776628fdfb204e71ac81c"
+    },
+    "Maryport_R12_Regression_Fixtures.zip": {
+      "bytes": 11176969,
+      "sha256": "c0be71883bcc0e6ccfb107cd67b5422ba9a4b44972a1afb4d911af10c9154877"
+    }
+  },
+  "review_members": {
+    "Maryport_R12_Closed_Perimeters_Review.FCStd": {
+      "bytes": 5591641,
+      "sha256": "593ba4d089bff68d4e2089e32c42f0684438df5babfc6bff0be9489e1b7492ca"
+    },
+    "Source/verify_perimeters.py": {
+      "bytes": 15808,
+      "sha256": "538acab780659e5a9f36c56243a04193f6569edc56c4e738d8c6489ace149605"
+    },
+    "Verification/Maryport_R12_Closed_Perimeters_Fixing_Manifest.json": {
+      "bytes": 929541,
+      "sha256": "4713c3872ac8f669edc9c033320f4295d76dc9c1b8d368486ac4179375cf027f"
+    },
+    "Verification/Assembly_Regression.json": {
+      "bytes": 10879,
+      "sha256": "53770b4d38a0b75af71bb436c1fbfb3c2a3087a54c6d91587915571b42d692a2"
+    },
+    "Verification/Perimeter_Verification.json": {
+      "bytes": 21172,
+      "sha256": "6de4f0634c34413eb886df7b2a192f0f5bd672168b3935dfbe1c58fada9f680e"
+    },
+    "Verification/Old_Open_Negative.json": {
+      "bytes": 28973,
+      "sha256": "715a04e7b7fc08701952a0e65173b1872b1e399d575f26b0ec7d92585c518f7e"
+    }
+  },
+  "fixture_members": {
+    "maryport-baseboard-regression/test_regression_controls.py": {
+      "bytes": 4125,
+      "sha256": "885e55abe7bc703ed2c1fc1d944084f3dae03e60d7ac8ef15c8ff79f5d97531c"
+    },
+    "maryport-baseboard-regression/verify_all_shallow.py": {
+      "bytes": 31751,
+      "sha256": "3a9a81833b44ddc0b3b29c872a801200bfc86684bacae1e1e70d30e0fdebadcf"
+    },
+    "maryport-baseboard-regression/verify_regression.py": {
+      "bytes": 8585,
+      "sha256": "d499296353c77e7bf592973769e09ff335de04d9bd12afc1fe47c84b2c51da17"
+    },
+    "maryport-r12-100mm-regression-trial/Maryport_R12_100mm_Baseboard_Trial.FCStd": {
+      "bytes": 6107798,
+      "sha256": "e541746cbf508561ada9a0faff669551b90c223b10460cee487b9247dc2ae31a"
+    },
+    "maryport-r12-baseboard-build-trial/add_corner_track_bed.py": {
+      "bytes": 13232,
+      "sha256": "f5cb0d507a0ca0a23c00c901a75d272af74fd0a0d7d9e0567d3754bbf6a7bfea"
+    },
+    "maryport-r12-baseboard-build-trial/build_assembly.py": {
+      "bytes": 9747,
+      "sha256": "be7b6a820d841d4a057f35bd2fc4fa856f0c333898fed68ce59e1f9192005395"
+    },
+    "maryport-r12-baseboard-build-trial/check_build_fit.py": {
+      "bytes": 4936,
+      "sha256": "f9b29a817446970a1102f3016e75aeaf65348ecd574119daae18bf5f5843fdb0"
+    },
+    "maryport-r12-baseboards-b11/Baseboard_Dimensions.json": {
+      "bytes": 367,
+      "sha256": "c5b2547d86c488b2b0b3396ac641e452798e41d3e9047ef0e4ade3d033cf40e1"
+    },
+    "maryport-r12-baseboards-b11/Maryport_R12_B11_CAD_Verification.json": {
+      "bytes": 1181317,
+      "sha256": "9dc88c9cba11711ef04895362f01884976eeca2a892c5d29a6bf241ced8d7cdc"
+    },
+    "maryport-r12-baseboards-b11/Maryport_R12_Board_Geometry.json": {
+      "bytes": 461803,
+      "sha256": "c92f50a50949272100e7bd3dc434715d34c964ddcb6f7dad8932ce3b83d01eb6"
+    },
+    "maryport-r12-baseboards-b11/b08_perimeters.py": {
+      "bytes": 6130,
+      "sha256": "2c1f2ad173430c0e359956c95355c09b2dfc7ffc002acea5b340b7d3cd89cdfb"
+    },
+    "maryport-r12-baseboards-b11/b08_seams.py": {
+      "bytes": 10905,
+      "sha256": "4043e67d7e21daf1f93436801f4371c2533c867bc1f8d8682c2ab70e8593c3eb"
+    },
+    "maryport-r12-baseboards-b11/b09_finger_arrays.py": {
+      "bytes": 7187,
+      "sha256": "13fd0f492afbb958e75ceea9c497574c16b4fa6d044888a861af820a5b87fe0a"
+    },
+    "maryport-r12-baseboards-b11/b11_square_seats.py": {
+      "bytes": 8938,
+      "sha256": "377c8b0fcdf199a814e4976462c49960898311a11f9d45ad2e476682dfc7be35"
+    },
+    "maryport-r12-baseboards-b11/collars.py": {
+      "bytes": 3079,
+      "sha256": "be3c9e7c4d4cae897e87ad9db08202c61a52099355ae46abb9913ff82c6f6ff6"
+    },
+    "maryport-r12-baseboards-b11/fixed_frames.py": {
+      "bytes": 21764,
+      "sha256": "2a5b1fd7f2315e939d26d646ee881652b1fd18df706f5cb4228d1d57e321afa5"
+    },
+    "maryport-r12-baseboards-b11/liftout.py": {
+      "bytes": 8229,
+      "sha256": "1bc35b79bc55170af4fcb6996512b51836d6975336ec1edca9f7d22013b48d88"
+    },
+    "maryport-r12-baseboards-b11/perimeter_joinery.py": {
+      "bytes": 6043,
+      "sha256": "e39e705c40aed8cfe4fe3a5c183d864ca0c9489902b9849dad2cb951ec2ee6f4"
+    },
+    "maryport-r12-baseboards-b11/s4_s5_joint.py": {
+      "bytes": 3350,
+      "sha256": "29a32911e7ab24de4d588e69f0e7ba1467663c7a6280ce2f0b2766d58e43e2eb"
+    },
+    "maryport-r12-baseboards-b11/web_joinery.py": {
+      "bytes": 5242,
+      "sha256": "b7e965ad2a9cdf9462c71677d60e49eab4a42dc5dfd109644313b5356672402a"
+    },
+    "maryport-r12-baseboards-b13/Maryport_R12_B13_Verification.json": {
+      "bytes": 765508,
+      "sha256": "ca48aa94d2cba9a55a2d8d4cb603e658e0057d7309859ab173144178460d993c"
+    },
+    "maryport-r12-baseboards-b13/Maryport_R12_Baseboards_B13_Trial.FCStd": {
+      "bytes": 4151287,
+      "sha256": "459a80ec1a0615ed67f7dcb15d70150e85700f56434e60b00b0fe6ac4465f66c"
+    },
+    "maryport-r12-curved-module-trial/build_trial.py": {
+      "bytes": 17572,
+      "sha256": "14fe087b1c7d765db00316dbda532cf76116bcc3b12da681e57f53c8ad827502"
+    },
+    "maryport-r12-rear-square-module-trial/Maryport_R12_Rear_Square_Module_Trial.json": {
+      "bytes": 38322,
+      "sha256": "70d35678be49e5d1e077b7fd1b75c5b9d92becead28da34e0e6bcc4b11da7503"
+    },
+    "maryport-r12/Maryport_R12_Geometry.json": {
+      "bytes": 2755599,
+      "sha256": "7db794c362545901b1f979b10460d85e18f66aba1d809f22c9527d43a0403f71"
+    }
+  },
+  "fixing_controls_sha256": "bd11684b8cc99ecbcc519276cfc8ec15d37cacc7901c663c4c6c069ec6d8a7ac"
+}

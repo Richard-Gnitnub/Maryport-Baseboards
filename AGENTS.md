@@ -11,6 +11,8 @@ Owner @Richard-Gnitnub. Keep this repository private unless the owner explicitly
 
 ## Regression and new features
 
+Use the [regression procedure](docs/ENGINEERING_CHECKS.md) and [feature register](requirements/feature_acceptance.json). Verify the locked R12 inputs before running imported code. Keep new revisions and tests in separate files. Use the event base SHA or the independently verified main commit for comparison.
+
 - Do not change or remove approved features, requirements, geometry, tolerances, tests or baselines without explicit scoped owner authorisation. Keep native parametric CAD, machining source and reproducible manufacturing inputs.
 - Before each feature, identify the requirement, affected parts and interfaces, expected change, unchanged features, acceptance limits and their source. Preserve every approved opening, bore, mating interface, fixing and holding tab. Compare against an independent reference. Never regenerate expectations from the candidate under test.
 - Run applicable regressions before and after changes. For each new feature, show the acceptance test detects its absence, passes on the candidate and rejects a plausible defect in a scratch copy. Check boundaries where specified. Add permanent negative tests for confirmed defects. Never weaken checks, relax tolerances or silently replace references to obtain a pass.

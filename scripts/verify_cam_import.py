@@ -37,6 +37,11 @@ def verify(root=ROOT):
     root = Path(root)
     manifest = json.loads(local_path(root, MANIFEST).read_text(encoding='utf-8'))
     archive = manifest['archive']
+    if root.resolve() == ROOT:
+        if (archive['sha256'] != '7a3505907e8a5c03b74cade0254a4a3137cdc0a19414d75e9ed341bb44cf68a4'
+                or archive['path'] != 'sources/R12/nine-sheet-holding-tabs/Maryport_R12_Nine_Sheets_Holding_Tabs.zip'
+                or manifest['extracted_root'] != 'sources/R12/nine-sheet-holding-tabs/files'):
+            raise ValueError('Original R12 archive identity changed')
     archive_data = local_path(root, archive['path']).read_bytes()
     check_bytes(archive_data, archive, archive['path'])
     extracted = local_path(root, manifest['extracted_root'])

@@ -2,3 +2,8 @@
 baselines/R12/references/** -text
 # Retain the supplied CAM archive and every extracted member byte-for-byte.
 sources/R12/nine-sheet-holding-tabs/** -text
+# Assembly evidence and the reviewed hash inventory must survive checkout unchanged.
+sources/R12/assembly-review/** -text
+requirements/*.json text eol=lf
+baselines/R12/*.json text eol=lf
+tests/*.py text eol=lf

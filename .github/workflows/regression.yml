@@ -17,7 +17,7 @@ jobs:
   regression:
     name: maryport-regression
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       QT_QPA_PLATFORM: offscreen
@@ -25,13 +25,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Test project checks and verify R12 sources
+      - name: Compare to the integration base before running project code
+        shell: bash
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          python scripts/project_checks.py test
-          python scripts/project_checks.py cam
+          [[ "$BASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git diff --exit-code --no-ext-diff --no-textconv --no-renames --diff-filter=MDT \
+            "$BASE_COMMIT" HEAD -- baselines sources tests requirements/requirements.json .github/CODEOWNERS
+          echo "BASE_COMMIT=$BASE_COMMIT" >> "$GITHUB_ENV"
       - name: Install GEOS 3.14 and verify FreeCAD 1.0.0
         shell: bash
         run: |
@@ -50,24 +56,18 @@ jobs:
           printf '#!/bin/sh\nexec "%s" freecadcmd "$@"\n' "$tool_dir/squashfs-root/AppRun" > "$tool_dir/freecadcmd"
           chmod +x "$tool_dir/freecadcmd"
           printf 'FREECAD_CMD=%s\n' "$tool_dir/freecadcmd" >> "$GITHUB_ENV"
-      - name: Replay all R12 CAM jobs and verify the saved models
+      - name: Download the separate pinned assembly runtime
+        run: bash scripts/install_assembly_runtime.sh "$RUNNER_TEMP/maryport-assembly-runtime"
+      - name: Verify inputs, acceptance cases, CAM, whole assembly and negative controls
         shell: bash
         run: |
-          results="$RUNNER_TEMP/maryport-regression"
-          mkdir -p "$results"
-          cp -a sources/R12/nine-sheet-holding-tabs/files "$RUNNER_TEMP/maryport-original-r12"
-          bash "$RUNNER_TEMP/maryport-original-r12/Regression/run_maryport_cam_regression.sh" \
-            "$results" 2>&1 | tee "$results/replay.log"
-      - name: Check the collar drill stage and replay the saved pilot cuts
-        shell: bash
-        run: |
-          results="$RUNNER_TEMP/maryport-regression"
-          bash scripts/run_collar_pilot_regression.sh "$results" 2>&1 | tee "$results/collar-replay.log"
+          bash scripts/run_regression.sh "$BASE_COMMIT" \
+            "$RUNNER_TEMP/maryport-regression" "$RUNNER_TEMP/maryport-assembly-runtime"
       - name: Retain regression evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: maryport-regression-report
           path: ${{ runner.temp }}/maryport-regression/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 14

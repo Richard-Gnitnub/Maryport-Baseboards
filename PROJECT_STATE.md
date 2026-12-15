@@ -4,20 +4,26 @@
 
 **R12 Nine Sheets Holding Tabs** is the owner-selected working package. The closed-perimeter design has historical approval. No repository commit is ratified as an engineering or manufacturing baseline. **Manufacturing remains BLOCKED.** All ten [recovered requirements](requirements/requirements.json) await provenance confirmation. The [framework dependency](integration/framework.json) has no approved revision.
 
-The [regression review](docs/R12_REGRESSION_REVIEW.md) covers merge `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. The review branch updates guidance and evidence only. Check Git for the current HEAD before relying on prior results.
+The [regression review](docs/R12_REGRESSION_REVIEW.md) covers merge `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. This branch adds executable controls for findings from that review. Check Git for the current HEAD before relying on prior results.
 
 ## Sources and scope
 
 - PR #3 merged the [original package](docs/HOLDING_TABS_IMPORT.md) in `baeeb29c4883cc3347f137938d5e6d6df40277e4`. The ZIP SHA-256 is `7a3505907e8a5c03b74cade0254a4a3137cdc0a19414d75e9ed341bb44cf68a4`. Its [manifest](baselines/R12/holding_tabs_manifest.json) covers 324 members, including 32 sheet jobs, three trials and 255 aligned BReps.
 - PR #4 merged [GitHub Actions](.github/workflows/regression.yml) in `70aea65f4d6a3265f2eec467fea826a3c6f747a9`. The [main run](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/48897283104) after PR #5 passed. GitHub reported main unprotected on 15 December. Previous protection requests returned HTTP 403. Keep the repository private.
 - PR #5 merged the [collar preview](docs/COLLAR_PILOT_CAM.md) in `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. Nine separate Ø2 mm drilling jobs sit between screw-down and profiling. The [sequence](baselines/R12/collar_pilot_sequence.json) records both manual tool changes. Of 126 scheduled pilots, 42 have saved cycles and local stock replay. Six need datum reconciliation, 60 need reverse-face setups and 18 need formed-part setups.
-- The external closed-perimeter review ZIP, assembly, 255 DXFs and cut-list CSV were located and checked against the [alignment record](sources/R12/nine-sheet-holding-tabs/files/Approved_Features/Feature_Source_Alignment.json). They remain outside this repository. The review assembly is distinct from an approved parametric master. The [historical manifest](baselines/R12/reference_manifest.json) predates these recoveries. All four historical reference files are absent from the checkout. Only the external CSV matched. The same-named cut-list PDF differs.
+- The external closed-perimeter review ZIP, assembly, 255 DXFs and cut-list CSV were located and checked against the [alignment record](sources/R12/nine-sheet-holding-tabs/files/Approved_Features/Feature_Source_Alignment.json). The [assembly and review pack](docs/ASSEMBLY_REGRESSION.md) are now retained in this branch. The historical cut-list CSV is external. The review assembly is distinct from an approved parametric master. The [historical manifest](baselines/R12/reference_manifest.json) predates these recoveries. All four historical reference files are absent from the checkout. Only the external CSV matched. The same-named cut-list PDF differs.
 
 ## Verification and next work
 
-The local review passed 18 tests and replayed all 35 original jobs, 255 part solids and CAM clones, 24 former openings, 708 first-face bores and 42 supplemental pilots. Separate assembly checks passed all 12 modules and detected the old open-perimeter defect. Assembly checks are external to CI. The [review](docs/R12_REGRESSION_REVIEW.md) records controls that escaped detection and the exact limits of these results.
+The local review passed 18 tests and replayed all 35 original jobs, 255 part solids and CAM clones, 24 former openings, 708 first-face bores and 42 supplemental pilots. Separate assembly checks passed all 12 modules and detected the old open-perimeter defect. These results predate the new CI assembly stage. The [review](docs/R12_REGRESSION_REVIEW.md) records controls that escaped detection and the exact limits of these results.
 
-1. Compare editable collar motions after recomputation and verify preview parts and linked clones against original solids. Require fresh reports, retained requirements and test IDs. Check both handoffs in the fast suite.
-2. Pin the assembly inputs and run positive and damaged controls in CI. Compare outside profiles, tab geometry and trial kerfs to independent references. Keep GEOS 3.14 for replay pending qualification of alternatives. GEOS 3.12.1 previously differed on closed paths.
-3. Recover the exact remaining references, establish the parametric source and reconcile feature acceptance and tolerances with the owner. Enforce review and required checks on private main when available.
-4. Resolve the 884 outstanding fixing operations, including the 84 blocked collar pilots. Also resolve the 05B-01 narrow opening, remaining face work and seven 12.04 mm solids. Verify the Jackpot postprocessor, controller handoffs, real screw and cutter clearance, fixtures and physical trials before proposing release.
+### Regression controls added after review
+
+The [regression procedure](docs/ENGINEERING_CHECKS.md) includes 46 mandatory test cases, comparison with the integration base, saved and recomputed collar operations and clones, both handoffs, stock evidence, tab and kerf comparisons and whole-assembly replay. The [lock](baselines/R12/regression_lock.json) retains the ten draft requirements and test identities. It confers no design approval. The tested commit, event base and report digests belong in the run's verification.json.
+
+GitHub rejected the private main protection update with HTTP 403 on 15 December. The local pre-push hook blocks direct pushes from this checkout. Server enforcement remains **BLOCKED**.
+
+### Outstanding work
+
+1. Recover the exact remaining references, establish the parametric source and reconcile feature acceptance and tolerances with the owner. Establish an approved framework revision and enforce review on private main when available.
+2. Resolve the 884 outstanding fixing operations, including the 84 blocked collar pilots. Resolve the 05B-01 narrow opening, remaining face work and seven 12.04 mm solids. Verify the Jackpot postprocessor, controller handoffs, real screw and cutter clearance, fixtures and physical trials before proposing release.

@@ -1,0 +1,80 @@
+"""Bind independent regression reports to the tested revision before CI succeeds."""
+import argparse
+import hashlib
+import json
+import platform
+from pathlib import Path
+
+from engineering_integrity import LOCK, ROOT, check_inputs, git, require
+from run_assembly_regression import MANIFEST, verify_reports
+from verify_collar_evidence import validate_stock
+from verify_collar_cam import verify as collar_verify
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify(results):
+    files = {}
+
+    def report(name):
+        path = results / name
+        require(path.is_file() and not path.is_symlink(), f'Missing report: {name}')
+        files[name] = digest(path)
+        return json.loads(path.read_bytes())
+
+    integrity = report('integrity.json')
+    commit = git('rev-parse', 'HEAD').decode().strip()
+    require(integrity['commit'] == commit and integrity['lock_sha256'] == digest(ROOT / LOCK),
+            'Commit or input lock changed during replay')
+    require(not git('status', '--porcelain'), 'Working tree changed during replay')
+    tests = report('unit.json')
+    required = check_inputs(base=integrity['base'])
+    require(required <= set(tests['passed']) and len(set(tests['passed'])) == len(tests['passed']),
+            'Required test evidence incomplete')
+    native = report('Native_Voxel_Results.json')
+    stock = report('Stock_Removal_Results.json')
+    bore = report('Approved_Bore_Results.json')
+    profiles = report('R12_Profile_Controls.json')
+    require(native['complete'] and native['freecad_version'] == '1.0.0'
+            and native['verified_full_solid_count'] == 255 and native['failed'] == 0
+            and stock['passed'] and stock['verified_opening_count'] == 24
+            and bore['passed'] and bore['verified_bore_count'] == bore['source_bore_count'] == 708
+            and profiles['status'] == 'PASS', 'Incomplete R12 replay')
+    manifest = json.loads((ROOT / 'baselines/R12/holding_tabs_manifest.json').read_bytes())
+    hashes = {x['path']: x['sha256'] for x in manifest['files'] if x['path'].endswith('.FCStd')}
+    require(len(hashes) == 35 and hashes == {name: row['sha256'] for name, row in native['files'].items()
+                                             if row['result'] == 'pass'}, 'Native job identities changed')
+    for result in (stock, bore, profiles):
+        require(len(result['jobs']) == 35 and {j['path']: j['sha256'] for j in result['jobs']} == hashes,
+                'Mismatched CAM inputs across reports')
+    coverage = report('Collar_Pilot_Coverage.json')
+    require(coverage == json.loads(json.dumps(collar_verify())), 'Stale collar coverage')
+    validate_stock(coverage, report('Collar_Pilot_Stock.json'))
+    assembly = report('assembly/Verified.json')
+    require(digest(ROOT / MANIFEST) == assembly['manifest_sha256'], 'Assembly input changed')
+    for name, expected in verify_reports(results / 'assembly', json.loads((ROOT / MANIFEST).read_bytes())).items():
+        require(assembly['report_sha256'][name] == expected, 'Assembly report identity changed')
+        files['assembly/' + name] = expected
+    import ctypes
+    geos = ctypes.CDLL('libgeos_c.so')
+    geos.GEOSversion.restype = ctypes.c_char_p
+    version = geos.GEOSversion().decode()
+    require(version.startswith('3.14.'), f'Unqualified GEOS {version}')
+    return {'commit': commit, 'base': integrity['base'], 'reports_sha256': files,
+            'python': platform.python_version(), 'geos': version, 'unit_tests': len(tests['passed']),
+            'cam_freecad': '1.0.0', 'assembly_freecad': '1.1.4',
+            'digital_regression': 'PASS', 'manufacturing_release': 'BLOCKED'}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('results', type=Path)
+    args = parser.parse_args()
+    data = verify(args.results)
+    with (args.results / 'verification.json').open('x') as output:
+        json.dump(data, output, indent=2)
+        output.write('\n')
+    print(f"PASS: {len(data['reports_sha256'])} reports bound to {data['commit']}")
+    print("BLOCKED: manufacturing release")
