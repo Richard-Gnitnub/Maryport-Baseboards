@@ -1,6 +1,6 @@
 # Maryport PyCharm development setup
 
-Use the existing local Git clone as the project root. Do not create another repository. Prefer Python 3.12 on Linux Mint; Python 3.13 is also accepted by this dependency-free bootstrap. No system packages, global IDE settings or other projects are changed.
+Use the existing local Git clone as the project root. Do not create another repository. Prefer Python 3.12 on Linux Mint; Python 3.13 is also accepted by this dependency-free bootstrap. Setup also installs a local pre-push guard without replacing custom hooks. No system packages, global IDE settings or other projects are changed.
 
 From the checked-out project branch:
 
@@ -28,4 +28,4 @@ Adjust the ZIP path if necessary. This verifies all expected file hashes, refuse
 
 ## Framework integration
 
-See `integration/framework.json`. The public framework's inspected main tree is documentation/licence only. No dependency is installed or pinned until an actual tested implementation is approved. Maintain the existing requirement register and baseline manifest. Do not invent the framework's CLI or change its acceptance criteria. The release command deliberately exits nonzero even after a successful reference import: native CAD, CAM simulation, approval and governance evidence are outstanding. Technical protection on private main remains unresolved. No engineering release may rely on the bootstrap tests alone.
+See `integration/framework.json`. The public framework's inspected main tree is documentation/licence only. No dependency is installed or pinned until an actual tested implementation is approved. Maintain the existing requirement register and baseline manifest. Do not invent the framework's CLI or change its acceptance criteria. The release command deliberately exits nonzero even after a successful reference import: native CAD, CAM simulation, approval and governance evidence are outstanding. See [the enforced main policy](ENGINEERING_CHECKS.md#main-branch). No engineering release may rely on the bootstrap tests alone.

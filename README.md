@@ -1,6 +1,6 @@
 # Maryport-Baseboards
 
-Private engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
+Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
 Current working version: **R12 Nine Sheets Holding Tabs**, imported from the owner's supplied Library archive on 11 December 2026. The package contains 32 sheet jobs and three trial FreeCAD documents. Open the files under [sources/R12/nine-sheet-holding-tabs/files](sources/R12/nine-sheet-holding-tabs/files).
 

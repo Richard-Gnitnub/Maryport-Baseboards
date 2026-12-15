@@ -15,10 +15,10 @@ gh api --method PUT "$endpoint/protection" --input - <<'JSON'
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {
-    "dismiss_stale_reviews": true,
-    "require_code_owner_reviews": true,
-    "required_approving_review_count": 1,
-    "require_last_push_approval": true
+    "dismiss_stale_reviews": false,
+    "require_code_owner_reviews": false,
+    "required_approving_review_count": 0,
+    "require_last_push_approval": false
   },
   "restrictions": null,
   "required_conversation_resolution": true,
@@ -29,10 +29,10 @@ JSON
 gh api "$endpoint/protection" --jq '
   (.required_status_checks.strict == true and
    any(.required_status_checks.checks[]; .context == "maryport-regression" and .app_id == 15368) and
-   .enforce_admins.enabled and .required_pull_request_reviews.require_code_owner_reviews and
-   .required_pull_request_reviews.dismiss_stale_reviews and
-   .required_pull_request_reviews.require_last_push_approval and
-   .required_pull_request_reviews.required_approving_review_count >= 1 and
+   .enforce_admins.enabled and .required_pull_request_reviews.require_code_owner_reviews == false and
+   .required_pull_request_reviews.dismiss_stale_reviews == false and
+   .required_pull_request_reviews.require_last_push_approval == false and
+   .required_pull_request_reviews.required_approving_review_count == 0 and
    .required_conversation_resolution.enabled and
    .allow_force_pushes.enabled == false and .allow_deletions.enabled == false)' | grep -qx true
 echo 'PASS: GitHub main protection verified'

@@ -9,7 +9,7 @@ The [regression review](docs/R12_REGRESSION_REVIEW.md) covers merge `35affeaf604
 ## Sources and scope
 
 - PR #3 merged the [original package](docs/HOLDING_TABS_IMPORT.md) in `baeeb29c4883cc3347f137938d5e6d6df40277e4`. The ZIP SHA-256 is `7a3505907e8a5c03b74cade0254a4a3137cdc0a19414d75e9ed341bb44cf68a4`. Its [manifest](baselines/R12/holding_tabs_manifest.json) covers 324 members, including 32 sheet jobs, three trials and 255 aligned BReps.
-- PR #4 merged [GitHub Actions](.github/workflows/regression.yml) in `70aea65f4d6a3265f2eec467fea826a3c6f747a9`. The [main run](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/48897283104) after PR #5 passed. GitHub reported main unprotected on 15 December. Previous protection requests returned HTTP 403. Keep the repository private.
+- PR #4 merged [GitHub Actions](.github/workflows/regression.yml) in `70aea65f4d6a3265f2eec467fea826a3c6f747a9`. The [main run](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/48897283104) after PR #5 passed. On 15 December the owner made the repository public and selected the Class 97302 branch policy.
 - PR #5 merged the [collar preview](docs/COLLAR_PILOT_CAM.md) in `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. Nine separate Ø2 mm drilling jobs sit between screw-down and profiling. The [sequence](baselines/R12/collar_pilot_sequence.json) records both manual tool changes. Of 126 scheduled pilots, 42 have saved cycles and local stock replay. Six need datum reconciliation, 60 need reverse-face setups and 18 need formed-part setups.
 - The external closed-perimeter review ZIP, assembly, 255 DXFs and cut-list CSV were located and checked against the [alignment record](sources/R12/nine-sheet-holding-tabs/files/Approved_Features/Feature_Source_Alignment.json). The [assembly and review pack](docs/ASSEMBLY_REGRESSION.md) are now retained in this branch. The historical cut-list CSV is external. The review assembly is distinct from an approved parametric master. The [historical manifest](baselines/R12/reference_manifest.json) predates these recoveries. All four historical reference files are absent from the checkout. Only the external CSV matched. The same-named cut-list PDF differs.
 
@@ -21,9 +21,9 @@ The local review passed 18 tests and replayed all 35 original jobs, 255 part sol
 
 The [regression procedure](docs/ENGINEERING_CHECKS.md) includes 46 mandatory test cases, comparison with the integration base, saved and recomputed collar operations and clones, both handoffs, stock evidence, tab and kerf comparisons and whole-assembly replay. The [lock](baselines/R12/regression_lock.json) retains the ten draft requirements and test identities. It confers no design approval. The tested commit, event base and report digests belong in the run's verification.json.
 
-GitHub rejected the private main protection update with HTTP 403 on 15 December. The local pre-push hook blocks direct pushes from this checkout. Server enforcement remains **BLOCKED**.
+GitHub main protection was enabled and verified on 15 December. Pull requests must be up to date, pass the GitHub Actions `maryport-regression` check and resolve review conversations. The owner can merge their own passing pull requests. Administrators are covered. Force pushes and branch deletion are disabled.
 
 ### Outstanding work
 
-1. Recover the exact remaining references, establish the parametric source and reconcile feature acceptance and tolerances with the owner. Establish an approved framework revision and enforce review on private main when available.
+1. Recover the exact remaining references, establish the parametric source and reconcile feature acceptance and tolerances with the owner. Establish an approved framework revision.
 2. Resolve the 884 outstanding fixing operations, including the 84 blocked collar pilots. Resolve the 05B-01 narrow opening, remaining face work and seven 12.04 mm solids. Verify the Jackpot postprocessor, controller handoffs, real screw and cutter clearance, fixtures and physical trials before proposing release.

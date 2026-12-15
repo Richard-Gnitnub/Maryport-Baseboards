@@ -1,6 +1,6 @@
 # Maryport Baseboards — agent governance
 
-Owner @Richard-Gnitnub. Keep this repository private unless the owner explicitly changes visibility.
+Owner @Richard-Gnitnub. This repository is public by owner decision. Keep private data out of commits and build artefacts.
 
 ## Start and resume
 
@@ -22,5 +22,5 @@ Use the [regression procedure](docs/ENGINEERING_CHECKS.md) and [feature register
 ## Delivery
 
 - Do not release G-code or recommend cutting until all mandatory engineering and workholding checks pass. Pin a verified Engineering Regression Framework version once available and approved. Do not invent adapter or simulation capabilities.
-- Work on feature branches. Submit all changes to main by pull request. Only the owner approves. No self-approval, bypass or automatic merge. Permission to proceed does not grant permission to merge or override branch protections.
+- Work on feature branches. Submit all changes to main by pull request. The owner may review and merge their own passing pull requests. Agents must not approve, bypass protections or merge automatically. Permission to proceed does not grant permission to merge or override branch protections.
 - Update project state and traceability evidence for the exact commit before ending each development session. Record commands, tool versions, results, unresolved differences and next checks. Do not copy credentials, unrelated projects, private conversation text or third-party assets without permission.

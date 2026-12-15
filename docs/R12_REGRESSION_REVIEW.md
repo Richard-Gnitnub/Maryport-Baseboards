@@ -28,7 +28,7 @@ Reviewed [merge 35affeaf60448ee318c11ed7c054eb86f1bcd14c](https://github.com/Ric
 | Supply an executable that exits successfully without running FreeCAD | [Collar runner](../scripts/run_collar_pilot_regression.sh#L23-L30) returned success without a stock report in a new directory. | Require fresh reports with matching source, preview and sequence digests, nine distinct blanks and all 42 pilot identities. Reject stale, partial and duplicate evidence. |
 | Remove the second manual handoff | The quick `collar` command passed. [Native replay](../scripts/simulate_collar_pilot_stock.py#L38-L54) correctly failed. | Run the same sequence validation from both entry points. Test each missing handoff, reordering, wrong tool and changed datum independently. |
 
-The first four cases are independent failure modes. The archive probe shows that a self-consistent replacement can pass. It does not establish that any retained source was tampered with. Make owner review and `maryport-regression` enforceable on the private repository when available.
+The first four cases are independent failure modes. The archive probe shows that a self-consistent replacement can pass. It does not establish that any retained source was tampered with. The later owner decision and enforced policy are recorded in [project state](../PROJECT_STATE.md).
 
 ### 3. Some toolpaths can drift together
 
