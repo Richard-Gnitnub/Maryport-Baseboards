@@ -267,5 +267,74 @@
       "missing": "test_r14_cam.CamTests.test_missing",
       "corrupt": "test_r14_cam.CamTests.test_corrupt"
     }
+  },
+  {
+    "id": "R15-CROSSINGS",
+    "requirement": "MP-GEO-002",
+    "description": "Seat three 6 mm plates on internal S1, C2A and C3B webs with continuous centre crosses, edge notches, original half-laps and clear boundaries.",
+    "paths": [
+      "scripts/r15/design.py",
+      "scripts/r15/acceptance.py",
+      "scripts/r15/geometry.py",
+      "scripts/r15/native.py",
+      "sources/R15/Maryport_R15_Internal_Gussets.FCStd",
+      "scripts/run_r15.py"
+    ],
+    "tests": {
+      "present": "test_r15_gussets.GussetTests.test_layout_present",
+      "missing": "test_r15_gussets.GussetTests.test_layout_missing",
+      "corrupt": "test_r15_gussets.GussetTests.test_layout_corrupt"
+    }
+  },
+  {
+    "id": "R15-FIXINGS",
+    "requirement": "MP-GEO-003",
+    "description": "Align 12 countersunk clearances with web pilots, preserve 149 cable openings and check driver access and assembly interference.",
+    "paths": [
+      "scripts/r15/design.py",
+      "scripts/r15/acceptance.py",
+      "scripts/r15/geometry.py",
+      "scripts/r15/native.py",
+      "sources/R15/Maryport_R15_Internal_Gussets.FCStd",
+      "scripts/run_r15.py"
+    ],
+    "tests": {
+      "present": "test_r15_gussets.GussetTests.test_fixings_present",
+      "missing": "test_r15_gussets.GussetTests.test_fixings_missing",
+      "corrupt": "test_r15_gussets.GussetTests.test_fixings_corrupt"
+    }
+  },
+  {
+    "id": "R15-PLATE-CAM",
+    "requirement": "MP-CAM-002",
+    "description": "Replay three plate profiles, crosses, open notches, countersinks, stops and retained bridges on a separate trial blank.",
+    "paths": [
+      "scripts/r15/plate.py",
+      "scripts/r15/plate_native.py",
+      "scripts/r15/plate_stock.py",
+      "scripts/run_r15.py"
+    ],
+    "tests": {
+      "present": "test_r15_plate.PlateTests.test_present",
+      "missing": "test_r15_plate.PlateTests.test_missing",
+      "corrupt": "test_r15_plate.PlateTests.test_corrupt"
+    }
+  },
+  {
+    "id": "R15-WEB-CAM",
+    "requirement": "MP-CAM-002",
+    "description": "Match twelve supplemental native jobs to six registered webs, including face and edge setups, pilots and stopped handoffs.",
+    "paths": [
+      "scripts/r15/web.py",
+      "scripts/r15/web_native.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py",
+      "scripts/run_r15.py"
+    ],
+    "tests": {
+      "present": "test_r15_web.WebCamTests.test_present",
+      "missing": "test_r15_web.WebCamTests.test_missing",
+      "corrupt": "test_r15_web.WebCamTests.test_corrupt"
+    }
   }
 ]

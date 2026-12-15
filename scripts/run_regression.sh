@@ -23,6 +23,7 @@ python3 scripts/project_checks.py test --report "$results/unit.json" 2>&1 | tee 
 python3 scripts/verify_profile_controls.py --report "$results/R12_Profile_Controls.json"
 original=$(mktemp -d)
 cleanup() {
+    if [[ -n ${gusset_pid:-} ]]; then wait "$gusset_pid" || true; fi
     if [[ -n ${wiring_pid:-} ]]; then wait "$wiring_pid" || true; fi
     if [[ -n ${corrective_pid:-} ]]; then wait "$corrective_pid" || true; fi
     if [[ -n ${assembly_pid:-} ]]; then wait "$assembly_pid" || true; fi
@@ -46,6 +47,9 @@ if ! wait "$assembly_pid"; then
 fi
 assembly_pid=
 tail -n 2 "$results/assembly-replay.log"
+# Reuse the disk budget of the completed R12 assembly runtime.
+python3 scripts/run_r15.py "$results" --runtime "$runtime" --stage build > "$results/r15-replay.log" 2>&1 &
+gusset_pid=$!
 if ! wait "$corrective_pid"; then
     corrective_pid=
     tail -c 2500 "$results/r13-replay.log" >&2
@@ -60,4 +64,11 @@ if ! wait "$wiring_pid"; then
 fi
 wiring_pid=
 python3 scripts/run_r14.py "$results" --runtime "$runtime" --stage jobs 2>&1 | tee -a "$results/r14-replay.log"
+if ! wait "$gusset_pid"; then
+    gusset_pid=
+    tail -c 3200 "$results/r15-replay.log" >&2
+    exit 1
+fi
+gusset_pid=
+python3 scripts/run_r15.py "$results" --runtime "$runtime" --stage finish 2>&1 | tee -a "$results/r15-replay.log"
 python3 scripts/verify_regression_evidence.py "$results"
