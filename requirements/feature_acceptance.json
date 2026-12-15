@@ -336,5 +336,35 @@
       "missing": "test_r15_web.WebCamTests.test_missing",
       "corrupt": "test_r15_web.WebCamTests.test_corrupt"
     }
+  },
+  {
+    "id": "R15-DIAMOND-INVENTORY",
+    "requirement": "MP-GEO-002",
+    "description": "Recover every internal crossing from the stock register. Retain the three fitted sites and account for each end web and module.",
+    "paths": [
+      "scripts/r15/crossings.py"
+    ],
+    "tests": {
+      "present": "test_diamond_crossings.CrossingTests.test_present",
+      "missing": "test_diamond_crossings.CrossingTests.test_missing",
+      "corrupt": "test_diamond_crossings.CrossingTests.test_corrupt"
+    }
+  },
+  {
+    "id": "R15-DIAMOND-PLACEMENT",
+    "requirement": "MP-GEO-003",
+    "description": "Screen each R15 diamond independently, flag reduced wiring gaps on candidates, retain the 14.36 mm floor for new cuts and reject invalid seats, access, mates and perimeter contact. Reopen every accepted trial.",
+    "paths": [
+      "scripts/r15/placement.py",
+      "scripts/r15/placement_native.py",
+      "scripts/run_diamond_coverage.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_diamond_placement.PlacementTests.test_present",
+      "missing": "test_diamond_placement.PlacementTests.test_missing",
+      "corrupt": "test_diamond_placement.PlacementTests.test_corrupt"
+    }
   }
 ]

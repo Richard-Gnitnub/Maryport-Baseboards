@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## Diamond placement screening
+
+[R15 merged in PR #9](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/9) at `c1fffb788d34d6b0d03e1e884889074399d2aa86` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49544259012) on `c73e2ab948b8e4df8415d6df89f015319215056f`. Their trees match. The owner requested placement tests and a whole-project assessment. Keep the assembly hash below, prior jobs and three installed sites unchanged. No additional plate locations were approved.
+
+[Placement assessment](docs/DIAMOND_PLACEMENT.md) covers all 45 complete crossings and accounts for two end webs. Three sites reproduce R15. Another 27 fit individually. The owner included 17 sites with reduced wiring gaps as candidates only. Record both distances, keep the 14.36 mm minimum for new cuts, and retain the prior minimum for all existing installations. Fifteen sites touch boundaries and stay excluded. Two native development runs agreed on all measurements. The local 139-test suite passed. Use the [complete procedure](docs/ENGINEERING_CHECKS.md), root verification.json and Diamonds/Coverage.json for exact-commit replay results. Combined placements, additional CAM and physical trials are NOT RUN. Strength testing is outside this assessment. **Manufacturing remains BLOCKED.**
+
 ## R15 internal reinforcement candidate
 
 The owner approved selective flush internal crossings and requested a broader transition. [R15](docs/R15_INTERNAL_GUSSETS.md) uses a nominal 160 mm diamond at S1, C2A and C3B. It changes six webs and introduces three plates and twelve fixing pairs. Dimensions and physical performance remain under review. Preserve R12, R13 and the merged [R14](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/8) at `bf54677d1c58935e4485902c40938ad863dc7566` ([integration replay](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49533013662)). The new assembly SHA-256 is `289f12fb8aa29f99838d9b6e1262b6f18038cfe2de8656fe41391ca5185330e0`.

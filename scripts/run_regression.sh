@@ -23,6 +23,7 @@ python3 scripts/project_checks.py test --report "$results/unit.json" 2>&1 | tee 
 python3 scripts/verify_profile_controls.py --report "$results/R12_Profile_Controls.json"
 original=$(mktemp -d)
 cleanup() {
+    if [[ -n ${placement_pid:-} ]]; then wait "$placement_pid" || true; fi
     if [[ -n ${gusset_pid:-} ]]; then wait "$gusset_pid" || true; fi
     if [[ -n ${wiring_pid:-} ]]; then wait "$wiring_pid" || true; fi
     if [[ -n ${corrective_pid:-} ]]; then wait "$corrective_pid" || true; fi
@@ -63,6 +64,10 @@ if ! wait "$wiring_pid"; then
     exit 1
 fi
 wiring_pid=
+# Both the R13 and R14 assembly runtimes have finished. Keep independent
+# placement trials outside the sheet and installed-gusset output directories.
+python3 scripts/run_diamond_coverage.py "$results/Diamonds" --runtime "$runtime" > "$results/placement.log" 2>&1 &
+placement_pid=$!
 python3 scripts/run_r14.py "$results" --runtime "$runtime" --stage jobs 2>&1 | tee -a "$results/r14-replay.log"
 if ! wait "$gusset_pid"; then
     gusset_pid=
@@ -71,4 +76,11 @@ if ! wait "$gusset_pid"; then
 fi
 gusset_pid=
 python3 scripts/run_r15.py "$results" --runtime "$runtime" --stage finish 2>&1 | tee -a "$results/r15-replay.log"
+if ! wait "$placement_pid"; then
+    placement_pid=
+    tail -c 2500 "$results/placement.log" >&2
+    exit 1
+fi
+placement_pid=
+tail -n 2 "$results/placement.log"
 python3 scripts/verify_regression_evidence.py "$results"
