@@ -534,5 +534,20 @@
       "missing": "test_s1_finishing.HandoffTests.test_missing",
       "corrupt": "test_s1_finishing.HandoffTests.test_corrupt"
     }
+  },
+  {
+    "id": "DIGITAL-CI",
+    "requirement": "MP-REL-002",
+    "description": "Report digital results independently of workshop sign-off. Retain raw evidence, real failures and the pipeline exit status.",
+    "paths": [
+      ".github/workflows/regression.yml",
+      "scripts/digital_ci.py",
+      "scripts/run_regression.sh"
+    ],
+    "tests": {
+      "present": "test_digital_ci.DigitalTests.test_present",
+      "missing": "test_digital_ci.DigitalTests.test_missing",
+      "corrupt": "test_digital_ci.DigitalTests.test_corrupt"
+    }
   }
 ]

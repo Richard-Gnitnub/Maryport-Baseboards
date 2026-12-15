@@ -1,5 +1,9 @@
 # Project state · 15 December 2026
 
+## Digital CI and workshop validation
+
+The owner requested a separate digital result. The [CI procedure](docs/ENGINEERING_CHECKS.md#what-the-github-check-means) records stages and elapsed time. No workshop sign-off is required for a pull request. Existing release holds and retained evidence remain unchanged. The first PR #11 run was cancelled by owner request after the diamond checks. The revised reporting tests include a real failing pipeline and missing and stale reports. The local suite passed 197 cases. Use verification.json and the GitHub run for the exact tested revision.
+
 ## S1 perimeter design trial
 
 [Compare the two shoulders and see the four missing slot cuts](docs/S1_PERIMETER.md). The owner requested one perimeter first. The separate [S1 frame](sources/S1/S1_Perimeter.FCStd) and [full assembly](sources/S1/S1_Assembly.FCStd) derive from the retained R15 master at 301c0f1. The two formers and both corresponding web ends change. The facing and mating interfaces stay fixed. C3B clearance was accepted separately. Track risers come last.

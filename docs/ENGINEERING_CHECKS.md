@@ -2,6 +2,12 @@
 
 The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at `35affeaf60448ee318c11ed7c054eb86f1bcd14c`. This procedure applies to the subsequent controls. Manufacturing remains **BLOCKED**.
 
+## What the GitHub check means
+
+Only digital regression gates the pull request. GitHub waits for the test suite, CAD and CAM replay, digital negative controls and exact-commit evidence. The 60-minute job limit applies to those automated stages. No workshop action, inspection or physical sign-off is requested by CI. The progress log names each stage and shows elapsed time. The summary requires a successful replay and matching checkout. A failure still fails the pipeline.
+
+Read digital-replay.log in the Actions artifact for unedited standard output including older release notices. The live view separates those notices from the job result. Physical checks remain in the manufacturing record. Passing CI never authorises cutting.
+
 ## Recover context
 
 Check the remote, worktree, branch, exact HEAD, intended base and local edits before changing a model. Read [project state](../PROJECT_STATE.md), [requirements](../requirements/requirements.json) and the applicable decisions. Verify source hashes. Do this again after handoff or compaction. Preserve conflicting references and record the disagreement. A similarly named file, chat summary or passing historical report cannot replace a reviewed input.
