@@ -54,13 +54,19 @@ def _copy(source, destination, files):
         require(sha256(path.read_bytes()).hexdigest() == digest, f"Changed during copy {name}")
 
 
+def check_inherited(results, inherited):
+    """Check every prior file, including auxiliary evidence outside the root register."""
+    current = _inventory(results)
+    for name, digest in inherited.items():
+        require(current.pop(name, None) == digest, f"Inherited evidence changed {name}")
+    return current
+
+
 def package(
     results: Path, destination: Path, stage: str, identity: dict, inherited: dict[str, str]
 ):
     """Verify previously collected inputs, then publish a disjoint set of files."""
-    current = _inventory(results)
-    for name, digest in inherited.items():
-        require(current.pop(name, None) == digest, f"Inherited evidence changed {name}")
+    current = check_inherited(results, inherited)
     manifest = _manifest(stage, identity, current)
     destination.mkdir(parents=True)
     _copy(results, destination / "files", current)

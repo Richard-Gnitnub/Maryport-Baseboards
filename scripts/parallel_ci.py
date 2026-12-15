@@ -13,7 +13,7 @@ from pathlib import Path
 from time import monotonic
 
 from engineering_integrity import ROOT, git, require
-from parallel_evidence import collect, package
+from parallel_evidence import check_inherited, collect, package
 from run_assembly_regression import IMAGE_SHA256, WHEEL_SHA256
 
 # Only files consumed by the stage are transferred. GitHub also gates every worker on inputs.
@@ -142,6 +142,7 @@ def run(stage, base, work, runtime):
     )
     if stage == "verify":
         finish(inbox, results, identity)
+        check_inherited(results, inherited)
     else:
         package(results, work / "outbox", stage, identity, inherited)
 
