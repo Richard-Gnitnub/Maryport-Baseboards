@@ -1193,5 +1193,68 @@
       "missing": "test_c2_parallel.ParallelClearance.test_missing",
       "corrupt": "test_c2_parallel.ParallelClearance.test_corrupt"
     }
+  },
+  {
+    "id": "GLOBAL-PARALLEL-SPACING",
+    "requirement": "MP-GEO-002",
+    "description": "Enforce 40 mm minimum and target 50 mm only for overlapping parallel spans across all physical webs and mating faces. Preserve the C2B corner, check exact orientations, inventory and every projected gap.",
+    "paths": [
+      "scripts/parallel_web/spacing.py"
+    ],
+    "tests": {
+      "present": "test_parallel_spacing.ParallelSpacing.test_present",
+      "missing": "test_parallel_spacing.ParallelSpacing.test_missing",
+      "corrupt": "test_parallel_spacing.ParallelSpacing.test_corrupt"
+    }
+  },
+  {
+    "id": "C2A08-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Integrate C2A Web 08 at approved XY 601.027027, 702.623312. Keep both paired ends, relocate both laps, seat and tab reliefs, rear tongue and pilot. Retain wiring, riser bearing, the outer curve, all other web positions and the C2B corner.",
+    "paths": [
+      "sources/ParallelWeb/Curves_Assembly.FCStd",
+      "scripts/parallel_web/build.py",
+      "scripts/parallel_web/criteria.py",
+      "scripts/parallel_web/joint.py",
+      "scripts/parallel_web/verify.py"
+    ],
+    "tests": {
+      "present": "test_parallel_joint.Joint.test_present",
+      "missing": "test_parallel_joint.Joint.test_missing",
+      "corrupt": "test_parallel_joint.Joint.test_corrupt"
+    }
+  },
+  {
+    "id": "PARALLEL-WEB-EVIDENCE",
+    "requirement": "MP-REL-002",
+    "description": "Require exact unchanged geometry outside the six components and bind all native probes, bill of parts, replay, input hashes, regenerated viewer and independent negative controls to a single clean commit.",
+    "paths": [
+      "scripts/run_parallel_web.py",
+      "scripts/parallel_web/preserve.py",
+      "scripts/replay_stage.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_parallel_evidence_web.Evidence.test_present",
+      "missing": "test_parallel_evidence_web.Evidence.test_missing",
+      "corrupt": "test_parallel_evidence_web.Evidence.test_corrupt"
+    }
+  },
+  {
+    "id": "C2A08-VIEWER",
+    "requirement": "MP-GEO-002",
+    "description": "Check C2A upper and lower sections against native profiles and the approved 50 mm gap. Retain Web 03 in both views, the rear joint and the other curved joints.",
+    "paths": [
+      "sources/ParallelWeb/Curves.html",
+      "scripts/parallel_web/viewer/build.py",
+      "scripts/parallel_web/viewer/review.html",
+      "scripts/parallel_web/viewer/browser.cjs"
+    ],
+    "tests": {
+      "present": "test_parallel_viewer.ParallelViewer.test_present",
+      "missing": "test_parallel_viewer.ParallelViewer.test_missing",
+      "corrupt": "test_parallel_viewer.ParallelViewer.test_corrupt"
+    }
   }
 ]

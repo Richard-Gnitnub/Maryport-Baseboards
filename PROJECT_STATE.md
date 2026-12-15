@@ -1,6 +1,14 @@
 # Project state · 15 December 2026
 
-## C2A Web 08 · parallel clearance for review
+## Parallel webs · item 3a integrated
+
+[Assembly and checks](docs/PARALLEL_WEBS.md) · [Viewer](sources/ParallelWeb/Curves.html) · [FreeCAD](sources/ParallelWeb/Curves_Assembly.FCStd)
+
+The owner approved the C2A Web 08 move and global 40 mm minimum with 50 mm target for parallel spans only. Web 08 now clears its cheek by 50 mm. C2B Web 03 stays fixed. Of 204 parallel gaps, only the retained 43.731477 mm C1B Web 09 gap lies between minimum and target. Both fixed risers retain full bearing. The assembly preserves 370 shape records byte for byte.
+
+Before editing, all 325 review cases and the Web 07 assembly replay passed. The feature branch also retains main's PR #14 regression tests and workflow at `42b847e1097fe21aecad6715e25482814fe0a169`. All 347 combined cases passed before adding the parallel-web checks. Exact-commit results accompany the delivery. Revised CAM, remote CI and physical validation are NOT RUN locally. Manufacturing remains BLOCKED.
+
+## C2A Web 08 · approved position study
 
 The owner specified 40 mm minimum and 50 mm target for parallel webs only. The [revised plans](docs/c2-parallel/C2A-Web08-parallel.svg) supersede the two-move trial below. Only C2A Web 08 moves, up 35.12 mm to give 50 mm clear. The proposed web shortens 21.47 mm for a 2 mm tip setback. C2B Web 03 stays in place with an 18.36 mm corner gap. Both C2A shoulders need adaptation at integration.
 
