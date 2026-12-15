@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## C3B Web 02 · single rear finger
+
+The owner selected the second finger in the lateral comparison. The [revised plan](docs/c3b-single/README.md) retains the upper finger at 46 mm and screw at 28 mm. Omit the front finger and its socket. A corresponding lower finger at 56 mm with screw at 33 mm is an assumption for review. This C3B exception leaves the global standard unchanged.
+
+The 35 mm lateral shift remains a drawing trial. All earlier interfaces and the fixed-end conflict remain open. Collar work is deferred. All 298 pre-edit cases passed. Three additional tests cover this revision. Exact-commit results accompany the drawing. No CAD or CAM changes. Revised assembly fit, full replay, remote CI and physical checks are NOT RUN. Manufacturing is BLOCKED.
+
 ## C3B Web 02 · lateral move under review
 
 The owner clarified the whole web moves right in the joint viewer. The [lateral comparison](docs/c3b-lateral/README.md) supersedes the earlier tip options. The 35 mm offset is illustrative. Keeping the native curved edge and 2 mm minimum setback at X 2285 requires another 65.190126 mm of length. Both former layers use the Web 07 finger and fixing pattern. The upper shoulder widens. The current fixed-end check would reject this relocation. No protected reference or check changed.

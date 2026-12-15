@@ -1003,5 +1003,22 @@
       "missing": "test_c3b_lateral.LateralMove.test_missing",
       "corrupt": "test_c3b_lateral.LateralMove.test_corrupt"
     }
+  },
+  {
+    "id": "C3B-WEB02-SINGLE-REAR",
+    "requirement": "MP-GEO-002",
+    "description": "Retain only the rear finger in the C3B Web 02 lateral drawing. Omit the front socket. Preserve the 46 mm upper finger centre, screw, widened shoulder and shifted web. Record the assumed 56 mm lower station separately.",
+    "paths": [
+      "docs/c3b-single/C3B-02-single.json",
+      "docs/c3b-single/C3B-02-single.png",
+      "docs/c3b-single/C3B-02-single.svg",
+      "docs/c3b-single/README.md",
+      "docs/c3b-single/draw.py"
+    ],
+    "tests": {
+      "present": "test_c3b_single.SingleFinger.test_present",
+      "missing": "test_c3b_single.SingleFinger.test_missing",
+      "corrupt": "test_c3b_single.SingleFinger.test_corrupt"
+    }
   }
 ]
