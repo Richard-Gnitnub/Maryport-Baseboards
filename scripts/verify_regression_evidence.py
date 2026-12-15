@@ -70,6 +70,9 @@ def verify(results):
     gussets = report('R15/verified.json')
     require(gussets == verify_gussets(results), 'R15 assembly or CAM evidence changed during replay')
     files.update({'R15/' + k: v for k, v in gussets['reports'].items()})
+    from run_diamond_coverage import validate as verify_placements
+    placements = verify_placements(results/'Diamonds', commit)
+    files.update({'Diamonds/'+k: v for k, v in placements.items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p
