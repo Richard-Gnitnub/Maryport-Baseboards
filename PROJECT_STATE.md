@@ -1,5 +1,11 @@
 # Project state · 15 December 2026
 
+## S1 perimeter design trial
+
+[Compare the two shoulders and see the four missing slot cuts](docs/S1_PERIMETER.md). The owner requested one perimeter first. The separate [S1 frame](sources/S1/S1_Perimeter.FCStd) and [full assembly](sources/S1/S1_Assembly.FCStd) derive from the retained R15 master at 301c0f1. The two formers and both corresponding web ends change. The facing and mating interfaces stay fixed. C3B clearance was accepted separately. Track risers come last.
+
+The initial FreeCAD 1.1.4 trial and independent reconstruction agree on eight flush fingers, four fixing axes and no new overlap in 1,358 affected pairs. R12 and R13 saved 06B paths **FAIL** coverage for the original four sockets. The regression requires this historical defect to remain detectable. Trial CAM, simulation and physical fit are **NOT RUN**. Manufacturing remains **BLOCKED**. Use the S1 reports and root verification.json for the exact tested revision.
+
 ## Diamond placement screening
 
 [R15 merged in PR #9](https://github.com/Richard-Gnitnub/Maryport-Baseboards/pull/9) at `c1fffb788d34d6b0d03e1e884889074399d2aa86` after [CI passed](https://github.com/Richard-Gnitnub/Maryport-Baseboards/actions/runs/49544259012) on `c73e2ab948b8e4df8415d6df89f015319215056f`. Their trees match. The owner requested placement tests and a whole-project assessment. Keep the assembly hash below, prior jobs and three installed sites unchanged. No additional plate locations were approved.

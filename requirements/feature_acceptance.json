@@ -366,5 +366,42 @@
       "missing": "test_diamond_placement.PlacementTests.test_missing",
       "corrupt": "test_diamond_placement.PlacementTests.test_corrupt"
     }
+  },
+  {
+    "id": "S1-PERIMETER",
+    "requirement": "MP-GEO-002",
+    "description": "Verify the separate S1 perimeter trial against R15. Check two flush fingers and one fixing per web end and face, transition profiles, setbacks, wiring, access, and assembly contacts.",
+    "paths": [
+      "sources/S1/S1_Perimeter.FCStd",
+      "sources/S1/S1_Assembly.FCStd",
+      "scripts/s1/model.py",
+      "scripts/s1/gui.py",
+      "scripts/s1/joints.py",
+      "scripts/s1/verify_s1.py",
+      "scripts/s1/assembly_check.py",
+      "scripts/run_s1.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_s1_perimeter.PerimeterTests.test_present",
+      "missing": "test_s1_perimeter.PerimeterTests.test_missing",
+      "corrupt": "test_s1_perimeter.PerimeterTests.test_corrupt"
+    }
+  },
+  {
+    "id": "S1-06B-SOCKETS",
+    "requirement": "MP-CAM-002",
+    "description": "Register all four original 06B finger slots to the drawing sections and test saved cutter reach. Preserve the known missed slots as a negative case and keep production blocked.",
+    "paths": [
+      "scripts/s1/sockets.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_s1_sockets.SocketTests.test_present",
+      "missing": "test_s1_sockets.SocketTests.test_missing",
+      "corrupt": "test_s1_sockets.SocketTests.test_corrupt"
+    }
   }
 ]

@@ -73,6 +73,12 @@ def verify(results):
     from run_diamond_coverage import validate as verify_placements
     placements = verify_placements(results/'Diamonds', commit)
     files.update({'Diamonds/'+k: v for k, v in placements.items()})
+    from run_s1 import validate as verify_s1
+    from s1.sockets import audit
+    files.update({'S1/'+k: v for k, v in verify_s1(results/'S1', commit).items()})
+    historical = report('S1/Historical06B.json')
+    require(historical == audit(results/'R13/profiles/Sheet_06/Maryport_R13_06B_Tabs.FCStd'),
+            'S1 historical socket evidence changed')
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

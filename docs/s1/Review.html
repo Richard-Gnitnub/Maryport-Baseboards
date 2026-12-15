@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S1 perimeter · Maryport baseboards</title>
+<style>
+:root{--pine:#13594e;--ink:#1b302c;--muted:#54655f;--rule:#d6dcd8;--paper:#f5f5f0;--cream:#f0e5d4;--ochre:#855537}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{margin:auto;width:min(95%,1310px);padding:1.6rem 1.5rem 2.6rem}
+header,footer,.open,nav,.caption,.heading{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.caption,.heading{justify-content:space-between}
+header,footer{border-bottom:1px solid var(--rule);padding-bottom:1rem}
+.eyebrow,header,footer,.meta{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--pine)}
+header span:nth-child(2){color:var(--ochre);letter-spacing:.045em}
+h1,h2,h3,p,figure{margin:0}h1{font:normal clamp(34px,4vw,55px)/1.15 Georgia,serif;letter-spacing:-.032em}
+.heading{margin:1.6rem 0 1.5rem}
+h2{font:normal 29px/1.15 Georgia,serif;letter-spacing:-.025em;margin:.65rem 0}
+h3{font-size:15px}
+.heading p{color:var(--muted);margin:.5rem 0 0}
+a{color:var(--pine);text-underline-offset:.23em;text-decoration-thickness:1px}
+.open a{padding:.65rem .9rem;border-radius:5px;color:white;background:var(--pine);text-decoration:none;font-size:14px;font-weight:600}
+.open a+a{background:transparent;color:var(--pine);border:1px solid #abc1b8}
+a:hover{opacity:.78}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:1.6rem;align-items:start}
+.viewer{border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:white}
+nav{gap:.28rem;padding:.7rem;border-bottom:1px solid var(--rule)}
+button{background:transparent;color:#42504e;border:0;border-radius:4px;font:600 13px/1.4 system-ui;cursor:pointer;padding:.53rem .68rem}
+button:hover{background:#e9efed}button[aria-pressed=true]{color:white;background:var(--pine)}
+button:focus-visible,a:focus-visible{outline:3px solid #dd8d27;outline-offset:2px}
+.stage{display:block;aspect-ratio:1.93684;position:relative;cursor:zoom-in}.stage:hover{opacity:1}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.caption{border-top:1px solid var(--rule);padding:1rem 1.15rem;gap:.6rem;font-size:14px}
+.caption b{color:var(--pine)}#description{color:var(--muted);width:100%;margin-top:-.3rem}
+aside{padding-top:.75rem}aside p,.detail p{font-size:15px;color:var(--muted)}
+dl{margin:1.25rem 0;border-top:1px solid var(--rule)}
+dl div{display:flex;justify-content:space-between;gap:.42rem;align-items:baseline;font-size:14px;padding:.62rem 0;border-bottom:1px solid var(--rule)}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.note{padding:.1rem 0 .1rem .9rem;border-left:3px solid #b78859}
+.note p{font-size:14px;margin-top:.27rem}
+.detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;border-top:1px solid var(--rule);margin-top:2rem;padding:1.45rem 0}
+.detail h3{margin-bottom:.45rem}.detail a{font-size:14px;display:inline-block;margin-top:.7rem}
+footer{border-top:1px solid var(--rule);border-bottom:0;padding:1.1rem 0 0;color:var(--muted)}
+@media(max-width:1040px){.row{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;row-gap:1rem}dl{grid-column:2;grid-row:1/3;margin:0}.heading{align-items:flex-start}}
+@media(max-width:715px){main{padding:1.1rem .6rem;width:97%}.detail,aside{display:block}.detail section+section{margin-top:1.4rem}dl{margin:1rem 0}header,footer,.heading{gap:.55rem}.heading{margin:1.2rem 0}.heading p{font-size:15px}.open{gap:.6rem;margin-top:.55rem}.open a{font-size:13px;padding:.6rem .75rem}button{font-size:12px;padding:.55rem .49rem}nav{padding:.38rem;gap:.2rem}.caption{padding:.8rem;gap:.45rem}.stage.closeup{aspect-ratio:1.32}}
+@media print{nav,.open{display:none}.row{display:block}.viewer{break-inside:avoid}aside,.detail{break-inside:avoid}body{background:#fff}}
+#slots{border-top:1px solid var(--rule);margin-bottom:2rem;padding-top:1rem}
+#slots img{position:static;width:100%;display:block;height:auto}
+#slots p{color:var(--muted);margin-bottom:1rem}
+#slots figure{max-width:1010px;margin:0 auto 1.4rem}#slots figcaption{margin-top:.6rem;font-size:15px}
+</style>
+</head>
+<body>
+<main id="top">
+<header><span>Maryport &nbsp; / &nbsp; S1 &nbsp; / &nbsp; FreeCAD</span><span>Design review only</span></header>
+<div class="heading">
+<div><h1>One curved perimeter</h1><p>Two ways to widen the strip where the webs meet it. The facing curve stays continuous.</p></div>
+<div class="open"><a href="../../sources/S1/S1_Perimeter.FCStd" download>S1 in FreeCAD ↓</a><a href="../../sources/S1/S1_Assembly.FCStd" download>Full assembly ↓</a></div>
+</div>
+<div class="row">
+<figure class="viewer">
+<nav aria-label="Select a FreeCAD view">
+<button aria-pressed="true" data-id="Both">Both joints</button>
+<button aria-pressed="false" data-id="Before">Original</button>
+<button aria-pressed="false" data-id="Rounded">Rounded</button>
+<button aria-pressed="false" data-id="Angled">Angled</button>
+<button aria-pressed="false" data-id="Plan">Top</button>
+<button aria-pressed="false" data-id="Underside">Underside</button>
+<button aria-pressed="false" data-id="Open">Web ends</button>
+<button aria-pressed="false" data-id="Module">Whole S1</button>
+</nav>
+<a class="stage" id="expand" href="Both.png" target="_blank" rel="noopener" title="Open the full-size FreeCAD view"><img id="drawing" src="Both.png" alt="S1 with two flush fingers and a countersunk hole on each shoulder."></a>
+<figcaption class="caption" aria-live="polite"><b id="title">Rounded left · 09B-03</b><b id="other">Angled right · 01C-02</b><p id="description">Both shoulders are part of the same former. Each fixing sits halfway between two flush fingers.</p></figcaption>
+</figure>
+<aside>
+<div><div class="eyebrow">Design recommendation</div>
+<h2>Lead with the curve</h2>
+<p>The rounded shoulder flows into the strip. Keep the angled version for shorter runs. Both give the same space for the fingers and fixing.</p></div>
+<dl>
+<div><dt>Width at each web</dt><dd>≈ 70.22 mm</dd></div>
+<div><dt>Finger section</dt><dd>12 × 12 mm</dd></div>
+<div><dt>Finger spacing</dt><dd>40 mm</dd></div>
+<div><dt>Fixing bore / pilot</dt><dd>Ø3.5 / Ø2 mm</dd></div>
+<div><dt>Countersink</dt><dd>Ø6.2 mm · 90°</dd></div>
+<div><dt>Web setback</dt><dd>2 mm</dd></div>
+</dl>
+<div class="note"><h3>Facing stays independent</h3><p>Upper and lower formers capture each web. The web tips clear the curved facing by about 2 mm.</p></div>
+</aside>
+</div>
+<div class="detail">
+<section><h3>Four joints passed</h3><p>All eight fingers finish flush. All four pilots align. The checks rejected a missing joint, a restored web tip and a pilot displaced by 1 mm.</p><a href="../S1_PERIMETER.md#trial-dimensions-and-checks">Joint measurements</a></section>
+<section><h3>No new overlaps</h3><p>Four parts changed. The other 337 physical parts match R15. Checks covered 1,358 affected pairs, 149 wiring openings and 23 routes.</p><a href="../S1_PERIMETER.md#assembly-comparison">Assembly checks</a></section>
+<section><h3>Machining on hold</h3><p>The earlier 06B paths miss the four original slots. The new contours, slots and fixings still need CAM and simulation after design approval.</p><a href="#slots">See the four missing cuts</a></section>
+</div>
+<section id="slots"><div class="eyebrow">Original joint · Saved CAM</div>
+<h2>Why the four slots matter</h2>
+<p>Each web needs one opening above and one below. These views show the original joints, before the second fingers were added.</p>
+<figure><img src="Original-joints.png" alt="The top and bottom strips pulled away from two webs. Red slots accept the teal fingers."></figure>
+<figure><img src="06B-slot.png" alt="A single drawing slot compared with the saved cut which misses the entire opening."><figcaption>The cutter follows both long edges. The wood in the hatched area would stop the finger seating.</figcaption></figure>
+<figure><img src="06B-all.png" alt="Four missed positions on the original upper and lower formers."><figcaption>The original four slots are absent from both saved jobs. The proposed double-finger version requires eight slots in total.</figcaption></figure>
+<a href="#top">Back to the trial</a></section>
+<footer><span>R15 &nbsp; / &nbsp; 301c0f1 &nbsp; / &nbsp; S1 trial only</span><a href="../S1_PERIMETER.md">Design notes &amp; verification</a></footer>
+</main>
+<script>
+const views={
+ Both:['Rounded left · 09B-03','Angled right · 01C-02','Both shoulders are part of the same former. Each fixing sits halfway between two flush fingers.'],
+ Before:['Original R15 · 06B-02','Upper former','The original strip takes one finger per web. Switch to Both joints to see what changes at the same scale.'],
+ Rounded:['Rounded · 09B-03','Upper former','Two tangent arcs on each side blend the wider shoulder into the curved strip.'],
+ Angled:['Angled · 01C-02','Upper former','Each straight diagonal joins the strip and shoulder through 4 mm radii.'],
+ Plan:['06B-02 · Top face','Facing below','The strip widens inward from about 24 mm to 70.22 mm at each web. The outer finger stays in its original position.'],
+ Underside:['06B-01 · Bottom face','Facing above','The lower strip starts at about 48 mm. It reaches the same width and takes the same fixing pattern from below.'],
+ Open:['Upper former hidden','Web ends','The two finger tops and the pilot between them belong to the web. The reliefs sit at the roots of the fingers.'],
+ Module:['S1 frame · 10 parts','Curved edge in front','The green diamond marks the existing internal reinforcement at the left web. The straight sides and mating faces are unchanged.']
+};
+const el=id=>document.getElementById(id);
+for(const button of document.querySelectorAll('button')){
+ button.addEventListener('click',()=>{
+   const key=button.dataset.id, src=''+key+'.png';
+   for(const item of document.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===button));
+   el('expand').classList.toggle('closeup',['Rounded','Angled','Module'].includes(key));
+   el('drawing').src=src;el('expand').href=src;el('drawing').alt=views[key].join('. ');
+   ['title','other','description'].forEach((name,i)=>el(name).textContent=views[key][i]);
+ });
+}
+</script>
+</body></html>

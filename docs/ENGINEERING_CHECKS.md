@@ -25,6 +25,10 @@ The [R12 lock](../baselines/R12/regression_lock.json) identifies the imported ma
 3. The **present** test must accept an intact candidate. The **missing** test must detect omission. The **corrupt** test must detect a plausible defect, such as a shifted pilot retaining the same volume. Check the specific rejection reason. Use disposable copies and independent expectations. Repeat relevant native, assembly, export and manufacturing checks.
 4. The integration comparison checks source files, common CAD formats, build scripts and requirements against the Git event base. Existing inputs, tests, feature assignments and the lock are retained. Add new cases for new engineering paths. Reviewers must check that a claimed requirement and each test actually cover the change. New file types and unconventional generators require explicit coverage. Any intentional revision to a retained reference or approval requires separate owner review.
 
+## S1 perimeter trial
+
+The [S1 check](S1_PERIMETER.md) compares both native documents to the R15 source and checks the two web stations on both faces. The full run also reopens the R12 and replayed R13 saved paths. The four missed 06B slots serve as a required negative case. Inspect S1/Historical06B.json separately from S1/Joints.json and S1/Assembly.json. An expected failure of the old toolpaths provides no machining clearance for the new geometry.
+
 ## Diamond placement
 
 The [placement assessment](DIAMOND_PLACEMENT.md) runs alongside the R14 sheet replay after both earlier assembly workers exit. It checks the entire stock register, compares existing R15 sites with reconstructed joints, then tries each remaining location independently. The standalone command and the full workflow use the same worker. Inspect Diamonds/Coverage.csv for each decision. Use Coverage.json for the measured distances, control results and native trial identities. The final verifier reconciles every row, rechecks the R14 bore register and R15 limits, and hashes each saved trial on the exact commit. The existing master and CAM stay unchanged.

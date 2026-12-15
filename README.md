@@ -2,6 +2,8 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
+**S1 perimeter trial** · [See the joints and the four missed cuts on 06B](docs/S1_PERIMETER.md) · [Open S1 in FreeCAD](sources/S1/S1_Perimeter.FCStd) · [Full trial assembly](sources/S1/S1_Assembly.FCStd). The master layout and CAM remain unchanged.
+
 **Diamond placement** · [See the whole-layout assessment and 27 additional options](docs/DIAMOND_PLACEMENT.md). FreeCAD screens all 45 full crossings, then saves independent trials for passing joints. The assembly still has three plates.
 
 **R15 internal reinforcement** · [Open the complete FreeCAD assembly](sources/R15/Maryport_R15_Internal_Gussets.FCStd) · [Inspect the fitted and exploded joints](docs/R15_INTERNAL_GUSSETS.md) · [Plate CAM](docs/R15_PLATE_CAM.md) · [Web CAM](docs/R15_WEB_CAM.md). Three flush trial plates. Manufacturing remains blocked.
