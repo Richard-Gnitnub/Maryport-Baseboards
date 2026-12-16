@@ -1576,5 +1576,55 @@
       "missing": "test_approved_ends.IntegratedEnds.test_missing",
       "corrupt": "test_approved_ends.IntegratedEnds.test_corrupt"
     }
+  },
+  {
+    "id": "SOUTHEAST-RIM",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the owner-approved C3A and C3B sweep from 9d3b80f on both layers. Match the reviewed quintics, split arc and common seam, 180 mm central track offset, all four skins, square cheeks and unchanged assembly inventory.",
+    "paths": [
+      "docs/SOUTHEAST.md",
+      "docs/southeast/C3-southeast.svg",
+      "docs/southeast/c3_curve.json",
+      "sources/Southeast/Curves_Assembly.FCStd",
+      "scripts/southeast/geometry.py",
+      "scripts/southeast/integrate.py",
+      "scripts/southeast/check_rim.py",
+      "scripts/southeast/detail.FCMacro",
+      "scripts/southeast/detail.py"
+    ],
+    "tests": {
+      "present": "test_southeast.SoutheastPerimeter.test_present",
+      "missing": "test_southeast.SoutheastPerimeter.test_missing",
+      "corrupt": "test_southeast.SoutheastPerimeter.test_corrupt"
+    }
+  },
+  {
+    "id": "SOUTHEAST-WEBS",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the full-width 2 mm setback on both layers at C3A Web 01 and 05 and C3B Web 02 and 06. Extend only the bodies. Preserve pilot holes, half-laps, fingers and seats, including the single rear fingers at X 2285 mm.",
+    "paths": [
+      "scripts/southeast/verify.py",
+      "scripts/southeast/clearance.py",
+      "sources/Southeast/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_southeast.SoutheastWebs.test_present",
+      "missing": "test_southeast.SoutheastWebs.test_missing",
+      "corrupt": "test_southeast.SoutheastWebs.test_corrupt"
+    }
+  },
+  {
+    "id": "SOUTHEAST-SUCCESSORS",
+    "requirement": "MP-GEO-002",
+    "description": "Require independent native C3 inspection on successor frame assemblies. Reject stale, incomplete and substituted evidence and require the original sloped and segmented regressions to fail their respective gates.",
+    "paths": [
+      "scripts/southeast/gate.py",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_southeast_gate.SoutheastCoverage.test_present",
+      "missing": "test_southeast_gate.SoutheastCoverage.test_missing",
+      "corrupt": "test_southeast_gate.SoutheastCoverage.test_corrupt"
+    }
   }
 ]

@@ -49,3 +49,7 @@ docs/square-ends/*.png -text
 docs/square-ends/history.json -text
 
 sources/ApprovedEnds/*.FCStd -text
+
+sources/Southeast/*.FCStd -text
+docs/southeast/*.svg -text
+docs/southeast/c3_curve.json -text

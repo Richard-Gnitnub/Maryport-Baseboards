@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Integrated design · C3A and C3B southeast sweep
+
+[Current assembly](sources/Southeast/Curves_Assembly.FCStd) · [Approved plan](docs/southeast/C3-southeast.svg) · [Engineering record](docs/SOUTHEAST.md)
+
+The owner approved both layers of the C3 return drawn against `9d3b80f77d1b53b45d9134e7c208be6ad5261260`. Four former rims and four web ends changed. The approved square ends, all seats, track and western perimeter remain in place. The required workflow now checks the C3 sweep alongside the global end inspection. Previous entries describe their respective revisions.
+
+See the local delivery for exact-commit results. Remote CI and owner review remain outstanding. Manufacturing is BLOCKED.
+
 ## Integrated design · Approved S1 and C3 square ends
 
 [Design record and replay](docs/APPROVED_ENDS.md) · [Current assembly](sources/ApprovedEnds/Curves_Assembly.FCStd)
