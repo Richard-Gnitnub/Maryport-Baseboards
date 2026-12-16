@@ -12,11 +12,11 @@ GitHub requires one check named `maryport-regression`. It runs even when a depen
 
 | Group | Inputs | Work |
 |---|---|---|
-| Retained inputs | Event base and tested checkout | Run both integrity checks, CAM import, all unit tests and profile controls. |
+| Retained inputs | Event base and tested checkout | Run both integrity checks, CAM import, all unit tests and profile controls. Run the separate square-end, southeast and perimeter inspections. |
 | Reference | Passed inputs | Replay the R12 assembly, original jobs and collar pilot stock. |
 | Parents | Passed inputs | Run R13 and the R14 assembly in parallel, then verify R14 CAM against R13. |
 | Parts | Passed inputs | Build R15 and check S1 independently. Recompute 06B. |
-| Diamonds | Passed inputs | Reproduce all 45 crossing trials. |
+| Diamonds | Passed inputs | Reproduce all 45 crossing trials. Replay Web 07, parallel web and square collar revisions. |
 | Corners | Passed inputs | Verify the whole assembly and 21 web and cheek jobs in isolated processes. |
 | Three former groups | Parents | Recompute ten blanks and twelve seat setups. Keep each seat with its blank. |
 | Finishing | Parents and parts | Reconcile R15. Reproduce the 06B defect. Run S1 finishing, flush CAD, drawing and CAM, then the four walls and two supports. |
@@ -24,7 +24,7 @@ GitHub requires one check named `maryport-regression`. It runs even when a depen
 
 The [shared action](../.github/actions/replay/action.yml) checks the base before running project code on each runner. The [stage runner](../scripts/parallel_ci.py) checks the exact commit, event base, run ID, attempt, Python, GEOS and pinned runtime digests. Each [manifest](../scripts/parallel_evidence.py) covers only new files. A worker cannot replace inherited evidence. Extra, missing, changed, linked or overlapping files fail the check. Use **Re-run all jobs** for a fresh attempt. A partial rerun cannot use another attempt's outputs.
 
-Open `maryport-regression-report` for the full result. Inspect `verification.json` for report hashes and `parallel/summary.json` for individual stage times. These overlap and exclude provisioning and file transfer. Use the GitHub elapsed time to compare workflows. The per-stage logs preserve raw output, including workshop notices. `digital-replay.log` concatenates those logs in stage order. Failed workers retain their partial results separately.
+Open `maryport-regression-report` for the historical replays. For the current assembly, also inspect the separate `square-ends`, `southeast` and `perimeters` artifacts for the same run attempt. Each has a `summary.json` and individual FreeCAD reports. Compare the commit, file identities and expected rejections against the [perimeter acceptance record](PERIMETER_COVERAGE.md). Inspect `verification.json` for report hashes and `parallel/summary.json` for individual stage times. These overlap and exclude provisioning and file transfer. Use the GitHub elapsed time to compare workflows. The per-stage logs preserve raw output, including workshop notices. `digital-replay.log` concatenates those logs in stage order. Failed workers retain their partial results separately.
 
 ## Recover context
 
@@ -78,10 +78,14 @@ Run the full workflow below. It retains R12 and adds the [R13 construction, nati
 Use a clean committed checkout, the intended integration base, Python 3.12, GEOS 3.14 and a verified FreeCAD 1.0.0 command-line launcher for CAM. See [the shared action](../.github/actions/replay/action.yml) for its checksum and installation. The [whole assembly](ASSEMBLY_REGRESSION.md) requires a separate FreeCAD 1.1.4 runtime.
 
 ```bash
+set -euo pipefail
 base=$(git rev-parse origin/main)
 run=$(mktemp -d)
 bash scripts/install_assembly_runtime.sh "$run/runtime"
 FREECAD_CMD=/path/to/freecadcmd bash scripts/run_regression.sh "$base" "$run/results" "$run/runtime"
+for step in square_ends southeast perimeter_coverage; do
+    python3 -B "scripts/$step/gate.py" "$run/runtime" "$run/$step"
+done
 ```
 
 The runner requires a new results directory. It uses the previous integration commit's integrity checker when available. The first installation accepts only the exact historical R12 merge as its bootstrap base. GitHub also compares retained paths before running project code. Subsequent changes to the workflow itself still require independent owner review.
@@ -96,10 +100,13 @@ Local setup installs the pre-push guard without overwriting other hooks. Run `ba
 
 ## Curved perimeter replay
 
-The full run calls `scripts/run_curves.py` after the S1 controls. It requires a clean tree, a fresh output directory for each stage, the current commit's Flush.json and the original R13–R15 job registers. It runs the complete FreeCAD assembly and isolated CAM sessions. Curves.json binds the results to the candidate commit, source model, S1 parent report, component reports and active jobs. To repeat only this last stage, use the pinned runtimes and freshly verified results through S1 from the same commit.
+The full run calls `scripts/run_curves.py` after the S1 controls. It requires a clean tree, a fresh output directory for each stage, the current commit's Flush.json and the original R13–R15 job registers. It runs the complete FreeCAD assembly and isolated CAM sessions. Curves.json binds the results to the candidate commit, source model, S1 parent report, component reports and active jobs. To repeat the remaining historical stages, use the pinned runtimes and freshly verified results through S1 from the same commit. Run the three native inspections above separately against that checkout.
 
 ~~~bash
 python3 -B scripts/run_curves.py "$results" --runtime "$MARYPORT_RUNTIME"
+python3 -B scripts/run_web07.py "$results/Web07" --runtime "$MARYPORT_RUNTIME"
+python3 -B scripts/run_parallel_web.py "$results/ParallelWeb" --runtime "$MARYPORT_RUNTIME"
+python3 -B scripts/run_square_collar.py "$results/SquareCollar" --runtime "$MARYPORT_RUNTIME"
 python3 -B scripts/verify_regression_evidence.py "$results"
 ~~~
 
