@@ -37,3 +37,5 @@ docs/square-cheeks/plans/FreeCAD/*.FCStd -text
 docs/square-cheeks/plans/Drawings/*.png -text
 docs/square-cheeks/plans/Drawings/*.svg -text
 docs/square-cheeks/plans/Plans.html -text
+
+sources/SquareCheeks/*.FCStd -text

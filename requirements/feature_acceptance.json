@@ -1433,5 +1433,22 @@
       "missing": "test_module_plans.ModulePlans.test_missing",
       "corrupt": "test_module_plans.ModulePlans.test_corrupt"
     }
+  },
+  {
+    "id": "SQUARE-CHEEK-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Match six complete mating cheeks and twelve former shoulders to the approved item 5 sections. Preserve all 354 other shapes and the saved view. Reject a missing cheek or either side reverting to an angled end.",
+    "paths": [
+      "sources/SquareCheeks/Curves_Assembly.FCStd",
+      "scripts/square_cheeks/clearance.py",
+      "scripts/square_cheeks/integrate.py",
+      "scripts/square_cheeks/rebuild_check.py",
+      "scripts/square_cheeks/verify.py"
+    ],
+    "tests": {
+      "present": "test_square_cheek_assembly.SquareCheekAssembly.test_present",
+      "missing": "test_square_cheek_assembly.SquareCheekAssembly.test_missing",
+      "corrupt": "test_square_cheek_assembly.SquareCheekAssembly.test_corrupt"
+    }
   }
 ]

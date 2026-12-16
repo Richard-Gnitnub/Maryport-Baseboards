@@ -1,6 +1,14 @@
 # Project state · 16 December 2026
 
-## Mating cheeks · item 5 for review
+## Square cheek ends · item 5 integrated
+
+[All-visible FreeCAD assembly](sources/SquareCheeks/Curves_Assembly.FCStd) · [Design record and replay](docs/SQUARE_CHEEKS.md) · [Approved plan comparisons](docs/square-cheeks/plans/Plans.html)
+
+The owner approved the item 5 plans at `799a138428b9e21d4a640f8f593f4f1275690e57`. The assembly now has square upper and lower tongue ends on all six mating cheeks and matching former shoulders. The prior assembly and comparison sheets remain unchanged. The outside edge, leg collars, centres of the cheeks, C3 rear tabs and S1 seam bevels retain their previous geometry.
+
+The square collar shoulder chamfer and item 6 western perimeter are separate studies awaiting review. No change to the web setback or cheek clearances is approved by those drawings. CAM, hardware and physical validation remain open. Manufacturing is blocked.
+
+## Earlier item 5 comparison
 
 [Module plans](docs/square-cheeks/plans/README.md) · [Offline viewer](docs/square-cheeks/plans/Plans.html) · [All-visible item 4 assembly](docs/square-cheeks/plans/FreeCAD/Maryport-All-visible.FCStd)
 
@@ -8,7 +16,7 @@ The review now covers C1, C2 and C3. Six isolated FreeCAD sections show the prop
 
 [Current and proposed ends](docs/square-cheeks/C2A-square-cheeks.svg) · [Twelve ends and limits](docs/square-cheeks/README.md)
 
-The C2 pair illustrates a common square stop on each layer. The existing 76 mm centre faces remain square. The proposed upper and lower tongue ends sit 38 and 67 mm back, with the matching formers extended. The twelve proposed ends have passed local paired checks. C3 rear tabs and the S1 seam bevels remain separate findings. No item 5 design changes have been integrated.
+The C2 pair illustrates a common square stop on each layer. The existing 76 mm centre faces remain square. The proposed upper and lower tongue ends sit 38 and 67 mm back, with the matching formers extended. The twelve proposed ends have passed local paired checks. C3 rear tabs and the S1 seam bevels remain separate findings. These comparison files predate integration.
 
 The item 4 revision at `d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b` passed 374 tests, all eight native stages, 60 joint views, 16 collar views and the viewer link check. The delivery keeps those reports separate from the drawing checks. Revised CAM, manufacturing approval and hardware verification remain outstanding.
 
