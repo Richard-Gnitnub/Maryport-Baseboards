@@ -28,3 +28,6 @@ docs/s1/flush/*.png -text
 sources/Curves/*.FCStd -text
 
 sources/Web07/*.FCStd -text
+
+sources/SquareCollar/*.FCStd -text
+sources/SquareCollar/Curves.html -text

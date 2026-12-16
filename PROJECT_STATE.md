@@ -1,12 +1,20 @@
-# Project state · 15 December 2026
+# Project state · 16 December 2026
 
-## L and square collars · item 4 for review
+## Square collars · item 4 integrated
+
+[Latest assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Design and verification](docs/SQUARE_COLLARS.md)
+
+The owner approved the two square sleeves, leg relocation and separate collar margins at `3c43df9`. The new assembly uses 2 mm to the cheek and 2.25 mm to Web 02. The parallel-web rule stays at 40 mm minimum with a 50 mm target. The earlier L proposal for these two sites is superseded. Other supported corners retain their L collars.
+
+Before editing, all 365 tests, seven native stages and 60 browser views passed at the review commit. The new native replay and viewer checks cover both leg stations. Fresh evidence accompanies the exact delivery commit. Manufacturing is blocked. Hardware, physical validation and revised CAM remain outstanding.
+
+## Approved drawing record · item 4
 
 [Compare the two collars](docs/square-collar/01-Collar-types.svg) · [Exploded square collar](docs/square-collar/02-Square-collar-exploded.svg) · [Interfaces and evidence](docs/square-collar/README.md)
 
-Keep the L collar at supported corners such as C1-03. A four-sided sleeve at C1-02 and C2-04 would replace the curved supports and packers. The proposed flange clears the cheek by 2 mm and Web 02 by 2.25 mm. The approved parallel web rule remains unchanged. The trial requires moving both legs and replacing both open lower notches. The owner has yet to approve these dimensions or integration.
+Keep the L collar at supported corners such as C1-03. A four-sided sleeve at C1-02 and C2-04 would replace the curved supports and packers. The proposed flange clears the cheek by 2 mm and Web 02 by 2.25 mm. The approved parallel web rule remains unchanged. The trial requires moving both legs and replacing both open lower notches. The owner subsequently approved these dimensions and integration.
 
-The two sheets use the unchanged item 3a assembly at `24f8616`. The probes screen both corners. Three tests check drawing geometry, missing features and damaged variants. The local evidence bundle identifies the exact drawing commit and tool versions. No revised CAD, viewer or CAM. Physical validation and remote CI remain outstanding. Manufacturing remains blocked.
+The two sheets use the unchanged item 3a assembly at `24f8616`. The probes screen both corners. Three tests check drawing geometry, missing features and damaged variants. The local evidence bundle identifies the exact drawing commit and tool versions. This review revision predates the CAD and viewer changes. Physical validation and remote CI remain outstanding. Manufacturing remains blocked.
 
 ## Earlier flanged L collar · superseded concept
 

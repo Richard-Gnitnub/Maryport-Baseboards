@@ -109,5 +109,7 @@ stage 'Rebuilding Web 07 and checking both former layers'
 python3 scripts/run_web07.py "$results/Web07" --runtime "$runtime"
 stage 'Replaying all parallel web clearances and the relocated C2A interfaces'
 python3 scripts/run_parallel_web.py "$results/ParallelWeb" --runtime "$runtime"
+stage 'Rebuilding square collars and checking leg seats, cheek clearances and access'
+python3 scripts/run_square_collar.py "$results/SquareCollar" --runtime "$runtime"
 stage 'Validating evidence for this commit'
 python3 scripts/verify_regression_evidence.py "$results"

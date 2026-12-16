@@ -1300,5 +1300,58 @@
       "missing": "test_square_collar.SquareCollars.test_missing",
       "corrupt": "test_square_collar.SquareCollars.test_corrupt"
     }
+  },
+  {
+    "id": "SQUARE-COLLAR-ASSEMBLY",
+    "requirement": "MP-GEO-003",
+    "description": "Integrate C1-02 and C2-04 only. Check both leg placements, the 2 and 2.25 mm flange gaps, four-sided sleeves, retained L collars, bore patterns and direct bearing. Retire only two supports and two packers.",
+    "paths": [
+      "docs/SQUARE_COLLARS.md",
+      "scripts/square_collar/access.py",
+      "scripts/square_collar/build.py",
+      "scripts/square_collar/criteria.py",
+      "scripts/square_collar/export.py",
+      "scripts/square_collar/gauges.py",
+      "scripts/square_collar/verify.py",
+      "sources/SquareCollar/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_square_integration.Integration.test_present",
+      "missing": "test_square_integration.Integration.test_missing",
+      "corrupt": "test_square_integration.Integration.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-REPLAY",
+    "requirement": "MP-GEO-002",
+    "description": "Check native regeneration, rim joins, closed lower openings, joint inventory, fixing access and evidence completeness against the exact candidate and retained parent. Preserve all prior checks.",
+    "paths": [
+      "scripts/replay_stage.py",
+      "scripts/run_regression.sh",
+      "scripts/run_square_collar.py",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_square_integration.Evidence.test_present",
+      "missing": "test_square_integration.Evidence.test_missing",
+      "corrupt": "test_square_integration.Evidence.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-VIEWER",
+    "requirement": "MP-GEO-003",
+    "description": "Compare both sleeve sections, flange and bolts, closed lower slots and all prior joint views against the recomputed integrated assembly.",
+    "paths": [
+      "scripts/square_collar/viewer/browser.cjs",
+      "scripts/square_collar/viewer/build.py",
+      "scripts/square_collar/viewer/native.py",
+      "scripts/square_collar/viewer/review.html",
+      "sources/SquareCollar/Curves.html"
+    ],
+    "tests": {
+      "present": "test_square_viewer.SquareViewer.test_present",
+      "missing": "test_square_viewer.SquareViewer.test_missing",
+      "corrupt": "test_square_viewer.SquareViewer.test_corrupt"
+    }
   }
 ]

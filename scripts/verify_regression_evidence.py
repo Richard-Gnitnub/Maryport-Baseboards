@@ -92,6 +92,8 @@ def verify(results):
     files.update({'Web07/' + k: v for k, v in verify_web07(results / 'Web07', commit).items()})
     from run_parallel_web import validate as verify_parallel
     files.update({'ParallelWeb/' + k: v for k, v in verify_parallel(results / 'ParallelWeb', commit).items()})
+    from run_square_collar import validate as verify_square
+    files.update({'SquareCollar/' + k: v for k, v in verify_square(results / 'SquareCollar', commit).items()})
     import ctypes
     geos = ctypes.CDLL('libgeos_c.so')
     geos.GEOSversion.restype = ctypes.c_char_p

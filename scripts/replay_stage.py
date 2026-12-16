@@ -64,9 +64,10 @@ def execute(stage, base, results, runtime):
         run(*replay("s1_cam", results / "Sheet06B"))
     elif stage == "diamonds":
         run(*replay("diamond_coverage", results / "Diamonds"))
-        # Keep the two curved assembly revisions in the evidence package.
+        # Keep the curved assembly revisions in the evidence package.
         run(*replay("web07", results / "Web07"))
         run(*replay("parallel_web", results / "ParallelWeb"))
+        run(*replay("square_collar", results / "SquareCollar"))
     elif stage == "corners":
         from run_curves import run_component
 
