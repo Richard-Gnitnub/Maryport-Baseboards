@@ -15,6 +15,7 @@ from zipfile import ZipFile
 
 import FreeCAD as App
 import Part
+from carry.register import frame_counts, sites as diamond_sites
 from curves.accept_native import support
 from parallel_web.preserve import equivalent
 from r13 import interfaces
@@ -212,9 +213,14 @@ def site(key, before, now, rejected):
 def inspect(doc, reference):
     old, parts = interfaces.physical(reference), interfaces.physical(doc)
     expected = {k: o.Role for k, o in old.items()}
+    need(len(expected) == 336, "Original physical inventory")
+    if frame_counts(doc) == (674, 398):
+        expected.update(
+            {r["name"]: "Internal gusset" for r in diamond_sites().values() if not r["existing"]}
+        )
+        need(len(expected) == 362, "Reinforced frame inventory")
     roles = {k: o.Role for k, o in parts.items()}
     inventory(roles, expected)
-    need(len(parts) == 336, "Physical inventory")
     now = {n: o.Shape for n, o in parts.items()}
     for name, role in roles.items():
         if role in HARDWARE:

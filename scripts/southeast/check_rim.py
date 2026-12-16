@@ -419,15 +419,19 @@ def main(path, out):
         doc = App.openDocument(str(copy))
         try:
             doc.recompute()
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from carry.register import frame_counts
+
+            object_count, shape_count = frame_counts(doc)
             need(
-                len(doc.Objects) == 647
+                len(doc.Objects) == object_count
                 and all("Invalid" not in o.State for o in doc.Objects),
                 "Recompute",
             )
             shapes = {
                 o.Name: o.Shape for o in doc.Objects if o.TypeId == "Part::Feature"
             }
-            need(len(shapes) == 372, "Assembly inventory")
+            need(len(shapes) == shape_count, "Assembly inventory")
             groups = {
                 m: {
                     o.Name: getattr(o, "Role", None)

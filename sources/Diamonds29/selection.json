@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source_commit": "f7dc1820dc588026fef5c6e7f06dc47200c88941",
+  "sites_from": "301c0f17710716341d8e1efe56698754a06c08f4",
+  "frame": "sources/Diamonds29/Frame.FCStd",
+  "panel": "sources/Diamonds29/Panel.FCStd",
+  "drawing": "docs/diamonds29/Diamonds.svg",
+  "removed": {"16": "02A-03/08D-02"},
+  "exception": {"number": 20, "pair": "01D-02/05D-10", "host": "01D-02", "minimum_mm": 31.490995586512803},
+  "purchase_limit_mm": [610, 1220],
+  "border_mm": 20,
+  "plate_mm": 6,
+  "active_12mm_jobs": [],
+  "primary_stock_status": "BLOCKED",
+  "toolpaths": "NOT RUN",
+  "manufacturing": "BLOCKED"
+}

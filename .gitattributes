@@ -57,3 +57,13 @@ docs/southeast/c3_curve.json -text
 sources/Perimeters/*.FCStd -text
 docs/perimeter-coverage/*.svg -text
 docs/perimeter-coverage/*.json -text
+
+# The owner-reviewed CAM nesting files include exact CSV line endings.
+sources/EightSheet/** -text
+sources/EightSheet/*.csv whitespace=cr-at-eol
+docs/eight-sheet/*.svg -text
+
+# Keep the original crossing register and native review inputs byte-for-byte.
+sources/Diamonds29/** -text
+sources/Diamonds29/*.csv whitespace=cr-at-eol
+docs/diamonds29/*.svg -text

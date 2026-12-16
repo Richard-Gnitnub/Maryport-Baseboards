@@ -1674,5 +1674,285 @@
       "missing": "test_perimeter_coverage.RevisionCoverage.test_missing",
       "corrupt": "test_perimeter_coverage.RevisionCoverage.test_corrupt"
     }
+  },
+  {
+    "id": "EIGHT-SHEET-SELECTION",
+    "requirement": "MP-REL-001",
+    "description": "Use only the owner-selected eight-sheet layout for the primary 12 mm setups. Preserve the R12 nine-sheet checks separately and reject revised self-declared input hashes.",
+    "paths": [
+      "sources/EightSheet/selection.json",
+      "scripts/eight_sheet/plan.py",
+      "scripts/project_checks.py",
+      "docs/EIGHT_SHEET_CAM.md"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Approval.test_present",
+      "missing": "test_eight_plan.Approval.test_missing",
+      "corrupt": "test_eight_plan.Approval.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-STOCK",
+    "requirement": "MP-REL-001",
+    "description": "Retain eight 1220 × 2440 × 12 mm sheets, Y grain, all 28 approved blanks within 680 × 1480 mm, four remainders, 4 mm saw kerfs and the separate 10 mm lip allowance.",
+    "paths": [
+      "sources/EightSheet/stock.json",
+      "sources/EightSheet/blanks.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.SawPlan.test_present",
+      "missing": "test_eight_plan.SawPlan.test_missing",
+      "corrupt": "test_eight_plan.SawPlan.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-MANUAL",
+    "requirement": "MP-REL-001",
+    "description": "Keep every raised track-bed riser in the assembly and manual register only. Account for all 107 identities and 14 supported track beds. Preserve the foot details and the 03B-04 pocket.",
+    "paths": [
+      "sources/EightSheet/source.csv",
+      "sources/EightSheet/manual.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.HandFabrication.test_present",
+      "missing": "test_eight_plan.HandFabrication.test_missing",
+      "corrupt": "test_eight_plan.HandFabrication.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-SOURCES",
+    "requirement": "MP-CAM-002",
+    "description": "Keep 108 retained machining solids with original allowances and exact member identities from the registered prior jobs. Reject a mismatched or lost solid.",
+    "paths": [
+      "sources/EightSheet/retained.zip",
+      "sources/EightSheet/retained.json"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Sources.test_present",
+      "missing": "test_eight_plan.Sources.test_missing",
+      "corrupt": "test_eight_plan.Sources.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-PLACEMENTS",
+    "requirement": "MP-CAM-002",
+    "description": "Match all 155 destinations, turns, dimensions, seven depth flags and the 60 assigned occupants of all 24 upper and lower former openings to the reviewed drawing and registers.",
+    "paths": [
+      "sources/EightSheet/reference.json",
+      "sources/EightSheet/placements.json",
+      "sources/EightSheet/parts.csv",
+      "sources/EightSheet/formers.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Placements.test_present",
+      "missing": "test_eight_plan.Placements.test_missing",
+      "corrupt": "test_eight_plan.Placements.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-DRAWING",
+    "requirement": "MP-REL-001",
+    "description": "Preserve the approved sheet views. Each drawn blank must retain its sheet origin, size and complete set of part outlines.",
+    "paths": [
+      "docs/eight-sheet/approved.svg",
+      "docs/eight-sheet/approved.png"
+    ],
+    "tests": {
+      "present": "test_eight_drawing.SheetDrawing.test_present",
+      "missing": "test_eight_drawing.SheetDrawing.test_missing",
+      "corrupt": "test_eight_drawing.SheetDrawing.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-INVENTORY",
+    "requirement": "MP-GEO-002",
+    "description": "Reopen the 647-object approved assembly and match the 47 current solids, all 107 manual risers and the identities of retained blank solids. Preserve both translated web datums.",
+    "paths": [
+      "scripts/eight_sheet/geometry.py"
+    ],
+    "tests": {
+      "present": "test_eight_fit.NativeInventory.test_present",
+      "missing": "test_eight_fit.NativeInventory.test_missing",
+      "corrupt": "test_eight_fit.NativeInventory.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-FIT",
+    "requirement": "MP-CAM-003",
+    "description": "Check 20 mm stock margins, both faces of all occupied openings, 12 mm nested clearance, 6 mm other-part clearance and 930 checks against trial seat disks with 6 mm clearance. Workholding approval remains separate.",
+    "paths": [
+      "scripts/eight_sheet/fit.py"
+    ],
+    "tests": {
+      "present": "test_eight_fit.NativeFit.test_present",
+      "missing": "test_eight_fit.NativeFit.test_missing",
+      "corrupt": "test_eight_fit.NativeFit.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-SETUPS",
+    "requirement": "MP-CAM-002",
+    "description": "Preserve the visible desktop view, CAM editor, stock, all model and clone shapes and poses and six trial seat references per blank across save, reopen and recompute of 28 editable setups. Exclude manual parts, tools and inherited commands.",
+    "paths": [
+      "scripts/eight_sheet/jobs.py",
+      "scripts/eight_sheet/job_checks.py"
+    ],
+    "tests": {
+      "present": "test_eight_jobs.NativeSetups.test_present",
+      "missing": "test_eight_jobs.NativeSetups.test_missing",
+      "corrupt": "test_eight_jobs.NativeSetups.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-EVIDENCE",
+    "requirement": "MP-REL-002",
+    "description": "Require fresh native fit and saved setup evidence for the exact clean revision in the protected workflow. Check runtime, selected hashes, output files and every part identity. Keep manufacturing blocked.",
+    "paths": [
+      "scripts/eight_sheet/gate.py",
+      ".github/workflows/regression.yml",
+      "docs/ENGINEERING_CHECKS.md"
+    ],
+    "tests": {
+      "present": "test_eight_gate.EightSheetGate.test_present",
+      "missing": "test_eight_gate.EightSheetGate.test_missing",
+      "corrupt": "test_eight_gate.EightSheetGate.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-CROSSINGS",
+    "requirement": "MP-GEO-002",
+    "description": "Use the 301c0f1 register, omit only station 16 without renumbering and require the same 29 identities, four fixing axes each, on the frame and separate 6 mm panel.",
+    "paths": [
+      "sources/Diamonds29/Frame.FCStd",
+      "sources/Diamonds29/Panel.FCStd",
+      "scripts/carry/frame_native.py",
+      "scripts/carry/panel_native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Crossings.test_present",
+      "missing": "test_carry_forward.Crossings.test_missing",
+      "corrupt": "test_carry_forward.Crossings.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-DRAWING",
+    "requirement": "MP-REL-001",
+    "description": "Identify plates by their function and web pair. Preserve the reviewed register independently of the drawing. Match 29 outlines, bores, centres and numbers between the frame and panel views.",
+    "paths": [
+      "sources/Diamonds29/Sites.csv",
+      "docs/diamonds29/Diamonds.svg",
+      "scripts/carry/register.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Crossings.test_relabelled_object",
+      "missing": "test_carry_forward.Crossings.test_drawing_loses_pair",
+      "corrupt": "test_carry_forward.Crossings.test_reference_poison"
+    }
+  },
+  {
+    "id": "CARRY-STOCK",
+    "requirement": "MP-CAM-002",
+    "description": "Apply a maximum purchase size of 610 × 1220 mm. Preserve the independent 155 part inventory and 107 manual exclusions. Reject the 18 oversized historical blanks.",
+    "paths": [
+      "scripts/carry/register.py",
+      "scripts/project_checks.py",
+      "sources/Diamonds29/selection.json"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Panels.test_present",
+      "missing": "test_carry_forward.Panels.test_missing",
+      "corrupt": "test_carry_forward.Panels.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-CLEARANCE",
+    "requirement": "MP-GEO-003",
+    "description": "Retain the 83 wiring bores on 39 hosts. Remove all work at 16 and scope the protected minimum change to the south pilot of 20 on 01D-02 at X2500 Y170 Z1400 mm, from 35 to 31.490995586512803 mm.",
+    "paths": [
+      "scripts/carry/wiring_native.py",
+      "scripts/carry/native.py",
+      "docs/diamonds29/Review.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.WireException.test_present",
+      "missing": "test_carry_forward.WireException.test_missing",
+      "corrupt": "test_carry_forward.WireException.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-INVENTORY",
+    "requirement": "MP-GEO-002",
+    "description": "Apply existing perimeter and collar checks to both assemblies. Allow exactly 26 additional named plates and their group on the reinforced frame. Preserve the 647 object parent and compare changed cuts against that independent source.",
+    "paths": [
+      "scripts/western/check_edges.py",
+      "scripts/western/check_retained.py",
+      "scripts/southeast/check_rim.py",
+      "scripts/perimeter_coverage/collars.py",
+      "scripts/carry/register.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.FrameInventory.test_present",
+      "missing": "test_carry_forward.FrameInventory.test_missing",
+      "corrupt": "test_carry_forward.FrameInventory.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-VISIBILITY",
+    "requirement": "MP-REL-001",
+    "description": "Require saved FreeCAD desktop visibility on all 398 frame solids and all 29 panel plates. Retain wireframe stock and visible parent groups.",
+    "paths": [
+      "scripts/carry/register.py",
+      "scripts/carry/native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.VisibleReview.test_present",
+      "missing": "test_carry_forward.VisibleReview.test_missing",
+      "corrupt": "test_carry_forward.VisibleReview.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-DELIVERY",
+    "requirement": "MP-REL-001",
+    "description": "Verify the full review inventory and file digests before and after native inspection. Block primary CAM and prevent the old eight-sheet jobs or any other unapproved files entering the new handoff.",
+    "paths": [
+      "scripts/carry/gate.py",
+      "sources/Diamonds29/selection.json",
+      "docs/diamonds29/Review.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Handoff.test_present",
+      "missing": "test_carry_forward.Handoff.test_missing",
+      "corrupt": "test_carry_forward.Handoff.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-WORKFLOW",
+    "requirement": "MP-REL-002",
+    "description": "Require the current inspection in the protected regression job after historical CAM, with separate evidence for the same commit and run attempt. Reject a bypassed step or missing dependency.",
+    "paths": [
+      ".github/workflows/regression.yml",
+      "scripts/carry/gate.py",
+      "docs/ENGINEERING_CHECKS.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.RequiredCheck.test_present",
+      "missing": "test_carry_forward.RequiredCheck.test_missing",
+      "corrupt": "test_carry_forward.RequiredCheck.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-ACCESS",
+    "requirement": "MP-GEO-003",
+    "description": "Check insertion, screw and driver access on all 29 diamonds against the 408 retained frame fixing envelopes, including the 34 curved web seats measured independently at f7dc182.",
+    "paths": [
+      "docs/diamonds29/ParentSeats.json",
+      "scripts/carry/register.py",
+      "scripts/carry/frame_native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Access.test_present",
+      "missing": "test_carry_forward.Access.test_missing",
+      "corrupt": "test_carry_forward.Access.test_corrupt"
+    }
   }
 ]
