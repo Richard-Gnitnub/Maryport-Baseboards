@@ -19,6 +19,13 @@ Use the [regression procedure](docs/ENGINEERING_CHECKS.md) and [feature register
 - Trace each affected feature by ID through assembly, part, drawing or schedule, applicable CAM setup and operation, simulated result and physical evidence. Compare identities and geometry as well as counts. For editable CAM, check saved and recomputed motions, model and clone, tool changes and handoffs. Record unsupported operations explicitly.
 - Use fresh output directories. Check the expected tests actually ran and match report hashes, job IDs and feature IDs to the candidate. Treat failed checks as **FAIL** and missing or skipped evidence as **BLOCKED** or **NOT RUN**. Never infer simulation from export or manufacturing approval from CI.
 
+## Carry approvals into later revisions
+
+- Record each owner-approved rule, its scope, datum, units, limits and source revision in the design record and feature register. Keep the approved geometry and review evidence unchanged. A scoped drawing or example does not narrow a global rule.
+- Test the rule directly on the saved and recomputed candidate. Discover all applicable parts and interfaces by function, including equivalent roles, mirrored parts, singles, both layers and future additions. Require the retained inventory. Fail on unclassified candidates, absent parts, lost features or incomplete coverage. A byte match with an older revision is a preservation check and cannot establish that the older geometry satisfies the rule.
+- Keep the original failing example and test a correct example, a missing feature and a plausible defect. Include a new or differently named part in the coverage controls. When an approval changes, preserve the old checks on their own revisions and add the new requirement and independent checks for subsequent candidates. Never derive tolerances or exceptions from the new geometry.
+- For mating ends, follow [the global square-end rule](docs/SQUARE_ENDS.md). Check both cheek and seam-panel families in their local axes. Rerun the native inspection in addition to the unit suite. Report the identities and counts, check the matching seats, and verify that the drawings show the same geometry. Keep proposed changes separate until owner approval.
+
 ## Delivery
 
 - Do not release G-code or recommend cutting until all mandatory engineering and workholding checks pass. Pin a verified Engineering Regression Framework version once available and approved. Do not invent adapter or simulation capabilities.

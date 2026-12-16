@@ -29,6 +29,16 @@ jobs:
         with: {persist-credentials: false, fetch-depth: 0}
       - uses: ./.github/actions/replay
         with: {stage: inputs}
+      - name: Measure all mating ends and shoulders in FreeCAD
+        run: python3 -B scripts/square_ends/gate.py "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/square-ends"
+      - name: Retain native square end evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: square-ends-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/square-ends/
+          if-no-files-found: error
+          retention-days: 14
 
   parents:
     name: R13 profiles and R14 wiring

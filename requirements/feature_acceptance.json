@@ -1486,5 +1486,80 @@
       "missing": "test_western_webs.WesternWebs.test_missing",
       "corrupt": "test_western_webs.WesternWebs.test_corrupt"
     }
+  },
+  {
+    "id": "SQUARE-ENDS-GLOBAL",
+    "requirement": "MP-GEO-002",
+    "description": "Both ends and all upper and lower crosscuts of every mating cheek and seam panel must be square to the panel axis. Test the full thickness within 0.00001 mm. Retain the S1 and C3 bevels as negative controls on the item 6 document.",
+    "paths": [
+      "sources/SquareEnds/Curves_Assembly.FCStd",
+      "scripts/square_ends/check_ends.py"
+    ],
+    "tests": {
+      "present": "test_square_ends.Crosscuts.test_present",
+      "missing": "test_square_ends.Crosscuts.test_missing",
+      "corrupt": "test_square_ends.Crosscuts.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-SEATS",
+    "requirement": "MP-GEO-002",
+    "description": "For the separate review candidate, match both S1 tips to their neighbours. Keep 26 mm pilot-centred seats, square C3 rear stops at 23 and 47 mm with the 0.012 mm former gap, and all unrelated geometry.",
+    "paths": [
+      "sources/SquareEnds/Curves_Assembly.FCStd",
+      "scripts/square_ends/amendment.py",
+      "scripts/square_ends/rear.py",
+      "scripts/square_ends/integrate.py",
+      "scripts/square_ends/check_stock.py",
+      "scripts/square_ends/verify.py",
+      "scripts/square_ends/clearance.py"
+    ],
+    "tests": {
+      "present": "test_square_ends.Seats.test_present",
+      "missing": "test_square_ends.Seats.test_missing",
+      "corrupt": "test_square_ends.Seats.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Show the measured original and proposed S1 and C3 profiles. Reject missing, mismatched and sloped proposed geometry in the review sheets.",
+    "paths": [
+      "docs/square-ends/C3.png",
+      "docs/square-ends/C3.svg",
+      "docs/square-ends/S1.png",
+      "docs/square-ends/S1.svg",
+      "docs/square-ends/Western.png",
+      "docs/square-ends/Western.svg",
+      "scripts/square_ends/plan.py",
+      "scripts/square_ends/draw.py",
+      "scripts/square_ends/west_plan.py",
+      "scripts/square_ends/c3_plan.py",
+      "scripts/square_ends/c3_draw.py",
+      "scripts/square_ends/verify_views.py",
+      "scripts/square_ends/render.cjs"
+    ],
+    "tests": {
+      "present": "test_square_ends.EndViews.test_present",
+      "missing": "test_square_ends.EndViews.test_missing",
+      "corrupt": "test_square_ends.EndViews.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-SUCCESSORS",
+    "requirement": "MP-GEO-002",
+    "description": "Require the native square-end inspection on the review assembly and later assemblies. Protect the historical comparison set, include newly named assemblies and fail closed on missing or damaged coverage.",
+    "paths": [
+      "AGENTS.md",
+      "docs/SQUARE_ENDS.md",
+      "docs/square-ends/history.json",
+      "scripts/square_ends/gate.py",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_square_ends.FutureCoverage.test_present",
+      "missing": "test_square_ends.FutureCoverage.test_missing",
+      "corrupt": "test_square_ends.FutureCoverage.test_corrupt"
+    }
   }
 ]

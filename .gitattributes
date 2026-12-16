@@ -42,3 +42,8 @@ sources/SquareCheeks/*.FCStd -text
 
 sources/Western/*.FCStd -text
 docs/western/curve.json -text
+
+sources/SquareEnds/*.FCStd -text
+docs/square-ends/*.svg -text
+docs/square-ends/*.png -text
+docs/square-ends/history.json -text

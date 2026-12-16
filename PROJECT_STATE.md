@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Square-end rule · S1 and C3 assembly preview
+
+[Rule, review notes and replay](docs/SQUARE_ENDS.md) · [Full preview](sources/SquareEnds/Curves_Assembly.FCStd) · [S1](docs/square-ends/S1.svg) · [C3](docs/square-ends/C3.svg) · [West](docs/square-ends/Western.svg)
+
+The global rule covers mating cheeks and seam panels. The item 6 assembly at `5d41f3b85f705ec4ab190e27f279cd74cc51d9ef` remains the design of record. The preview corrects the two S1 bevels and notch shoulders and the upper and lower rear C3 tongues and their matching seats. These geometry changes await owner review. Earlier dated entries describe their own revisions.
+
+The previous design fails the new geometric rule. Local FreeCAD inspections of the preview cover all 22 panels, 132 end sections and 224 shoulders. The input job now runs the geometric inspection for successor assemblies. Confirm remote execution on the owner-reviewed PR. The delivery records the exact local commit, checks and remaining risks. The 4.25 mm minimum S1 return needs machining review. Revised CAM and physical testing are NOT RUN. Manufacturing is BLOCKED.
+
 ## Western perimeter · item 6 integrated
 
 [All-visible FreeCAD assembly](sources/Western/Curves_Assembly.FCStd) · [Geometry, interface checks and replay](docs/WESTERN.md)
