@@ -1626,5 +1626,53 @@
       "missing": "test_southeast_gate.SoutheastCoverage.test_missing",
       "corrupt": "test_southeast_gate.SoutheastCoverage.test_corrupt"
     }
+  },
+  {
+    "id": "PERIMETER-SHOULDERS",
+    "requirement": "MP-GEO-003",
+    "description": "On both square collars check the 2 mm by 2 mm external shoulder, 45 degree slope, four R4.8 scallops at the approved flange screw axes, driver clearances, pilots, sleeves, leg positions and retained open collars.",
+    "paths": [
+      "docs/perimeter-coverage/Collar-chamfer.svg",
+      "docs/perimeter-coverage/Collar-chamfer.json",
+      "docs/perimeter-coverage/probe.json",
+      "scripts/perimeter_coverage/collars.py",
+      "scripts/perimeter_coverage/integrate.py"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.CollarShoulders.test_present",
+      "missing": "test_perimeter_coverage.CollarShoulders.test_missing",
+      "corrupt": "test_perimeter_coverage.CollarShoulders.test_corrupt"
+    }
+  },
+  {
+    "id": "PERIMETER-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve every other shape, role, group, placement, view, mating end and aperture of the approved southeast assembly at 782b138. Limit this revision to C1A collar 02 and C2A collar 04.",
+    "paths": [
+      "sources/Perimeters/Curves_Assembly.FCStd",
+      "scripts/perimeter_coverage/inspect_assembly.py"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.PreservedAssembly.test_present",
+      "missing": "test_perimeter_coverage.PreservedAssembly.test_missing",
+      "corrupt": "test_perimeter_coverage.PreservedAssembly.test_corrupt"
+    }
+  },
+  {
+    "id": "PERIMETER-COVERAGE",
+    "requirement": "MP-GEO-002",
+    "description": "Apply Web 07, crossing, single finger, parallel margin, leg and collar, western curve, and reciprocal seat inspections to each new saved assembly alongside the global square end and C3 requirements. Compare revision-specific changes only where approved.",
+    "paths": [
+      "scripts/perimeter_coverage/gate.py",
+      "scripts/perimeter_coverage/seats.py",
+      "scripts/perimeter_coverage/webs.py",
+      "docs/PERIMETER_COVERAGE.md",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.RevisionCoverage.test_present",
+      "missing": "test_perimeter_coverage.RevisionCoverage.test_missing",
+      "corrupt": "test_perimeter_coverage.RevisionCoverage.test_corrupt"
+    }
   }
 ]

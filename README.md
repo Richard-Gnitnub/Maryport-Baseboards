@@ -2,7 +2,9 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
-**Current curved design · item 4** · [Square collar assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Changes and checks](docs/SQUARE_COLLARS.md)
+**Current curved design** · [All-visible FreeCAD assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Regression coverage and verification](docs/PERIMETER_COVERAGE.md) · [Square collar shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
+
+**Earlier square collar design · item 4** · [Square collar assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Changes and checks](docs/SQUARE_COLLARS.md)
 
 **Earlier curved runs** · [Open the complete layout in FreeCAD](sources/Curves/Curves_Assembly.FCStd) · [Review corner joints, collar supports and CAM](docs/CURVED_PERIMETERS.md)
 

@@ -1,0 +1,15 @@
+{
+  "text_labels": 49,
+  "issues": [],
+  "status": "Design review",
+  "scope": "Square sleeve P at C1-02 and C2-04, external shoulder only",
+  "manufacturing": "BLOCKED",
+  "approved_plans_commit": "799a138428b9e21d4a640f8f593f4f1275690e57",
+  "parent_item_4": "d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b",
+  "cad_sha256": "5fd59039647bd435d3f07a5d34e55961eabe568fdfb7046be385094a5f4c793d",
+  "probes_sha256": "3b953162b66604e1a1f2cf82ab35f8b8eef3d7fc476fdebd20c748a1119fb229",
+  "svg_sha256": "380e5c515a5873e567baaeea099d96209b4bb5896a97c6c53e1d4cdb6c9fb1bf",
+  "png_sha256": "8a953473f897e5b99aa55212e963d4e10a70244541aaaaba923933174679801a",
+  "chromium": "151.0.7922.34",
+  "playwright": "1.66.0"
+}

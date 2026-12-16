@@ -53,3 +53,7 @@ sources/ApprovedEnds/*.FCStd -text
 sources/Southeast/*.FCStd -text
 docs/southeast/*.svg -text
 docs/southeast/c3_curve.json -text
+
+sources/Perimeters/*.FCStd -text
+docs/perimeter-coverage/*.svg -text
+docs/perimeter-coverage/*.json -text

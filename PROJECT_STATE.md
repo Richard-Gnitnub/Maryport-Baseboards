@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Curved perimeter coverage and square collar shoulders
+
+[Current complete assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Coverage and replay](docs/PERIMETER_COVERAGE.md) · [Approved shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
+
+The owner approved the relieved shoulders at C1A collar 02 and C2A collar 04 after reviewing the southeast sweep at `782b1381a7c7c72748de1890a9777ebdd10302d7`. The other 370 shape records are unchanged. This entry supersedes the earlier shoulder study status. The historic drawings, viewers, CAD revisions and machining evidence remain tied to their respective models.
+
+The required workflow applies current joint, seat, clearance, western, square-end and C3 inspections to new frame assemblies. The local review and PR carry exact-commit evidence. Revised CAM, workholding and physical trials remain outstanding. Manufacturing is BLOCKED.
+
 ## Integrated design · C3A and C3B southeast sweep
 
 [Current assembly](sources/Southeast/Curves_Assembly.FCStd) · [Approved plan](docs/southeast/C3-southeast.svg) · [Engineering record](docs/SOUTHEAST.md)
