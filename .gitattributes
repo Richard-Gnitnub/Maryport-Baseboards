@@ -39,3 +39,6 @@ docs/square-cheeks/plans/Drawings/*.svg -text
 docs/square-cheeks/plans/Plans.html -text
 
 sources/SquareCheeks/*.FCStd -text
+
+sources/Western/*.FCStd -text
+docs/western/curve.json -text

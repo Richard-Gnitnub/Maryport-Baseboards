@@ -1450,5 +1450,41 @@
       "missing": "test_square_cheek_assembly.SquareCheekAssembly.test_missing",
       "corrupt": "test_square_cheek_assembly.SquareCheekAssembly.test_corrupt"
     }
+  },
+  {
+    "id": "WESTERN-PERIMETER",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the approved 5,280 mm arc and two fifth-degree returns across all five western modules, both layers. Preserve the item 5 inventory, square cheek ends, bores, visibility and all unrelated shapes. Reject a lost former, curved edge drift and resized bores.",
+    "paths": [
+      "docs/western/curve.json",
+      "sources/Western/Curves_Assembly.FCStd",
+      "scripts/western/integrate.py",
+      "scripts/western/formers.py",
+      "scripts/western/check_edges.py",
+      "scripts/western/check_retained.py",
+      "scripts/western/check_integrals.py",
+      "scripts/western/clearance.py",
+      "scripts/western/reopen.py"
+    ],
+    "tests": {
+      "present": "test_western.WesternPerimeter.test_present",
+      "missing": "test_western.WesternPerimeter.test_missing",
+      "corrupt": "test_western.WesternPerimeter.test_corrupt"
+    }
+  },
+  {
+    "id": "WESTERN-WEB-ENDS",
+    "requirement": "MP-GEO-002",
+    "description": "Extend only the 13 western web bodies. Retain all existing finger, fixing and lap positions, the global parallel clearances and the 1.95–2.05 mm setback of each 12 × 76 mm end. Reject a missing web, short extension and shifted tip.",
+    "paths": [
+      "sources/Western/Curves_Assembly.FCStd",
+      "scripts/western/webs.py",
+      "scripts/western/check_parallel.py"
+    ],
+    "tests": {
+      "present": "test_western_webs.WesternWebs.test_present",
+      "missing": "test_western_webs.WesternWebs.test_missing",
+      "corrupt": "test_western_webs.WesternWebs.test_corrupt"
+    }
   }
 ]

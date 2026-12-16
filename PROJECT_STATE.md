@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Western perimeter · item 6 integrated
+
+[All-visible FreeCAD assembly](sources/Western/Curves_Assembly.FCStd) · [Geometry, interface checks and replay](docs/WESTERN.md)
+
+The owner approved the western sweep from the item 6 review of `5ba21f3c7e3a448ee62e871d54b8b771371966de`. Both layers now follow the 5,280 mm centre arc and smooth returns across all five western modules. Thirteen web bodies extend to a 2 mm setback. All fixing and finger positions, square cheeks, collars, track and 204 parallel gaps remain fixed. Only ten formers and thirteen webs change. Earlier entries describe their respective revisions.
+
+Local native checks and a second build passed. The delivery records the exact commit and unit checks. The new archive tests are registered. Native western checks require separate replay and have no dedicated remote gate. Review the 5.01 mm S1 returns and fascia support at C1 and C2 before fabrication. The collar chamfer remains a separate study. Revised CAM, remote CI and physical validation are NOT RUN. Manufacturing is BLOCKED.
+
 ## Square cheek ends · item 5 integrated
 
 [All-visible FreeCAD assembly](sources/SquareCheeks/Curves_Assembly.FCStd) · [Design record and replay](docs/SQUARE_CHEEKS.md) · [Approved plan comparisons](docs/square-cheeks/plans/Plans.html)
