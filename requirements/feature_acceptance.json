@@ -1353,5 +1353,24 @@
       "missing": "test_square_viewer.SquareViewer.test_missing",
       "corrupt": "test_square_viewer.SquareViewer.test_corrupt"
     }
+  },
+  {
+    "id": "SQUARE-CHEEKS-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Check the C2 comparison and twelve proposed tongue ends, their measured angled profiles, square replacements and corresponding former setbacks. Preserve the item 4 assembly and release holds.",
+    "paths": [
+      "docs/square-cheeks/C2A-square-cheeks.json",
+      "docs/square-cheeks/C2A-square-cheeks.png",
+      "docs/square-cheeks/C2A-square-cheeks.svg",
+      "docs/square-cheeks/README.md",
+      "docs/square-cheeks/draw.cjs",
+      "docs/square-cheeks/measure.py",
+      "docs/square-cheeks/sections.json"
+    ],
+    "tests": {
+      "present": "test_square_cheeks.SquareCheeks.test_present",
+      "missing": "test_square_cheeks.SquareCheeks.test_missing",
+      "corrupt": "test_square_cheeks.SquareCheeks.test_corrupt"
+    }
   }
 ]

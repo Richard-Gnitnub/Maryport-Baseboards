@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1300" width="2000" height="1300" font-family="Liberation Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="name desc">
+<title id="name">Maryport · C2A 05D-05 and C2B 06D-01 · Square cheek ends</title><desc id="desc">Paired upper and lower plan sections of C2A and C2B. Sloping ends give way to square shoulders 38 and 67 mm behind the existing exposed end. Both matching formers gain stock.</desc><defs>
+<linearGradient id="honey" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#fbe6bc"/><stop offset="1" stop-color="#eac181"/></linearGradient>
+<linearGradient id="honeyCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#d7a05d"/><stop offset="1" stop-color="#bd7b39"/></linearGradient>
+<linearGradient id="jade" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#b0e3d7"/><stop offset="1" stop-color="#6fbdaf"/></linearGradient>
+<linearGradient id="jadeCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#509888"/><stop offset="1" stop-color="#247066"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#e3ebf3"/><stop offset="1" stop-color="#b8c8da"/></linearGradient>
+<linearGradient id="blueCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#a9bed2"/><stop offset="1" stop-color="#758faa"/></linearGradient>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V12" stroke="#154b49" stroke-opacity=".19" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="2000" height="1300" fill="#fffefa" rx="0"/>
+<rect x="0" y="0" width="2000" height="10" fill="#107765" rx="0"/>
+<text x="60" y="55" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">MARYPORT    /    CURVED PERIMETERS</text>
+<text x="58" y="118" font-size="54" font-weight="700" fill="#173844" text-anchor="start" >Square cheek ends</text>
+<text x="610" y="114" font-size="32" font-weight="400" fill="#455f6a" text-anchor="start" >Upper and lower plans</text>
+<text x="1940" y="62" font-size="25" font-weight="700" fill="#173844" text-anchor="end" >Design review   /   C2A and C2B</text>
+<text x="1940" y="104" font-size="22" font-weight="400" fill="#455f6a" text-anchor="end" >Matched plans   ·   Viewed from above   ·   Not to scale</text>
+<path d="M60 148H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<defs><pattern id="added" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V11" stroke="#904714" stroke-width="3.3"/></pattern></defs>
+<g id="guides"><title>Two matched plans. Both use ten pixels per millimetre.</title>
+<path d="M1000 176V1070" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<path d="M60 675H960M1040 675H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+</g>
+<g id="current"><title>Measured angular cheek ends</title>
+<text x="60" y="194" font-size="18" font-weight="700" fill="#506b86" text-anchor="start" letter-spacing="2.2">01    /    CURRENT</text>
+<text x="60" y="242" font-size="38" font-weight="700" fill="#173844" text-anchor="start" >Angled ends on both cheeks</text>
+<text x="60" y="325" font-size="26" font-weight="700" fill="#173844" text-anchor="start" >Upper plan</text>
+<text x="60" y="355" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >Z 1444 mm</text>
+<path d="M586.8349000000001 329v30M675.0399600000001 329v30M586.8349000000001 336H675.0399600000001" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M586.8,336L598.8,332L598.8,340Z" fill="#173844" stroke="none" stroke-width="1" />
+<path d="M675,336L663,332L663,340Z" fill="#173844" stroke="none" stroke-width="1" />
+<text x="630.9374300000001" y="321" font-size="23" font-weight="700" fill="#173844" text-anchor="middle" >8.82 mm</text>
+<g id="J"><title>C2A mating cheek · 05D-05</title>
+<path d="M60,485L675,485L661.6,467.3L607,393.4L586.8,365L60,365Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-current-Upper-J"/>
+</g>
+<path d="M960,485L675.2,485L661.7,467.3L607.1,393.3L586.9,365L960,365Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-current-Upper-J"/>
+<path d="M675,485L661.6,467.3L607,393.4L586.8,365" fill="none" stroke="#d5722b" stroke-width="4" id="angle-current-Upper-J"/>
+<g id="K"><title>C2B mating cheek · 06D-01</title>
+<path d="M60,485L675,485L717.2,540.3L767.2,603.7L768.2,605L60,605Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-current-Upper-K"/>
+</g>
+<path d="M960,485L675.2,485L717.3,540.2L767.3,603.7L768.5,605L960,605Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-current-Upper-K"/>
+<path d="M675,485L717.2,540.3L767.2,603.7L768.2,605" fill="none" stroke="#d5722b" stroke-width="4" id="angle-current-Upper-K"/>
+<path d="M60 485H960" fill="none" stroke="#173844" stroke-width="2" />
+<text x="60" y="645" font-size="24" font-weight="400" fill="#455f6a" text-anchor="start" >C2A tapers by 8.82 mm across the 12 mm thickness.</text>
+<text x="60" y="746" font-size="26" font-weight="700" fill="#173844" text-anchor="start" >Lower plan</text>
+<text x="60" y="776" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >Z 1356 mm</text>
+<path d="M294.81903 750v30M377.65665 750v30M294.81903 757H377.65665" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M294.8,757L306.8,753L306.8,761Z" fill="#173844" stroke="none" stroke-width="1" />
+<path d="M377.7,757L365.7,753L365.7,761Z" fill="#173844" stroke="none" stroke-width="1" />
+<text x="336.23784" y="742" font-size="23" font-weight="700" fill="#173844" text-anchor="middle" >8.28 mm</text>
+<path d="M60,906L377.7,906L357.2,877.3L309.3,807.7L294.8,786L60,786Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-current-Lower-J"/>
+<path d="M960,906L377.8,906L357.3,877.3L309.4,807.7L294.9,786L960,786Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-current-Lower-J"/>
+<path d="M377.7,906L357.2,877.3L309.3,807.7L294.8,786" fill="none" stroke="#d5722b" stroke-width="4" id="angle-current-Lower-J"/>
+<text x="93" y="855" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2A   ·   J</text>
+<path d="M60,906L377.7,906L412.7,955.2L464.9,1026L60,1026Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-current-Lower-K"/>
+<path d="M960,906L377.8,906L412.8,955.1L465.1,1026L960,1026Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-current-Lower-K"/>
+<path d="M377.7,906L412.7,955.2L464.9,1026" fill="none" stroke="#d5722b" stroke-width="4" id="angle-current-Lower-K"/>
+<text x="93" y="975" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2B   ·   K</text>
+<path d="M60 906H960" fill="none" stroke="#173844" stroke-width="2" />
+<text x="60" y="1066" font-size="24" font-weight="400" fill="#455f6a" text-anchor="start" >C2A tapers by 8.28 mm across the 12 mm thickness.</text>
+<g id="key-J"><title>C2A mating cheek · 05D-05</title>
+<path d="M118,393L238,393L295,445" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M118,393L238,393L295,445" fill="none" stroke="#506b86" stroke-width="1.85" />
+<circle cx="295" cy="445" r="4.8" fill="#506b86" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="88" cy="393" r="23" fill="#506b86" stroke="none" stroke-width="1"/>
+<text x="88" y="401" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" >J</text>
+<text x="66" y="446" font-size="23" font-weight="700" fill="#193743" text-anchor="start" >C2A mating cheek</text>
+<text x="66" y="474" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >05D-05</text>
+</g>
+<g id="key-K"><title>C2B mating cheek · 06D-01</title>
+<path d="M118,513L238,513L295,565" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M118,513L238,513L295,565" fill="none" stroke="#506b86" stroke-width="1.85" />
+<circle cx="295" cy="565" r="4.8" fill="#506b86" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="88" cy="513" r="23" fill="#506b86" stroke="none" stroke-width="1"/>
+<text x="88" y="521" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" >K</text>
+<text x="66" y="566" font-size="23" font-weight="700" fill="#193743" text-anchor="start" >C2B mating cheek</text>
+<text x="66" y="594" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >06D-01</text>
+</g>
+</g>
+<g id="proposed"><title>Proposed square stops on both levels</title>
+<text x="1040" y="194" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">02    /    PROPOSED</text>
+<text x="1040" y="242" font-size="38" font-weight="700" fill="#173844" text-anchor="start" >One square stop per pair</text>
+<text x="1040" y="325" font-size="26" font-weight="700" fill="#173844" text-anchor="start" >Upper plan</text>
+<text x="1040" y="355" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >Z 1444 mm</text>
+<path d="M1560 329v30M1940 329v30M1560 336H1940" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M1560,336L1572,332L1572,340Z" fill="#173844" stroke="none" stroke-width="1" />
+<path d="M1940,336L1928,332L1928,340Z" fill="#173844" stroke="none" stroke-width="1" />
+<text x="1750" y="321" font-size="23" font-weight="700" fill="#173844" text-anchor="middle" >38 mm</text>
+<path d="M1040,485L1560,485L1560,365L1040,365Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-proposed-Upper-J"/>
+<path d="M1940,485L1560.1,485L1560.1,365L1940,365Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-proposed-Upper-J"/>
+<path d="M1655.2,485L1641.7,467.3L1587.1,393.3L1566.9,365L1560.1,365L1560.1,485Z" fill="url(#added)" stroke="none" stroke-width="0" id="gain-proposed-Upper-J"/>
+<path d="M1655.2,485L1641.7,467.3L1587.1,393.3L1566.9,365" fill="none" stroke="#ab5c1a" stroke-width="1.6" stroke-dasharray="8 6"/>
+<path d="M1560,365L1560,485" fill="none" stroke="#107765" stroke-width="4" id="square-proposed-Upper-J"/>
+<path d="M1536,485L1536,461L1560,461" fill="none" stroke="#107765" stroke-width="2.5" />
+<text x="1073" y="434" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2A   ·   J</text>
+<path d="M1040,485L1560,485L1560,605L1040,605Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-proposed-Upper-K"/>
+<path d="M1940,485L1560.1,485L1560.1,605L1940,605Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-proposed-Upper-K"/>
+<path d="M1655.2,485L1697.3,540.2L1747.3,603.7L1748.5,605L1560.1,605L1560.1,485Z" fill="url(#added)" stroke="none" stroke-width="0" id="gain-proposed-Upper-K"/>
+<path d="M1655.2,485L1697.3,540.2L1747.3,603.7L1748.5,605" fill="none" stroke="#ab5c1a" stroke-width="1.6" stroke-dasharray="8 6"/>
+<path d="M1560,605L1560,485" fill="none" stroke="#107765" stroke-width="4" id="square-proposed-Upper-K"/>
+<text x="1073" y="554" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2B   ·   K</text>
+<path d="M1040 485H1940" fill="none" stroke="#173844" stroke-width="2" />
+<text x="1040" y="645" font-size="24" font-weight="400" fill="#455f6a" text-anchor="start" >Both upper tongues end at 90°, 38 mm behind the end face.</text>
+<text x="1040" y="746" font-size="26" font-weight="700" fill="#173844" text-anchor="start" >Lower plan</text>
+<text x="1040" y="776" font-size="20" font-weight="400" fill="#455f6a" text-anchor="start" >Z 1356 mm</text>
+<path d="M1270 750v30M1940 750v30M1270 757H1940" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M1270,757L1282,753L1282,761Z" fill="#173844" stroke="none" stroke-width="1" />
+<path d="M1940,757L1928,753L1928,761Z" fill="#173844" stroke="none" stroke-width="1" />
+<text x="1605" y="742" font-size="23" font-weight="700" fill="#173844" text-anchor="middle" >67 mm</text>
+<path d="M1040,906L1270,906L1270,786L1040,786Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-proposed-Lower-J"/>
+<path d="M1940,906L1270.1,906L1270.1,786L1940,786Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-proposed-Lower-J"/>
+<path d="M1357.8,906L1337.3,877.3L1289.4,807.7L1274.9,786L1270.1,786L1270.1,906Z" fill="url(#added)" stroke="none" stroke-width="0" id="gain-proposed-Lower-J"/>
+<path d="M1357.8,906L1337.3,877.3L1289.4,807.7L1274.9,786" fill="none" stroke="#ab5c1a" stroke-width="1.6" stroke-dasharray="8 6"/>
+<path d="M1270,786L1270,906" fill="none" stroke="#107765" stroke-width="4" id="square-proposed-Lower-J"/>
+<path d="M1246,906L1246,882L1270,882" fill="none" stroke="#107765" stroke-width="2.5" />
+<text x="1073" y="855" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2A   ·   J</text>
+<path d="M1040,906L1270,906L1270,1026L1040,1026Z" fill="url(#blue)" stroke="#506b86" stroke-width="2" id="cheek-proposed-Lower-K"/>
+<path d="M1940,906L1270.1,906L1270.1,1026L1940,1026Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" id="former-proposed-Lower-K"/>
+<path d="M1357.8,906L1392.8,955.1L1445.1,1026L1270.1,1026L1270.1,906Z" fill="url(#added)" stroke="none" stroke-width="0" id="gain-proposed-Lower-K"/>
+<path d="M1357.8,906L1392.8,955.1L1445.1,1026" fill="none" stroke="#ab5c1a" stroke-width="1.6" stroke-dasharray="8 6"/>
+<path d="M1270,1026L1270,906" fill="none" stroke="#107765" stroke-width="4" id="square-proposed-Lower-K"/>
+<text x="1073" y="975" font-size="24" font-weight="700" fill="#506b86" text-anchor="start" >C2B   ·   K</text>
+<path d="M1040 906H1940" fill="none" stroke="#173844" stroke-width="2" />
+<text x="1040" y="1066" font-size="24" font-weight="400" fill="#455f6a" text-anchor="start" >Both lower tongues end at 90°, 67 mm behind the end face.</text>
+</g>
+<g id="edge-key"><title>Cheek and former material in plan</title>
+<path d="M60 1090H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<rect x="60" y="1121" width="43" height="23" fill="url(#blue)" rx="0"/>
+<text x="118" y="1141" font-size="23" font-weight="700" fill="#173844" text-anchor="start" >Cheek</text>
+<rect x="280" y="1121" width="43" height="23" fill="url(#honey)" rx="0"/>
+<text x="338" y="1141" font-size="23" font-weight="700" fill="#173844" text-anchor="start" >Former</text>
+<rect x="510" y="1121" width="43" height="23" fill="url(#added)" rx="0"/>
+<text x="568" y="1141" font-size="23" font-weight="700" fill="#173844" text-anchor="start" >Extra former stock</text>
+<text x="1940" y="1141" font-size="23" font-weight="400" fill="#455f6a" text-anchor="end" >Cropped at the end face and 12 mm either side of the seam.</text>
+</g>
+<path d="M60 1184H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="1234" font-size="26" font-weight="700" fill="#107765" text-anchor="start" >Trial</text>
+<text x="200" y="1234" font-size="25" font-weight="400" fill="#173844" text-anchor="start" >Square the tongues and extend the matching formers. Keep the 76 mm centre faces and outside curves.</text>
+<text x="60" y="1274" font-size="23" font-weight="700" fill="#506b86" text-anchor="start" >Fit</text>
+<text x="200" y="1274" font-size="22" font-weight="400" fill="#455f6a" text-anchor="start" >The nominal 0.012 mm gap is too small to show. Cutter relief, stock and assembly fit still need review.</text>
+<text x="1940" y="1254" font-size="18" font-weight="700" fill="#455f6a" text-anchor="end" letter-spacing="1.8">CAD   5882f45d   /   C2</text>
+</svg>

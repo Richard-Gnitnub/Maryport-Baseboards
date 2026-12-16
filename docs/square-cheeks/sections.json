@@ -1,0 +1,678 @@
+{
+  "cad": "5882f45d967e2889ce3ff3b683deda6f9fcd203bfc6533fb115900689432c8d3",
+  "commit": "d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b",
+  "ends": {
+    "C1ALower": {
+      "add_mm3": 627.956828,
+      "cheek": "Module_C1AMatingCheek",
+      "current": [
+        [
+          60.5096,
+          0
+        ],
+        [
+          63.438504,
+          4.105193
+        ],
+        [
+          68.620239,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C1ALowerFormer",
+      "former_setback": 68.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          60.494864,
+          3e-06
+        ],
+        [
+          63.428604,
+          4.111973
+        ],
+        [
+          68.613764,
+          12.012003
+        ]
+      ],
+      "module": "C1A",
+      "pairs_screened": 4,
+      "part": "06D-03",
+      "setback": 69,
+      "trim_mm3": 627.544939
+    },
+    "C1AUpper": {
+      "add_mm3": 714.695492,
+      "cheek": "Module_C1AMatingCheek",
+      "current": [
+        [
+          30.298715,
+          0
+        ],
+        [
+          31.815264,
+          1.809793
+        ],
+        [
+          38.266434,
+          10.146343
+        ],
+        [
+          39.588946,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C1AUpperFormer",
+      "former_setback": 39.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          30.283064,
+          3e-06
+        ],
+        [
+          31.805914,
+          1.817323
+        ],
+        [
+          38.256804,
+          10.153503
+        ],
+        [
+          39.582764,
+          12.012003
+        ]
+      ],
+      "module": "C1A",
+      "pairs_screened": 4,
+      "part": "06D-03",
+      "setback": 40,
+      "trim_mm3": 714.178872
+    },
+    "C1BLower": {
+      "add_mm3": 1864.204619,
+      "cheek": "Module_C1BMatingCheek",
+      "current": [
+        [
+          60.5096,
+          0
+        ],
+        [
+          57.532614,
+          4.172587
+        ],
+        [
+          51.475439,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C1BLowerFormer",
+      "former_setback": 68.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          60.494864,
+          -3e-06
+        ],
+        [
+          57.522984,
+          4.165427
+        ],
+        [
+          51.450984,
+          12.011997
+        ]
+      ],
+      "module": "C1B",
+      "pairs_screened": 4,
+      "part": "06D-04",
+      "setback": 69,
+      "trim_mm3": 1861.245248
+    },
+    "C1BUpper": {
+      "add_mm3": 2143.079362,
+      "cheek": "Module_C1BMatingCheek",
+      "current": [
+        [
+          30.298715,
+          0
+        ],
+        [
+          25.883574,
+          5.268867
+        ],
+        [
+          19.782379,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C1BUpperFormer",
+      "former_setback": 39.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          30.283064,
+          -3e-06
+        ],
+        [
+          25.874524,
+          5.260977
+        ],
+        [
+          19.755304,
+          12.011997
+        ]
+      ],
+      "module": "C1B",
+      "pairs_screened": 4,
+      "part": "06D-04",
+      "setback": 40,
+      "trim_mm3": 2139.596326
+    },
+    "C2ALower": {
+      "add_mm3": 659.738862,
+      "cheek": "Module_C2AMatingCheek",
+      "current": [
+        [
+          58.234335,
+          0
+        ],
+        [
+          60.275119,
+          2.866298
+        ],
+        [
+          65.069509,
+          9.825858
+        ],
+        [
+          66.518097,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C2ALowerFormer",
+      "former_setback": 66.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          58.219599,
+          -2e-06
+        ],
+        [
+          60.265289,
+          2.873178
+        ],
+        [
+          65.059579,
+          9.832588
+        ],
+        [
+          66.511669,
+          12.011998
+        ]
+      ],
+      "module": "C2A",
+      "pairs_screened": 4,
+      "part": "05D-05",
+      "setback": 67,
+      "trim_mm3": 659.297969
+    },
+    "C2AUpper": {
+      "add_mm3": 727.282342,
+      "cheek": "Module_C2AMatingCheek",
+      "current": [
+        [
+          28.496004,
+          0
+        ],
+        [
+          29.842849,
+          1.765118
+        ],
+        [
+          35.296569,
+          9.162978
+        ],
+        [
+          37.31651,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C2AUpperFormer",
+      "former_setback": 37.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          28.480909,
+          -2e-06
+        ],
+        [
+          29.833249,
+          1.772318
+        ],
+        [
+          35.286849,
+          9.170018
+        ],
+        [
+          37.310319,
+          12.011998
+        ]
+      ],
+      "module": "C2A",
+      "pairs_screened": 4,
+      "part": "05D-05",
+      "setback": 38,
+      "trim_mm3": 726.7671
+    },
+    "C2BLower": {
+      "add_mm3": 1887.930823,
+      "cheek": "Module_C2BMatingCheek",
+      "current": [
+        [
+          58.234335,
+          0
+        ],
+        [
+          54.732299,
+          4.918642
+        ],
+        [
+          49.511894,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C2BLowerFormer",
+      "former_setback": 66.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          58.219599,
+          2e-06
+        ],
+        [
+          54.722579,
+          4.911602
+        ],
+        [
+          49.488139,
+          12.012002
+        ]
+      ],
+      "module": "C2B",
+      "pairs_screened": 4,
+      "part": "06D-01",
+      "setback": 67,
+      "trim_mm3": 1885.002742
+    },
+    "C2BUpper": {
+      "add_mm3": 2037.249596,
+      "cheek": "Module_C2BMatingCheek",
+      "current": [
+        [
+          28.496004,
+          0
+        ],
+        [
+          24.278869,
+          5.526802
+        ],
+        [
+          19.278999,
+          11.873032
+        ],
+        [
+          19.175738,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C2BUpperFormer",
+      "former_setback": 37.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          28.480909,
+          2e-06
+        ],
+        [
+          24.269389,
+          5.519452
+        ],
+        [
+          19.269629,
+          11.865532
+        ],
+        [
+          19.150509,
+          12.012002
+        ]
+      ],
+      "module": "C2B",
+      "pairs_screened": 4,
+      "part": "06D-01",
+      "setback": 38,
+      "trim_mm3": 2034.07778
+    },
+    "C3ALower": {
+      "add_mm3": 861.646162,
+      "cheek": "Module_C3AMatingCheek",
+      "current": [
+        [
+          65.779848,
+          0
+        ],
+        [
+          69.909155,
+          4.662725
+        ],
+        [
+          75.328144,
+          11.007599
+        ],
+        [
+          76.135477,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C3ALowerFormer",
+      "former_setback": 76.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          65.763817,
+          -1e-06
+        ],
+        [
+          69.9001,
+          4.6706
+        ],
+        [
+          75.318926,
+          11.015287
+        ],
+        [
+          76.129773,
+          12.011997
+        ]
+      ],
+      "module": "C3A",
+      "pairs_screened": 4,
+      "part": "02D-10",
+      "setback": 77,
+      "trim_mm3": 860.966847
+    },
+    "C3AUpper": {
+      "add_mm3": 919.172556,
+      "cheek": "Module_C3AMatingCheek",
+      "current": [
+        [
+          32.793809,
+          0
+        ],
+        [
+          36.035234,
+          3.246497
+        ],
+        [
+          41.441347,
+          8.926572
+        ],
+        [
+          44.263172,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C3AUpperFormer",
+      "former_setback": 44.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          32.776852,
+          0
+        ],
+        [
+          36.026637,
+          3.254876
+        ],
+        [
+          41.432576,
+          8.934763
+        ],
+        [
+          44.257901,
+          12.012004
+        ]
+      ],
+      "module": "C3A",
+      "pairs_screened": 4,
+      "part": "02D-10",
+      "setback": 45,
+      "trim_mm3": 918.403634
+    },
+    "C3BLower": {
+      "add_mm3": 2410.589114,
+      "cheek": "Module_C3BMatingCheek",
+      "current": [
+        [
+          65.779848,
+          0
+        ],
+        [
+          64.496202,
+          1.449466
+        ],
+        [
+          58.974461,
+          7.463558
+        ],
+        [
+          54.656824,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C3BLowerFormer",
+      "former_setback": 76.988,
+      "layer": "Lower",
+      "mating": [
+        [
+          65.763817,
+          1e-06
+        ],
+        [
+          64.487289,
+          1.441433
+        ],
+        [
+          58.965691,
+          7.455366
+        ],
+        [
+          54.628832,
+          12.012001
+        ]
+      ],
+      "module": "C3B",
+      "pairs_screened": 4,
+      "part": "02D-11",
+      "setback": 77,
+      "trim_mm3": 2406.741829
+    },
+    "C3BUpper": {
+      "add_mm3": 2636.372958,
+      "cheek": "Module_C3BMatingCheek",
+      "current": [
+        [
+          32.793809,
+          0
+        ],
+        [
+          27.080316,
+          5.722433
+        ],
+        [
+          21.408692,
+          11.137405
+        ],
+        [
+          20.472126,
+          12.0
+        ]
+      ],
+      "end_gap_mm": 0.012,
+      "former": "Module_C3BUpperFormer",
+      "former_setback": 44.988,
+      "layer": "Upper",
+      "mating": [
+        [
+          32.776852,
+          0
+        ],
+        [
+          27.071922,
+          5.713848
+        ],
+        [
+          21.400481,
+          11.128653
+        ],
+        [
+          20.441384,
+          12.012001
+        ]
+      ],
+      "module": "C3B",
+      "pairs_screened": 4,
+      "part": "02D-11",
+      "setback": 45,
+      "trim_mm3": 2632.089177
+    }
+  },
+  "frames": {
+    "C1": {
+      "along": [
+        1.0,
+        0,
+        0
+      ],
+      "origin": [
+        602.269664,
+        2833.268523,
+        0
+      ],
+      "towards_A": [
+        0,
+        -1.0,
+        0
+      ]
+    },
+    "C2": {
+      "along": [
+        1.0,
+        0,
+        0
+      ],
+      "origin": [
+        649.247009,
+        634.623312,
+        0
+      ],
+      "towards_A": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    "C3": {
+      "along": [
+        0.015967,
+        0.999873,
+        0
+      ],
+      "origin": [
+        2203.859177,
+        566.773723,
+        0
+      ],
+      "towards_A": [
+        -0.999873,
+        0.015967,
+        0
+      ]
+    }
+  },
+  "manufacturing": "BLOCKED",
+  "rear_angles_deg": {
+    "C1A": [
+      0,
+      0
+    ],
+    "C1B": [
+      0,
+      0
+    ],
+    "C2A": [
+      0,
+      0
+    ],
+    "C2B": [
+      0,
+      0
+    ],
+    "C3A": [
+      0.914878,
+      0.914878
+    ],
+    "C3B": [
+      0.914878,
+      0.914878
+    ]
+  },
+  "seam_angles_deg": {
+    "Frame_C4JoinS5_C4": [],
+    "Frame_S1JoinC1_S1": [
+      3.408843,
+      3.408843,
+      3.408843,
+      3.408843,
+      3.408861
+    ],
+    "Frame_S1JoinS1_C2": [
+      3.406179,
+      3.406179,
+      3.406179,
+      3.406179,
+      3.40618
+    ],
+    "Frame_S3JoinC2_S3": [],
+    "Frame_S3JoinS3_C3": [],
+    "Frame_S4JoinC3_S4": [],
+    "Frame_S4JoinS4_S5": [],
+    "Frame_S5JoinS4_S5": [],
+    "Frame_S5JoinS5_C4": [],
+    "Frame_S6JoinS6_C1": [],
+    "Module_C1AJoinC1_S1_1": [],
+    "Module_C1BJoinS6_C1_1": [],
+    "Module_C2AJoinS1_C2_1": [],
+    "Module_C2BJoinC2_S3_1": [
+      0.001337
+    ],
+    "Module_C3AJoinS3_C3_1": [],
+    "Module_C3BJoinC3_S4_1": [
+      0.00093
+    ]
+  },
+  "status": "Local envelopes only",
+  "units": "mm"
+}

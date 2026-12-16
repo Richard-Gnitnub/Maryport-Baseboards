@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Mating cheeks · item 5 for review
+
+[Current and proposed ends](docs/square-cheeks/C2A-square-cheeks.svg) · [Twelve ends and limits](docs/square-cheeks/README.md)
+
+The C2 pair illustrates a common square stop on each layer. The existing 76 mm centre faces remain square. The proposed upper and lower tongue ends sit 38 and 67 mm back, with the matching formers extended. The twelve proposed ends have passed local paired checks. C3 rear tabs and the S1 seam bevels remain separate findings. No item 5 design changes have been integrated.
+
+The item 4 revision at `d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b` passed 374 tests, all eight native stages, 60 joint views, 16 collar views and the viewer link check. The delivery keeps those reports separate from the drawing checks. Revised CAM, manufacturing approval and hardware verification remain outstanding.
+
 ## Square collars · item 4 integrated
 
 [Latest assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Design and verification](docs/SQUARE_COLLARS.md)

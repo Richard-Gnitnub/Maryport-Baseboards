@@ -1,0 +1,38 @@
+{
+  "title": "Maryport · C2A 05D-05 and C2B 06D-01 · Square cheek ends",
+  "status": "Design review",
+  "source": "5882f45d",
+  "cad_sha256": "5882f45d967e2889ce3ff3b683deda6f9fcd203bfc6533fb115900689432c8d3",
+  "commit": "d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b",
+  "parts": {
+    "J": "05D-05",
+    "K": "06D-01"
+  },
+  "details": [
+    "current",
+    "proposed"
+  ],
+  "excluded": [
+    "E"
+  ],
+  "survey_sha256": "a6a41e99c84211a18b0cb2e998b78bf0bf646f59f3dead7387b596fc724af075",
+  "projection": "Plan, positive X right, positive Y up. Both views extend 90 mm back from the 76 mm centre end face. Former outlines cropped at the outer end and 12 mm either side of the seam.",
+  "scope": "Trim both tongues on each cheek and extend the matching former shoulders. The 0.012 mm nominal end gap is below line weight. No tolerance, tool or stock approval.",
+  "trial_mm": {
+    "C1ALower": 69,
+    "C1AUpper": 40,
+    "C1BLower": 69,
+    "C1BUpper": 40,
+    "C2ALower": 67,
+    "C2AUpper": 38,
+    "C2BLower": 67,
+    "C2BUpper": 38,
+    "C3ALower": 77,
+    "C3AUpper": 45,
+    "C3BLower": 77,
+    "C3BUpper": 45
+  },
+  "manufacturing": "BLOCKED",
+  "svg_sha256": "db28f491f87aaeb071d3fab5565608e2afbbfa79054297a059c3d402a0249ab4",
+  "png_sha256": "d12d67effd8f381607e245216c618a449d842d668c517ff132088826842e4c6d"
+}
