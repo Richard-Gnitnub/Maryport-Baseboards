@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "scope": "Primary 12 mm CAM blank layout",
+  "decision": "OWNER_APPROVED_NESTING",
+  "design": "sources/Perimeters/Curves_Assembly.FCStd",
+  "design_revision": "77c4d874e18e556bdb47be011a13d692e14b9267",
+  "design_sha256": "0a81b098b9e510a7316c345bb35cb64dae32beccbeb4365a02ed2f318a46c687",
+  "source_job_register_sha256": "06f8fc746c55edc3c44ed7f5f7048e05df005d34a53efee8fcc4feb1f2c458c4",
+  "review_native_sha256": "06a043f4feca7e44ed7edf71dc509c15db17ee850b558cafc27a30dfe67846a0",
+  "stock_key": "proposed",
+  "manual_role": "Raised track-bed riser",
+  "retired": ["07A-11", "07A-12"],
+  "outside_primary_jobs": ["02D-02", "02D-04", "09D-02", "L01"],
+  "check_depth": ["01D-03", "05B-02", "06D-02", "07A-09", "07D-14", "08C-09", "08C-13"],
+  "toolpaths": "NOT RUN",
+  "workholding": "NOT RUN",
+  "simulation": "NOT RUN",
+  "manufacturing": "BLOCKED",
+  "inputs": {
+    "stock.json": "2cfb654b141812b00fd471a5c4450d0679d5289b9a2fd64c3316f66f830fb9f9",
+    "placements.json": "41963f647c508aee4821fa23dd0dbf8f9b9997ef8aeba20c7ea468a5d2fb4ae9",
+    "source.csv": "2762d6e6ceee96613bd18c9120e7b6c7aba9fc76349fe10a54ef33259c032e78",
+    "parts.csv": "2847b47707c24276aa65d94ee2b63fbe2a82788c866958dddcc9aba9d60f2a92",
+    "manual.csv": "95efd78d9fac1d1a62f8eb4de71d9d4f2ca393e0c0c09b9e2ec07139bf2af512",
+    "formers.csv": "773ad0bda61b2447af2ba8345d015ae0652a7e640276df3684981bb745a1a555",
+    "blanks.csv": "3761496e5ec57f325bfd5511bf2f80ccaf01c7e52772382f8226e4650c26c0b2",
+    "retained.json": "0f13b2dca6b5d17e47f011dd70f8f1218a5b7daacd6666cb556225895017b25b",
+    "reference.json": "b7735591add200b7f1d408d3c6528a05bff7b4a95a83edaa56c458939a10a495",
+    "retained.zip": "ba13e321bde6b46167a487634b0c9ca74cf759314c02230eec9e3ea72c12f352"
+  }
+}

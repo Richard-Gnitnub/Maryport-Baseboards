@@ -108,7 +108,24 @@ def main():
     if args.command == 'references':
         return reference_check()
     if args.command == 'cam':
-        return subprocess.call([sys.executable, str(ROOT / 'scripts/verify_cam_import.py')], cwd=ROOT)
+        # The R12 job import remains a historical requirement of its own.
+        result = subprocess.call([sys.executable, str(ROOT / 'scripts/verify_cam_import.py')], cwd=ROOT)
+        if result:
+            return result
+        from eight_sheet.plan import verify
+        try:
+            schedule = verify()
+            if args.report:
+                with args.report.open('x', encoding='utf-8') as output:
+                    json.dump(schedule, output, indent=2)
+                    output.write('\n')
+        except (KeyError, OSError, ValueError) as exc:
+            print(f'FAIL: eight-sheet nesting: {exc}', file=sys.stderr)
+            return 1
+        print(f"PASS: {schedule['sheets']} sheets, {schedule['blanks']} blanks, "
+              f"{schedule['parts']} CAM parts, {schedule['manual']} manual risers")
+        print('BLOCKED: workholding, toolpaths and manufacturing')
+        return 0
     if args.command == 'collar':
         return subprocess.call([sys.executable, str(ROOT / 'scripts/verify_collar_cam.py')], cwd=ROOT)
     reference_check()

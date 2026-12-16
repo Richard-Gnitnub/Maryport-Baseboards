@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Eight-sheet CAM nesting
+
+[Setup and acceptance](docs/EIGHT_SHEET_CAM.md) · [Sheet plan](docs/eight-sheet/approved.svg) · [Current selection](sources/EightSheet/selection.json)
+
+The owner selected eight nominal 12 mm sheets for the design at `77c4d874e18e556bdb47be011a13d692e14b9267`. The 28 editable blank setups contain 155 parts, including 60 inside 24 former openings. All 107 track-bed risers remain in the assembly for manual fabrication. R12 retains its independent nine-sheet record.
+
+The required inputs job records CAD fit, saved setup identities and recomputed geometry against its exact commit. See its eight-sheet artifact and the pull request for run results. Seven model depths FAIL nominal stock agreement. Toolpaths, simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+
 ## Curved perimeter coverage and square collar shoulders
 
 [Current complete assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Coverage and replay](docs/PERIMETER_COVERAGE.md) · [Approved shoulder](docs/perimeter-coverage/Collar-chamfer.svg)

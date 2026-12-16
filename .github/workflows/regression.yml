@@ -23,7 +23,7 @@ jobs:
   inputs:
     name: Retained inputs and tests
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false, fetch-depth: 0}
@@ -59,6 +59,16 @@ jobs:
         with:
           name: perimeters-${{ github.run_attempt }}
           path: ${{ runner.temp }}/perimeters/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check eight-sheet fit and reopen 28 FreeCAD CAM setups
+        run: python3 -B scripts/eight_sheet/gate.py "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/eight-sheet"
+      - name: Retain verified eight-sheet setups and measurements
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: eight-sheet-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/eight-sheet/
           if-no-files-found: error
           retention-days: 14
 

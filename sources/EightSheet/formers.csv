@@ -1,0 +1,25 @@
+﻿Former ID,Former,Proposed blank,Occupants,Minimum native wall gap (mm),Retained part IDs
+01A-01,C3B · lower former,01A,4,12.96905,01A-02 | 01A-05 | 01A-06 | 01A-07
+01B-01,C1B · lower former,01B,3,24.99024,01C-07 | 01D-01 | 01D-02
+02A-01,C3B · upper former,02A,3,26.31765,02A-02 | 02A-03 | 02A-04
+02B-01,C1B · upper former,02B,6,19.44946,01C-01 | 01D-03 | 01D-04 | 01D-06 | 01D-07 | 01D-08
+03A-01,C1A · lower former,03A,2,14.23028,02D-01 | 02D-10
+03A-02,C3A · lower former,03A,1,20.71017,07A-07
+03B-01,C4 · lower former,03B,1,13.77295,01D-05
+03B-11,S6 · upper former,03B,1,35.21201,07B-06
+04A-01,C1A · upper former,04A,3,15.5183,02D-05 | 02D-11 | 03D-02
+04A-02,C3A · upper former,04A,1,49.7029,07A-09
+04B-01,C4 · upper former,04B,2,17.26258,02D-03 | 04B-04
+05A-01,C2A · lower former,05A,2,47.1103,01C-08 | 01C-09
+05A-02,S3 · lower former,05A,1,56.0,03C-06
+06A-01,C2A · upper former,01C,3,21.37678,02C-02 | 02C-07 | 04B-03
+06A-02,S3 · upper former,02C,1,67.88225,06D-05
+06B-01,S1 · lower former,07B,2,14.84553,04B-02 | 09B-03
+06B-02,S1 · upper former,07B,2,18.38904,03C-09 | 04D-07
+07A-06,S6 · lower former,07A,1,32.80975,08B-02
+07B-01,S4 · lower former,01D,2,40.46065,03C-02 | 03C-07
+07B-13,S4 · upper former,02D,2,32.88047,01C-10 | 03C-08
+08A-01,C2B · lower former,08A,6,15.98903,01C-04 | 01C-05 | 01C-06 | 03C-01 | 03D-03 | 03D-04
+08D-01,S5 · lower former,08D,2,44.88714,03C-05 | 03C-12
+09A-01,C2B · upper former,06A,8,14.63315,02C-01 | 02C-03 | 02C-04 | 02C-05 | 02C-06 | 02C-11 | 03C-10 | 03D-05
+09D-01,S5 · upper former,06D,1,90.49553,03C-03

@@ -1674,5 +1674,148 @@
       "missing": "test_perimeter_coverage.RevisionCoverage.test_missing",
       "corrupt": "test_perimeter_coverage.RevisionCoverage.test_corrupt"
     }
+  },
+  {
+    "id": "EIGHT-SHEET-SELECTION",
+    "requirement": "MP-REL-001",
+    "description": "Use only the owner-selected eight-sheet layout for the primary 12 mm setups. Preserve the R12 nine-sheet checks separately and reject revised self-declared input hashes.",
+    "paths": [
+      "sources/EightSheet/selection.json",
+      "scripts/eight_sheet/plan.py",
+      "scripts/project_checks.py",
+      "docs/EIGHT_SHEET_CAM.md"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Approval.test_present",
+      "missing": "test_eight_plan.Approval.test_missing",
+      "corrupt": "test_eight_plan.Approval.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-STOCK",
+    "requirement": "MP-REL-001",
+    "description": "Retain eight 1220 × 2440 × 12 mm sheets, Y grain, all 28 approved blanks within 680 × 1480 mm, four remainders, 4 mm saw kerfs and the separate 10 mm lip allowance.",
+    "paths": [
+      "sources/EightSheet/stock.json",
+      "sources/EightSheet/blanks.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.SawPlan.test_present",
+      "missing": "test_eight_plan.SawPlan.test_missing",
+      "corrupt": "test_eight_plan.SawPlan.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-MANUAL",
+    "requirement": "MP-REL-001",
+    "description": "Keep every raised track-bed riser in the assembly and manual register only. Account for all 107 identities and 14 supported track beds. Preserve the foot details and the 03B-04 pocket.",
+    "paths": [
+      "sources/EightSheet/source.csv",
+      "sources/EightSheet/manual.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.HandFabrication.test_present",
+      "missing": "test_eight_plan.HandFabrication.test_missing",
+      "corrupt": "test_eight_plan.HandFabrication.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-SOURCES",
+    "requirement": "MP-CAM-002",
+    "description": "Keep 108 retained machining solids with original allowances and exact member identities from the registered prior jobs. Reject a mismatched or lost solid.",
+    "paths": [
+      "sources/EightSheet/retained.zip",
+      "sources/EightSheet/retained.json"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Sources.test_present",
+      "missing": "test_eight_plan.Sources.test_missing",
+      "corrupt": "test_eight_plan.Sources.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-PLACEMENTS",
+    "requirement": "MP-CAM-002",
+    "description": "Match all 155 destinations, turns, dimensions, seven depth flags and the 60 assigned occupants of all 24 upper and lower former openings to the reviewed drawing and registers.",
+    "paths": [
+      "sources/EightSheet/reference.json",
+      "sources/EightSheet/placements.json",
+      "sources/EightSheet/parts.csv",
+      "sources/EightSheet/formers.csv"
+    ],
+    "tests": {
+      "present": "test_eight_plan.Placements.test_present",
+      "missing": "test_eight_plan.Placements.test_missing",
+      "corrupt": "test_eight_plan.Placements.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-DRAWING",
+    "requirement": "MP-REL-001",
+    "description": "Preserve the approved sheet views. Each drawn blank must retain its sheet origin, size and complete set of part outlines.",
+    "paths": [
+      "docs/eight-sheet/approved.svg",
+      "docs/eight-sheet/approved.png"
+    ],
+    "tests": {
+      "present": "test_eight_drawing.SheetDrawing.test_present",
+      "missing": "test_eight_drawing.SheetDrawing.test_missing",
+      "corrupt": "test_eight_drawing.SheetDrawing.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-INVENTORY",
+    "requirement": "MP-GEO-002",
+    "description": "Reopen the 647-object approved assembly and match the 47 current solids, all 107 manual risers and the identities of retained blank solids. Preserve both translated web datums.",
+    "paths": [
+      "scripts/eight_sheet/geometry.py"
+    ],
+    "tests": {
+      "present": "test_eight_fit.NativeInventory.test_present",
+      "missing": "test_eight_fit.NativeInventory.test_missing",
+      "corrupt": "test_eight_fit.NativeInventory.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-FIT",
+    "requirement": "MP-CAM-003",
+    "description": "Check 20 mm stock margins, both faces of all occupied openings, 12 mm nested clearance, 6 mm other-part clearance and 930 checks against trial seat disks with 6 mm clearance. Workholding approval remains separate.",
+    "paths": [
+      "scripts/eight_sheet/fit.py"
+    ],
+    "tests": {
+      "present": "test_eight_fit.NativeFit.test_present",
+      "missing": "test_eight_fit.NativeFit.test_missing",
+      "corrupt": "test_eight_fit.NativeFit.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-SETUPS",
+    "requirement": "MP-CAM-002",
+    "description": "Preserve the visible desktop view, CAM editor, stock, all model and clone shapes and poses and six trial seat references per blank across save, reopen and recompute of 28 editable setups. Exclude manual parts, tools and inherited commands.",
+    "paths": [
+      "scripts/eight_sheet/jobs.py",
+      "scripts/eight_sheet/job_checks.py"
+    ],
+    "tests": {
+      "present": "test_eight_jobs.NativeSetups.test_present",
+      "missing": "test_eight_jobs.NativeSetups.test_missing",
+      "corrupt": "test_eight_jobs.NativeSetups.test_corrupt"
+    }
+  },
+  {
+    "id": "EIGHT-SHEET-EVIDENCE",
+    "requirement": "MP-REL-002",
+    "description": "Require fresh native fit and saved setup evidence for the exact clean revision in the protected workflow. Check runtime, selected hashes, output files and every part identity. Keep manufacturing blocked.",
+    "paths": [
+      "scripts/eight_sheet/gate.py",
+      ".github/workflows/regression.yml",
+      "docs/ENGINEERING_CHECKS.md"
+    ],
+    "tests": {
+      "present": "test_eight_gate.EightSheetGate.test_present",
+      "missing": "test_eight_gate.EightSheetGate.test_missing",
+      "corrupt": "test_eight_gate.EightSheetGate.test_corrupt"
+    }
   }
 ]
