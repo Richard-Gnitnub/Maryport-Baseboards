@@ -1,5 +1,13 @@
 # Project state · 16 December 2026
 
+## Integrated design · Approved S1 and C3 square ends
+
+[Design record and replay](docs/APPROVED_ENDS.md) · [Current assembly](sources/ApprovedEnds/Curves_Assembly.FCStd)
+
+The owner approved the amended assembly at `19cac6aec98c72f3372f5f36c6cfbca354b6223a`. This entry supersedes the preview status below. The integrated model preserves all 372 shapes and the saved all-visible view. The global square-end check applies to successor assemblies. The southeast rim at C3A and C3B remains unchanged pending a separate plan review.
+
+See the local delivery for exact-commit checks. The owner-reviewed pull request and remote checks remain outstanding. Manufacturing is BLOCKED. Earlier entries describe their own revisions.
+
 ## Square-end rule · S1 and C3 assembly preview
 
 [Rule, review notes and replay](docs/SQUARE_ENDS.md) · [Full preview](sources/SquareEnds/Curves_Assembly.FCStd) · [S1](docs/square-ends/S1.svg) · [C3](docs/square-ends/C3.svg) · [West](docs/square-ends/Western.svg)

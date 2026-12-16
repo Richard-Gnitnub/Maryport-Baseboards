@@ -47,3 +47,5 @@ sources/SquareEnds/*.FCStd -text
 docs/square-ends/*.svg -text
 docs/square-ends/*.png -text
 docs/square-ends/history.json -text
+
+sources/ApprovedEnds/*.FCStd -text

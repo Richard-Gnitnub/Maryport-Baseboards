@@ -1561,5 +1561,20 @@
       "missing": "test_square_ends.FutureCoverage.test_missing",
       "corrupt": "test_square_ends.FutureCoverage.test_corrupt"
     }
+  },
+  {
+    "id": "APPROVED-SQUARE-ENDS",
+    "requirement": "MP-GEO-002",
+    "description": "Carry the approved S1 and C3 corrections at 19cac6a into the full assembly. Preserve all reviewed parts, seats, placements and the saved view. Enforce the global 90 degree crosscut rule in panel axes at the existing numerical limit of 0.00001 mm.",
+    "paths": [
+      "sources/ApprovedEnds/Curves_Assembly.FCStd",
+      "scripts/approved_ends/promote.py",
+      "docs/APPROVED_ENDS.md"
+    ],
+    "tests": {
+      "present": "test_approved_ends.IntegratedEnds.test_present",
+      "missing": "test_approved_ends.IntegratedEnds.test_missing",
+      "corrupt": "test_approved_ends.IntegratedEnds.test_corrupt"
+    }
   }
 ]
