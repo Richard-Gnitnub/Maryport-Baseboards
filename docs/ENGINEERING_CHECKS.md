@@ -6,7 +6,13 @@ The [15 December review](R12_REGRESSION_REVIEW.md) describes the gaps on main at
 
 GitHub requires one check named `maryport-regression`. It runs even when a dependency fails or is skipped. It needs every worker to succeed and the same full evidence verification used locally. Workshop trials and manufacturing approval remain separate. Passing the digital checks never authorises cutting.
 
-## Eight-sheet nesting
+## Diamond register and stock hold
+
+The [29-diamond review](diamonds29/Review.md) requires the independent study register, the owner selection and a current frame, panel and drawing. The last native input check reads the historical jobs from this same run. It must reproduce rejection of all 18 oversized blanks, confirm that no primary job is selected and verify both copies of the current review. Blocking an obsolete delivery is expected. Accepting it fails the workflow.
+
+The diamond-review artifact contains the exact files, their hashes, the saved and recomputed inspection results, and the identity of the historical report. Use the selected frame for future revisions. A newly discovered, unclassified frame blocks the check. Require independent review of changes to the selection, expected results, feature register and workflow.
+
+## Historical eight-sheet nesting
 
 The [eight-sheet procedure](EIGHT_SHEET_CAM.md) adds a separate native check to the required inputs job. The CAM command first verifies the R12 import, then reconciles the approved selection. The eight-sheet gate checks the actual openings and reopens all 28 editable setups. It requires a clean checkout, a fresh directory, the inspected revision and runtime, and an exact match between measured and saved inventories. The resulting artifact covers nesting only. Historical holding and motion checks still apply to their original revisions.
 
@@ -16,7 +22,7 @@ The [eight-sheet procedure](EIGHT_SHEET_CAM.md) adds a separate native check to 
 
 | Group | Inputs | Work |
 |---|---|---|
-| Retained inputs | Event base and tested checkout | Run both integrity checks, CAM import, all unit tests and profile controls. Run the separate square-end, southeast, perimeter and eight-sheet inspections. |
+| Retained inputs | Event base and tested checkout | Run both integrity checks, CAM import, all unit tests and profile controls. Run the separate square-end, southeast, perimeter, historical eight-sheet and diamond inspections. |
 | Reference | Passed inputs | Replay the R12 assembly, original jobs and collar pilot stock. |
 | Parents | Passed inputs | Run R13 and the R14 assembly in parallel, then verify R14 CAM against R13. |
 | Parts | Passed inputs | Build R15 and check S1 independently. Recompute 06B. |
@@ -28,7 +34,7 @@ The [eight-sheet procedure](EIGHT_SHEET_CAM.md) adds a separate native check to 
 
 The [shared action](../.github/actions/replay/action.yml) checks the base before running project code on each runner. The [stage runner](../scripts/parallel_ci.py) checks the exact commit, event base, run ID, attempt, Python, GEOS and pinned runtime digests. Each [manifest](../scripts/parallel_evidence.py) covers only new files. A worker cannot replace inherited evidence. Extra, missing, changed, linked or overlapping files fail the check. Use **Re-run all jobs** for a fresh attempt. A partial rerun cannot use another attempt's outputs.
 
-Open `maryport-regression-report` for the historical replays. For the current assembly and CAM layout, also inspect the separate `square-ends`, `southeast`, `perimeters` and `eight-sheet` artifacts for the same run attempt. Each has a `summary.json` and individual FreeCAD reports. Compare the commit, file identities and expected rejections against the [perimeter acceptance record](PERIMETER_COVERAGE.md). Inspect `verification.json` for report hashes and `parallel/summary.json` for individual stage times. These overlap and exclude provisioning and file transfer. Use the GitHub elapsed time to compare workflows. The per-stage logs preserve raw output, including workshop notices. `digital-replay.log` concatenates those logs in stage order. Failed workers retain their partial results separately.
+Open `maryport-regression-report` for the historical replays. For the current assembly and CAM layout, also inspect the separate `square-ends`, `southeast`, `perimeters` `historical-eight-sheet` and `diamond-review` artifacts for the same run attempt. Each has a `summary.json` and individual FreeCAD reports. Compare the commit, file identities and expected rejections against the [perimeter acceptance record](PERIMETER_COVERAGE.md). Inspect `verification.json` for report hashes and `parallel/summary.json` for individual stage times. These overlap and exclude provisioning and file transfer. Use the GitHub elapsed time to compare workflows. The per-stage logs preserve raw output, including workshop notices. `digital-replay.log` concatenates those logs in stage order. Failed workers retain their partial results separately.
 
 ## Recover context
 
@@ -90,6 +96,7 @@ FREECAD_CMD=/path/to/freecadcmd bash scripts/run_regression.sh "$base" "$run/res
 for step in square_ends southeast perimeter_coverage eight_sheet; do
     python3 -B "scripts/$step/gate.py" "$run/runtime" "$run/$step"
 done
+python3 -B scripts/carry/gate.py "$run/runtime" "$run/eight_sheet" "$run/delivery"
 ```
 
 The runner requires a new results directory. It uses the previous integration commit's integrity checker when available. The first installation accepts only the exact historical R12 merge as its bootstrap base. GitHub also compares retained paths before running project code. Subsequent changes to the workflow itself still require independent owner review.

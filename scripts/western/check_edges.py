@@ -348,8 +348,12 @@ def main(path, reference, out):
         doc = App.openDocument(str(copy))
         try:
             doc.recompute()
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from carry.register import frame_counts
+
+            object_count, _ = frame_counts(doc)
             need(
-                len(doc.Objects) == 647
+                len(doc.Objects) == object_count
                 and all("Invalid" not in o.State for o in doc.Objects),
                 "Recompute",
             )

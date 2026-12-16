@@ -2,9 +2,13 @@
 
 Engineering repository for the Maryport model railway baseboards and CNC manufacturing workflow.
 
-**Current CAM layout** · [Eight-sheet setup and checks](docs/EIGHT_SHEET_CAM.md) · [Approved sheet drawing](docs/eight-sheet/approved.svg) · [155 CAM parts](sources/EightSheet/parts.csv) · [107 manual risers](sources/EightSheet/manual.csv). Nesting approved. Manufacturing blocked.
+**Current review** · [29 diamonds on the complete frame](sources/Diamonds29/Frame.FCStd) · [6 mm panel](sources/Diamonds29/Panel.FCStd) · [Drawing](docs/diamonds29/Diamonds.svg) · [Decisions and checks](docs/diamonds29/Review.md)
 
-**Current curved design** · [All-visible FreeCAD assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Regression coverage and verification](docs/PERIMETER_COVERAGE.md) · [Square collar shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
+**12 mm CAM on hold** · Maximum stock is 610 × 1,220 mm. The historical setups exceed the limit on 18 blanks and precede the updated web cuts.
+
+**Historical CAM layout** · [Eight-sheet setup and checks](docs/EIGHT_SHEET_CAM.md) · [Approved sheet drawing](docs/eight-sheet/approved.svg) · [155 CAM parts](sources/EightSheet/parts.csv) · [107 manual risers](sources/EightSheet/manual.csv). Superseded for current stock. Manufacturing blocked.
+
+**Curved frame before the additional diamonds** · [All-visible FreeCAD assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Regression coverage and verification](docs/PERIMETER_COVERAGE.md) · [Square collar shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
 
 **Earlier square collar design · item 4** · [Square collar assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Changes and checks](docs/SQUARE_COLLARS.md)
 

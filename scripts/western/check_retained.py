@@ -252,12 +252,16 @@ def open_native(data, p):
         o.Name: digest(o.Shape) for o in doc.Objects if o.TypeId == "Part::Feature"
     }
     doc.recompute()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from carry.register import frame_counts
+
+    object_count, shape_count = frame_counts(doc)
     need(
-        len(doc.Objects) == 647 and all("Invalid" not in o.State for o in doc.Objects),
+        len(doc.Objects) == object_count and all("Invalid" not in o.State for o in doc.Objects),
         "Solve",
     )
     need(
-        len(before) == 372
+        len(before) == shape_count
         and all(digest(doc.getObject(n).Shape) == v for n, v in before.items()),
         "Changed on recompute",
     )

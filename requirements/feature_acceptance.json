@@ -1817,5 +1817,142 @@
       "missing": "test_eight_gate.EightSheetGate.test_missing",
       "corrupt": "test_eight_gate.EightSheetGate.test_corrupt"
     }
+  },
+  {
+    "id": "CARRY-CROSSINGS",
+    "requirement": "MP-GEO-002",
+    "description": "Use the 301c0f1 register, omit only station 16 without renumbering and require the same 29 identities, four fixing axes each, on the frame and separate 6 mm panel.",
+    "paths": [
+      "sources/Diamonds29/Frame.FCStd",
+      "sources/Diamonds29/Panel.FCStd",
+      "scripts/carry/frame_native.py",
+      "scripts/carry/panel_native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Crossings.test_present",
+      "missing": "test_carry_forward.Crossings.test_missing",
+      "corrupt": "test_carry_forward.Crossings.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-DRAWING",
+    "requirement": "MP-REL-001",
+    "description": "Identify plates by their function and web pair. Preserve the reviewed register independently of the drawing. Match 29 outlines, bores, centres and numbers between the frame and panel views.",
+    "paths": [
+      "sources/Diamonds29/Sites.csv",
+      "docs/diamonds29/Diamonds.svg",
+      "scripts/carry/register.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Crossings.test_relabelled_object",
+      "missing": "test_carry_forward.Crossings.test_drawing_loses_pair",
+      "corrupt": "test_carry_forward.Crossings.test_reference_poison"
+    }
+  },
+  {
+    "id": "CARRY-STOCK",
+    "requirement": "MP-CAM-002",
+    "description": "Apply a maximum purchase size of 610 × 1220 mm. Preserve the independent 155 part inventory and 107 manual exclusions. Reject the 18 oversized historical blanks.",
+    "paths": [
+      "scripts/carry/register.py",
+      "scripts/project_checks.py",
+      "sources/Diamonds29/selection.json"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Panels.test_present",
+      "missing": "test_carry_forward.Panels.test_missing",
+      "corrupt": "test_carry_forward.Panels.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-CLEARANCE",
+    "requirement": "MP-GEO-003",
+    "description": "Retain the 83 wiring bores on 39 hosts. Remove all work at 16 and scope the protected minimum change to the south pilot of 20 on 01D-02 at X2500 Y170 Z1400 mm, from 35 to 31.490995586512803 mm.",
+    "paths": [
+      "scripts/carry/wiring_native.py",
+      "scripts/carry/native.py",
+      "docs/diamonds29/Review.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.WireException.test_present",
+      "missing": "test_carry_forward.WireException.test_missing",
+      "corrupt": "test_carry_forward.WireException.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-INVENTORY",
+    "requirement": "MP-GEO-002",
+    "description": "Apply existing perimeter and collar checks to both assemblies. Allow exactly 26 additional named plates and their group on the reinforced frame. Preserve the 647 object parent and compare changed cuts against that independent source.",
+    "paths": [
+      "scripts/western/check_edges.py",
+      "scripts/western/check_retained.py",
+      "scripts/southeast/check_rim.py",
+      "scripts/perimeter_coverage/collars.py",
+      "scripts/carry/register.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.FrameInventory.test_present",
+      "missing": "test_carry_forward.FrameInventory.test_missing",
+      "corrupt": "test_carry_forward.FrameInventory.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-VISIBILITY",
+    "requirement": "MP-REL-001",
+    "description": "Require saved FreeCAD desktop visibility on all 398 frame solids and all 29 panel plates. Retain wireframe stock and visible parent groups.",
+    "paths": [
+      "scripts/carry/register.py",
+      "scripts/carry/native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.VisibleReview.test_present",
+      "missing": "test_carry_forward.VisibleReview.test_missing",
+      "corrupt": "test_carry_forward.VisibleReview.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-DELIVERY",
+    "requirement": "MP-REL-001",
+    "description": "Verify the full review inventory and file digests before and after native inspection. Block primary CAM and prevent the old eight-sheet jobs or any other unapproved files entering the new handoff.",
+    "paths": [
+      "scripts/carry/gate.py",
+      "sources/Diamonds29/selection.json",
+      "docs/diamonds29/Review.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Handoff.test_present",
+      "missing": "test_carry_forward.Handoff.test_missing",
+      "corrupt": "test_carry_forward.Handoff.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-WORKFLOW",
+    "requirement": "MP-REL-002",
+    "description": "Require the current inspection in the protected regression job after historical CAM, with separate evidence for the same commit and run attempt. Reject a bypassed step or missing dependency.",
+    "paths": [
+      ".github/workflows/regression.yml",
+      "scripts/carry/gate.py",
+      "docs/ENGINEERING_CHECKS.md"
+    ],
+    "tests": {
+      "present": "test_carry_forward.RequiredCheck.test_present",
+      "missing": "test_carry_forward.RequiredCheck.test_missing",
+      "corrupt": "test_carry_forward.RequiredCheck.test_corrupt"
+    }
+  },
+  {
+    "id": "CARRY-ACCESS",
+    "requirement": "MP-GEO-003",
+    "description": "Check insertion, screw and driver access on all 29 diamonds against the 408 retained frame fixing envelopes, including the 34 curved web seats measured independently at f7dc182.",
+    "paths": [
+      "docs/diamonds29/ParentSeats.json",
+      "scripts/carry/register.py",
+      "scripts/carry/frame_native.py"
+    ],
+    "tests": {
+      "present": "test_carry_forward.Access.test_present",
+      "missing": "test_carry_forward.Access.test_missing",
+      "corrupt": "test_carry_forward.Access.test_corrupt"
+    }
   }
 ]

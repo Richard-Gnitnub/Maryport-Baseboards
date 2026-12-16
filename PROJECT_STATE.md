@@ -1,16 +1,24 @@
 # Project state · 16 December 2026
 
-## Eight-sheet CAM nesting
+## 29 diamonds and revised stock
 
-[Setup and acceptance](docs/EIGHT_SHEET_CAM.md) · [Sheet plan](docs/eight-sheet/approved.svg) · [Current selection](sources/EightSheet/selection.json)
+[Current frame](sources/Diamonds29/Frame.FCStd) · [Panel](sources/Diamonds29/Panel.FCStd) · [Review](docs/diamonds29/Review.md) · [Owner selection](sources/Diamonds29/selection.json)
+
+The 16 December owner decision carries forward the 30-site study from `301c0f1` except C2B 16. The exception for C3B 20 is limited to its south pilot on 01D-02. The original 3 diamonds remain and 26 are added. Frame and panel are separate from the `f7dc182` checkpoint. The required inputs job checks the full frame, panel, drawing and delivery. Its diamond-review artifact binds measurements to the exact tested commit, attempt and runtime.
+
+**FAIL** for 18 of 28 earlier 12 mm blanks against the new 610 × 1,220 mm limit. **BLOCKED** for current 12 mm CAM and manufacturing. Keep the 107 manually fabricated risers outside CAM. Resolve oversized profiles, updated web cuts and depth discrepancies before selecting replacements. New toolpaths, simulation and physical validation are **NOT RUN**.
+
+## Earlier eight-sheet CAM nesting
+
+[Setup and acceptance](docs/EIGHT_SHEET_CAM.md) · [Sheet plan](docs/eight-sheet/approved.svg) · [Earlier selection](sources/EightSheet/selection.json)
 
 The owner selected eight nominal 12 mm sheets for the design at `77c4d874e18e556bdb47be011a13d692e14b9267`. The 28 editable blank setups contain 155 parts, including 60 inside 24 former openings. All 107 track-bed risers remain in the assembly for manual fabrication. R12 retains its independent nine-sheet record.
 
-The required inputs job records CAD fit, saved setup identities and recomputed geometry against its exact commit. See its eight-sheet artifact and the pull request for run results. Seven model depths FAIL nominal stock agreement. Toolpaths, simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+The required inputs job records CAD fit, saved setup identities and recomputed geometry against its exact commit. See its historical-eight-sheet artifact and the pull request for run results. Seven model depths FAIL nominal stock agreement. Toolpaths, simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
 
 ## Curved perimeter coverage and square collar shoulders
 
-[Current complete assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Coverage and replay](docs/PERIMETER_COVERAGE.md) · [Approved shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
+[Parent frame](sources/Perimeters/Curves_Assembly.FCStd) · [Coverage and replay](docs/PERIMETER_COVERAGE.md) · [Approved shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
 
 The owner approved the relieved shoulders at C1A collar 02 and C2A collar 04 after reviewing the southeast sweep at `782b1381a7c7c72748de1890a9777ebdd10302d7`. The other 370 shape records are unchanged. This entry supersedes the earlier shoulder study status. The historic drawings, viewers, CAD revisions and machining evidence remain tied to their respective models.
 

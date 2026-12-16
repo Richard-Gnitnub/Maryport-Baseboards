@@ -1,4 +1,6 @@
-# Maryport · Eight-sheet CAM layout
+# Maryport · Historical eight-sheet CAM layout
+
+**On hold** · The [current decision](diamonds29/Review.md) limits purchased stock to 610 × 1,220 mm. Eighteen blanks exceed it. This record predates the 26 extra diamonds and their web cuts. Keep these setups for regression only.
 
 [Approved sheet drawing](eight-sheet/approved.svg) · [Blanks](../sources/EightSheet/blanks.csv) · [CAM parts](../sources/EightSheet/parts.csv) · [Former openings](../sources/EightSheet/formers.csv) · [Manual risers](../sources/EightSheet/manual.csv)
 
