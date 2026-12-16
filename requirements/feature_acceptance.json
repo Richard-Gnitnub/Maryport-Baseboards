@@ -1372,5 +1372,66 @@
       "missing": "test_square_cheeks.SquareCheeks.test_missing",
       "corrupt": "test_square_cheeks.SquareCheeks.test_corrupt"
     }
+  },
+  {
+    "id": "VISIBLE-ASSEMBLY-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve every item 4 shape and placement. Enable all 372 shape providers and 33 parent groups with a saved FreeCAD camera. Reject hidden groups and altered BReps.",
+    "paths": [
+      "docs/square-cheeks/plans/FreeCAD/Maryport-All-visible.FCStd",
+      "docs/square-cheeks/plans/replay/checks/recompute.py",
+      "docs/square-cheeks/plans/replay/checks/review_check.py",
+      "docs/square-cheeks/plans/replay/tools/Design.FCMacro",
+      "docs/square-cheeks/plans/replay/tools/review.py"
+    ],
+    "tests": {
+      "present": "test_module_plans.VisibleAssembly.test_present",
+      "missing": "test_module_plans.VisibleAssembly.test_missing",
+      "corrupt": "test_module_plans.VisibleAssembly.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-CHEEK-PLANS",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve the original assembly and survey. Check both layers of C1, C2 and C3 for visible matching pairs in plan and all eight embedded drawing comparisons.",
+    "paths": [
+      "docs/square-cheeks/plans/Drawings/All-Lower.png",
+      "docs/square-cheeks/plans/Drawings/All-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/All-Upper.png",
+      "docs/square-cheeks/plans/Drawings/All-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C1-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C1-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C1-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C1-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C2-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C2-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C2-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C2-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C3-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C3-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C3-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C3-Upper.svg",
+      "docs/square-cheeks/plans/FreeCAD/C1-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C1-Upper.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C2-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C2-Upper.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C3-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C3-Upper.FCStd",
+      "docs/square-cheeks/plans/Plans.html",
+      "docs/square-cheeks/plans/replay/corners/check_corners.py",
+      "docs/square-cheeks/plans/replay/corners/make_plans.py",
+      "docs/square-cheeks/plans/replay/outline/plans.py",
+      "docs/square-cheeks/plans/replay/outline/test_plan_profiles.py",
+      "docs/square-cheeks/plans/replay/tools/check_drawings.py",
+      "docs/square-cheeks/plans/replay/tools/check_viewer.cjs",
+      "docs/square-cheeks/plans/replay/tools/gallery.py",
+      "docs/square-cheeks/plans/replay/tools/render.cjs",
+      "docs/square-cheeks/plans/replay/tools/sheets.py"
+    ],
+    "tests": {
+      "present": "test_module_plans.ModulePlans.test_present",
+      "missing": "test_module_plans.ModulePlans.test_missing",
+      "corrupt": "test_module_plans.ModulePlans.test_corrupt"
+    }
   }
 ]

@@ -2,6 +2,10 @@
 
 ## Mating cheeks · item 5 for review
 
+[Module plans](docs/square-cheeks/plans/README.md) · [Offline viewer](docs/square-cheeks/plans/Plans.html) · [All-visible item 4 assembly](docs/square-cheeks/plans/FreeCAD/Maryport-All-visible.FCStd)
+
+The review now covers C1, C2 and C3. Six isolated FreeCAD sections show the proposed upper and lower joints in plan. For future review copies, save an explicit camera and enable every relevant parent group and shape. Reopen and recompute each copy before delivery. Keep section views separate from the approved assembly.
+
 [Current and proposed ends](docs/square-cheeks/C2A-square-cheeks.svg) · [Twelve ends and limits](docs/square-cheeks/README.md)
 
 The C2 pair illustrates a common square stop on each layer. The existing 76 mm centre faces remain square. The proposed upper and lower tongue ends sit 38 and 67 mm back, with the matching formers extended. The twelve proposed ends have passed local paired checks. C3 rear tabs and the S1 seam bevels remain separate findings. No item 5 design changes have been integrated.

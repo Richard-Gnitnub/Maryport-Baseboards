@@ -31,3 +31,9 @@ sources/Web07/*.FCStd -text
 
 sources/SquareCollar/*.FCStd -text
 sources/SquareCollar/Curves.html -text
+
+# Preserve the delivered review bytes across checkouts.
+docs/square-cheeks/plans/FreeCAD/*.FCStd -text
+docs/square-cheeks/plans/Drawings/*.png -text
+docs/square-cheeks/plans/Drawings/*.svg -text
+docs/square-cheeks/plans/Plans.html -text
