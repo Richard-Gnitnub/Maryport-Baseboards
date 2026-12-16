@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Maryport • Curved perimeters · Square collars</title>
+  <style>
+    :root {
+      --ink: #112f3d;
+      --green: #006f65;
+      --line: #d2deda;
+      --mute: #4c6771;
+      --pale: #edf5f1;
+      --wood: #eed3a2;
+      --web: #80c7bc;
+      --wall: #adbfd8;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f6f2;
+      color: var(--ink);
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+      margin: 0;
+      border-top: 7px solid var(--green);
+    }
+    main {
+      max-width: 1380px;
+      margin: auto;
+      padding: 28px 3.7% 20px;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      margin: 8px 0 10px;
+      font-weight: 670;
+    }
+    .small,
+    small {
+      font: 700 11px/1.4 system-ui;
+      letter-spacing: 0.125em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    p {
+      margin: 4px 0;
+      color: var(--mute);
+    }
+    strong {
+      font-weight: 650;
+    }
+    header,
+    .bar,
+    footer,
+    .spread {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button,
+    a {
+      font: 600 14px system-ui;
+      color: var(--ink);
+      background: white;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      padding: 10px 17px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+    button[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+    button:hover,
+    a:hover {
+      border-color: var(--green);
+      box-shadow: 0 1px 3px #06352f15;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #d79040;
+      outline-offset: 2px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #runs button {
+      min-width: 62px;
+    }
+    .bar {
+      margin: 24px 0 14px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(308px, 1fr);
+      gap: 18px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.035em;
+      margin: 0 0 3px;
+      font-weight: 670;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 0;
+    }
+    #view {
+      height: clamp(370px, 48vh, 610px);
+      background-color: #fcfcf9;
+      position: relative;
+      border-block: 1px solid var(--line);
+      overflow: hidden;
+    }
+    #diagram {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .pad {
+      padding: 18px 21px;
+    }
+    .plane-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #plane {
+      font-size: 12px;
+      padding: 5px 9px;
+      background: #fffffff2;
+      color: var(--ink);
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      font-weight: 570;
+    }
+    #legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      font-size: 13px;
+    }
+    #legend b {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      vertical-align: -1px;
+      margin-right: 6px;
+    }
+    #selector {
+      display: grid;
+      gap: 8px;
+      margin: 15px 0 21px;
+    }
+    #selector button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      min-height: 46px;
+    }
+    #selector button span {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    #selector button[aria-pressed="true"] {
+      background: var(--pale);
+      color: var(--green);
+      box-shadow: inset 3px 0 var(--green);
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+    }
+    aside > div + div {
+      border-top: 1px solid var(--line);
+    }
+    #schedule {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    #schedule div {
+      background: #f3f6f5;
+      border-radius: 6px;
+      padding: 10px 13px;
+    }
+    #schedule b {
+      display: block;
+      font-size: 23px;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      font-weight: 630;
+    }
+    #schedule span {
+      display: block;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    #reason {
+      min-height: 48px;
+      font-size: 14px;
+    }
+    #parts {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    #wall {
+      background: #f9faf9;
+      margin-top: auto;
+    }
+    footer {
+      padding: 18px 0;
+      color: var(--mute);
+      font-size: 12px;
+    }
+    #source {
+      font-family: ui-monospace, monospace;
+    }
+    #detail {
+      min-width: 130px;
+    }
+    @media (max-width: 820px) {
+      main {
+        padding: 18px 4%;
+      }
+      .pad {
+        padding: 14px;
+      }
+      section {
+        grid-template-columns: 1fr;
+      }
+      header a {
+        display: inline-block;
+        color: var(--green);
+        background: transparent;
+        border: none;
+        font-size: 13px;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #runs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      #runs button {
+        min-width: 0;
+        padding: 10px 0;
+      }
+      #view {
+        height: min(82vw, 460px);
+      }
+      #legend {
+        gap: 10px 15px;
+        font-size: 12px;
+      }
+      #selector button {
+        padding: 11px 10px;
+      }
+    }
+
+    .markers {
+      padding: 8px 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      font: 13px system-ui;
+      gap: 5px;
+    }
+    #toggle {
+      font-size: 12px;
+      padding: 6px 9px;
+    }
+    #toggle[aria-pressed="true"] {
+      background: var(--pale);
+      color: var(--green);
+      border-color: #a9cbc1;
+    }
+    #readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--mute);
+    }
+    #source {
+      overflow-wrap: anywhere;
+    }
+    #legend {
+      padding-top: 9px;
+    }
+    #schedule b {
+      font-size: clamp(17px, 1.7vw, 23px);
+    }
+    #schedule {
+      grid-template-columns: 1fr 1fr;
+    }
+    #schedule div:first-child {
+      grid-column: 1/-1;
+    }
+    #schedule div {
+      padding: 8px 12px;
+    }
+    #selector {
+      margin: 10px 0 15px;
+    }
+    #selector button span {
+      margin-left: 6px;
+    }
+    #schedule div:first-child b {
+      font-variant-numeric: tabular-nums;
+    }
+    #reason {
+      min-height: 0;
+    }
+    #clearance {
+      border-left: 3px solid #67538d;
+      color: #47366c;
+      background: #f6f4fa;
+      font-size: 14px;
+      margin: 10px 0;
+      padding: 9px 12px;
+    }
+    #clearance b {
+      font-size: 18px;
+      display: block;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+    #diagram .target {
+      cursor: pointer;
+      stroke: #126f63;
+    }
+    #diagram .target:hover {
+      fill: #87cbbb;
+    }
+    #diagram {
+      touch-action: manipulation;
+    }
+    @media (max-width: 480px) {
+      #selector button {
+        padding-inline: 8px;
+      }
+      #selector button span {
+        font-size: 12px;
+      }
+      .markers {
+        padding-inline: 12px;
+      }
+      #readout {
+        font-size: 12px;
+      }
+    }
+
+    #cuts button,
+    #collars button {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    #cuts {
+      padding: 0 15px 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #cuts button[aria-pressed="true"] {
+      color: #fff;
+      background: #38577e;
+      border-color: #38577e;
+    }
+    #collars button {
+      border-color: #a5c4ba;
+    }
+    .read {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #legend [data-swatch] {
+      margin-right: 0;
+    }
+    @media (max-width: 480px) {
+      #cuts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      #collars button {
+        padding: 8px;
+      }
+      #collars {
+        order: 1;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <div class="small">
+          Maryport &nbsp; / &nbsp; Frame study &nbsp; / &nbsp; 15 web ends
+        </div>
+        <h1>Curved perimeters</h1>
+        <p>
+          Compare the square collars and web joints in plan. All dimensions in
+          mm.
+        </p>
+      </div>
+      <a href="Curves_Assembly.FCStd">Open FreeCAD assembly ↗</a>
+    </header>
+    <div class="bar">
+      <nav id="runs" class="row" aria-label="Corner module"></nav>
+      <nav id="collars" class="row" aria-label="Square collars"></nav>
+      <div class="row" id="layers" aria-label="Layer"></div>
+    </div>
+    <section>
+      <article class="panel">
+        <div class="pad spread">
+          <div>
+            <div class="plane-row">
+              <h2 id="heading"></h2>
+              <span id="plane"></span>
+            </div>
+            <p id="parts"></p>
+          </div>
+          <button id="detail"></button>
+        </div>
+        <nav id="cuts" class="row" aria-label="Collar section"></nav>
+        <div id="view">
+          <svg
+            id="diagram"
+            role="img"
+            aria-label="FreeCAD section through the selected former"
+          ></svg>
+        </div>
+        <div class="markers">
+          <span id="readout"></span
+          ><button id="toggle" aria-pressed="true">Context outlines</button>
+        </div>
+        <div id="legend">
+          <span><b style="background: var(--wood)"></b>Former</span
+          ><span><b style="background: var(--web)"></b>Selected web</span
+          ><span><b style="background: #b7d6cd"></b>Other webs</span
+          ><span><b style="background: var(--wall)"></b>Straight wall</span
+          ><span
+            ><b style="background: #dd662d; border-radius: 50%"></b>Screw
+            axis</span
+          >
+        </div>
+      </article>
+      <aside class="panel">
+        <div class="pad">
+          <small id="count"></small>
+          <div id="selector"></div>
+          <div aria-live="polite">
+            <h2 id="type"></h2>
+            <div id="schedule"></div>
+            <div id="clearance" hidden></div>
+            <p id="reason"></p>
+          </div>
+        </div>
+        <div class="pad" id="wall">
+          <h3 id="land"></h3>
+          <p id="note"></p>
+        </div>
+      </aside>
+    </section>
+    <footer>
+      <span
+        >Design review only. Viewed from above. Dashed and pale outlines show Z
+        1417. Violet marks cheek clearance. Manufacturing blocked.</span
+      ><span id="source"></span>
+    </footer>
+  </main>
+  <script>
+    const model = __DATA__,
+      data = model.runs,
+      $ = (s) => document.getElementById(s);
+    const extents = {
+      C1A: [505, 2423, 320, 935],
+      C1B: [920, 2920, 870, 310],
+      C2A: [544, 980, 475, 795],
+      C2B: [965, 484, 866, 415],
+      C3A: [2010, 444, 596, 330],
+      C3B: [2315, 756, 435, 590],
+    };
+    const webLegend = $("legend").innerHTML;
+    let key = "C1A",
+      cut = "Sleeve",
+      web = "06",
+      layer = "Upper",
+      overview = false,
+      context = true;
+    function buttons(id, options, current, change) {
+      const row = $(id);
+      row.replaceChildren();
+      Object.entries(options)
+        .sort(([a], [b]) => (id === "selector" ? a.localeCompare(b) : 0))
+        .forEach(([k, txt], index) => {
+          let b = document.createElement("button");
+          b.innerHTML = txt;
+          b.setAttribute("aria-pressed", k === current);
+          b.onclick = () => {
+            change(k);
+            render();
+            $(id).children[index].focus({ preventScroll: true });
+          };
+          row.appendChild(b);
+        });
+    }
+    function collarPlan(r, f) {
+      if (!$("view").clientWidth || !$("view").clientHeight) return;
+      const c = r.collar;
+      const elevations = {
+        Sleeve: 1405,
+        Bolts: 1412,
+        Flange: 1436,
+        Opening: 1356,
+      };
+      const z = elevations[cut];
+      const [x, y] = [c.leg.box[0] + 20, c.leg.box[1] + 20];
+      const upper = cut === "Flange",
+        lower = cut === "Opening";
+      const titles = {
+        Sleeve: "Four-sided sleeve",
+        Bolts: "Leg fixing paths",
+        Flange: "Upper mounting flange",
+        Opening: "Closed lower opening",
+      };
+      const values = {
+        Sleeve: [
+          ["Sleeve outside", "48.4 × 48.4"],
+          ["Through bore", "40.4"],
+          ["Wall", "4.0"],
+          ["Gap per face", "0.20"],
+          ["Height", "72"],
+        ],
+        Bolts: [
+          ["Hole elevations", "1382  ·  1412"],
+          ["Through holes", "4 × Ø6.2"],
+          ["Pitch", "30"],
+          ["Wall", "4.0"],
+          ["Faces", "2"],
+        ],
+        Flange: [
+          ["Flange outside", "66 × 66"],
+          ["Through holes", "4 × Ø3.2"],
+          ["Pitch", "56 × 56"],
+          ["Pilots in A", "Ø2 × 9"],
+          ["Thickness", "4"],
+        ],
+        Opening: [
+          ["Opening in B", "41.2 × 41.2"],
+          ["Leg", "40 × 40"],
+          ["Gap per face", "0.60"],
+          ["Face to cheek", "15"],
+          ["Stock", "12"],
+        ],
+      };
+      const notes = {
+        Sleeve:
+          "The leg bears directly on A. The sleeve sits on B at Z 1362. The flange fills the last 4 mm below A.",
+        Bolts:
+          "This cut shows the upper pair. Two more holes pass through the same faces at Z 1382. Hardware is omitted.",
+        Flange:
+          "The four holes align with blind pilots in A. Fit the flange before B closes access from below. The pilots leave 3 mm of stock.",
+        Opening:
+          "The leg passes through B from below. The sleeve rests on the upper face of B. The previous open notch is closed.",
+      };
+      $("heading").textContent = key + " · " + c.id;
+      $("parts").textContent =
+        "Square collar and 4040 leg" +
+        (upper || lower ? "   /   " + layer + " former " + f.id : "");
+      $("plane").textContent = "Plan · Z " + z;
+      $("type").textContent = titles[cut];
+      $("reason").textContent = notes[cut];
+      $("schedule").innerHTML = values[cut]
+        .map(([a, b]) => "<div><span>" + a + "</span><b>" + b + "</b></div>")
+        .join("");
+      $("clearance").hidden = false;
+      $("clearance").innerHTML =
+        "<b>Flange clearances</b>Cheek 2.00 mm · Web 02 2.25 mm";
+      $("readout").textContent =
+        "Centre X " + x.toFixed(2) + " · Y " + y.toFixed(2);
+      $("detail").textContent = "Show full run";
+      $("toggle").setAttribute("aria-pressed", context);
+      const svg = $("diagram");
+      const ratio = $("view").clientWidth / $("view").clientHeight;
+      const W = Math.max(109, 100 * ratio),
+        H = W / ratio;
+      svg.setAttribute("viewBox", [x - W / 2, -y - H / 2, W, H].join(" "));
+      svg.setAttribute("aria-label", c.id + " · " + titles[cut] + " at Z " + z);
+      const draw = (name, d, colour, line, stroke = 1.2) =>
+        '<path data-profile="' +
+        name +
+        '" d="' +
+        d +
+        '" fill-rule="evenodd" fill="' +
+        colour +
+        '" stroke="' +
+        line +
+        '" stroke-width="' +
+        stroke +
+        '" vector-effect="non-scaling-stroke"/>';
+      let out = "";
+      if (context)
+        for (const p of r.parts)
+          if (p.context)
+            out += draw(
+              "context",
+              p.context,
+              p.role === "web" ? "#d5e9e3" : "#c6d3df",
+              "#859d9b",
+              0.9,
+            );
+      if (lower || (upper && context))
+        out += draw("former", f[layer], "#eed3a2", "#966427");
+      if (!lower)
+        out += draw("collar", c.sleeve[cut], "#80c7bc", "#126458", 1.4);
+      out += draw("leg", c.leg[cut], "#a3bddd", "#345b83");
+      if (upper)
+        for (const dx of [-28, 28])
+          for (const dy of [-28, 28])
+            out +=
+              '<path data-pilot="flange" d="M-3 0H3 M0 -3V3" transform="translate(' +
+              (x + dx) +
+              " " +
+              (-y - dy) +
+              ')" stroke="#b84a17" stroke-width="0.35"/>';
+      svg.innerHTML = out;
+      const legend = [["4040 leg", "#a3bddd"]];
+      if (!lower) legend.push([upper ? "Flange" : "Square sleeve", "#80c7bc"]);
+      if (lower || (upper && context))
+        legend.push([lower ? "B · Z 1356" : "A · Z 1444", "#eed3a2"]);
+      if (upper) legend.push(["Fixing axes", "#b84a17"]);
+      if (context)
+        legend.push(["Web · Z 1417", "#d5e9e3"], ["Cheek · Z 1417", "#c6d3df"]);
+      $("legend").innerHTML = legend
+        .map(
+          ([label, colour]) =>
+            '<span class="read"><b data-swatch style="background:' +
+            colour +
+            '"></b>' +
+            label +
+            "</span>",
+        )
+        .join("");
+    }
+    function render() {
+      let r = data[key],
+        e = r.ends[web],
+        p = e[layer],
+        f = r.parts.find((o) => o.name === layer + "Former");
+      buttons(
+        "runs",
+        Object.fromEntries(Object.keys(data).map((k) => [k, k])),
+        key,
+        (k) => {
+          key = k;
+          cut = null;
+          overview = false;
+          web = Object.keys(data[k].ends).sort()[0];
+        },
+      );
+      buttons(
+        "layers",
+        { Upper: "A · Upper", Lower: "B · Lower" },
+        cut && (cut === "Sleeve" || cut === "Bolts") ? null : layer,
+        (k) => {
+          layer = k;
+          if (cut) cut = k === "Lower" ? "Opening" : "Flange";
+        },
+      );
+      buttons(
+        "selector",
+        Object.fromEntries(
+          Object.keys(r.ends)
+            .sort()
+            .map((i) => [
+              i,
+              "Web " +
+                i +
+                " &nbsp; · &nbsp; " +
+                r.ends[i].id +
+                "<span>" +
+                r.ends[i][layer].kind +
+                "</span>",
+            ]),
+        ),
+        cut ? null : web,
+        (k) => {
+          cut = null;
+          web = k;
+          overview = false;
+        },
+      );
+      buttons(
+        "collars",
+        { C1A: "Collar C1-02", C2A: "Collar C2-04" },
+        cut ? key : null,
+        (k) => {
+          key = k;
+          web = Object.keys(data[k].ends).sort()[0];
+          cut = "Sleeve";
+          layer = "Upper";
+          overview = false;
+        },
+      );
+      $("cuts").hidden = !cut;
+      if (cut)
+        buttons(
+          "cuts",
+          {
+            Sleeve: "Sleeve",
+            Bolts: "Leg holes",
+            Flange: "A · Flange",
+            Opening: "B · Opening",
+          },
+          cut,
+          (k) => {
+            cut = k;
+            layer = k === "Opening" ? "Lower" : "Upper";
+          },
+        );
+      $("source").textContent = "CAD SHA-256 · " + model.sha.slice(0, 16);
+      $("source").title = model.sha;
+      $("count").textContent = "Select a web end   /   " + key;
+      $("land").textContent = r.collar
+        ? r.collar.id + " · Square collar"
+        : r.wall + " · Straight wall";
+      $("note").textContent = r.collar
+        ? "The square collar replaces the short curved support and packer. Supported corners keep their L collars."
+        : "The straight tail carries the original wall joint.";
+      if (cut) return collarPlan(r, f);
+      $("legend").innerHTML = webLegend;
+      $("heading").textContent =
+        key + " · " + (overview ? "Curved run" : "Web " + web);
+      $("parts").textContent = layer + " former " + f.id + "   /   Web " + e.id;
+      $("plane").textContent =
+        (overview ? "Run" : "Joint") +
+        "   ·   Z " +
+        (layer === "Upper" ? 1444 : 1356);
+      $("type").textContent = p.title;
+
+      const [x, y] = e.tip,
+        [dx, dy] = e.axis;
+      const pos = p.fingers.map(([n]) => n.toFixed(2));
+      const pilot = p.pilots[0];
+      const d = [
+        [
+          pos.length === 1
+            ? "Finger centre from end"
+            : "Finger centres from end",
+          pos.join("  ·  "),
+        ],
+        ["Pilot from end", pilot !== undefined ? pilot.toFixed(2) : "—"],
+        ["Minimum inset", p.inset.toFixed(2)],
+      ];
+      if (pos.length === 2)
+        d.push([
+          "Finger pitch",
+          (p.fingers[1][0] - p.fingers[0][0]).toFixed(2),
+        ]);
+      if (pilot !== undefined || pos.length === 2)
+        d.push(["Fixing", pilot !== undefined ? "Ø2 pilot" : "—"]);
+      if (pos.length === 1 && pilot !== undefined)
+        d.splice(3, 0, ["Finger width", p.fingers[0][1].toFixed(2)]);
+      $("schedule").innerHTML = d
+        .map(
+          ([txt, val]) =>
+            "<div><span>" + txt + "</span><b>" + val + "</b></div>",
+        )
+        .join("");
+      const gap = model.clearance[key + web];
+      const parallel = key + web === "C2A08";
+      const info = $("clearance");
+      info.hidden = !gap;
+      info.replaceChildren();
+      if (gap) {
+        const title = document.createElement("b");
+        title.textContent =
+          gap.gap.toFixed(2) +
+          (parallel ? " mm parallel clearance" : " mm corner gap");
+        info.append(
+          title,
+          "Cheek " +
+            gap.cheek +
+            (parallel
+              ? " · 40 mm minimum · 50 mm target"
+              : " · Web and cheek unchanged"),
+        );
+      }
+      $("reason").textContent = p.note;
+      $("readout").textContent = overview
+        ? "Select a marked web to inspect it."
+        : "Tip X " +
+          x.toFixed(2) +
+          " · Y " +
+          y.toFixed(2) +
+          " · Inward " +
+          ((dx || dy) > 0 ? "+" : "−") +
+          (dx ? "X" : "Y");
+      $("detail").textContent = overview ? "Joint detail" : "Show full run";
+      $("toggle").setAttribute("aria-pressed", context);
+      const last = Math.max(70, ...p.fingers.map((pair) => pair[0] + 18));
+      const [cx, cy, w, h] = overview
+        ? extents[key]
+        : [
+            x + (dx * (last - 20)) / 2,
+            y + (dy * (last - 20)) / 2 - (parallel ? 18 : 0),
+            Math.max(150, last + 47),
+            Math.max(130, last + 44),
+          ];
+      if (!$("view").clientWidth || !$("view").clientHeight) return;
+      const ratio = $("view").clientWidth / $("view").clientHeight,
+        W = Math.max(w, h * ratio),
+        H = W / ratio,
+        step = overview ? 50 : 10,
+        svg = $("diagram");
+      if (![cx, cy, W, H].every(Number.isFinite))
+        throw Error(JSON.stringify([key, web, layer, overview, cx, cy, W, H]));
+      svg.setAttribute("viewBox", [cx - W / 2, -cy - H / 2, W, H].join(" "));
+      let out =
+        '<defs><pattern id="grid" width="' +
+        step +
+        '" height="' +
+        step +
+        '" patternUnits="userSpaceOnUse"><path d="M0 ' +
+        step +
+        " V0 H" +
+        step +
+        '" stroke="#dde7e4" fill="none" stroke-width="' +
+        W / 1600 +
+        '"/></pattern></defs><rect width="3200" height="3800" y="-3650" fill="url(#grid)"/>';
+      let path = (o, field, color, stroke, weight) =>
+        '<path data-part="' +
+        o.id +
+        '" data-slice="' +
+        field +
+        '" d="' +
+        o[field] +
+        '" fill-rule="evenodd" fill="' +
+        color +
+        '" stroke="' +
+        stroke +
+        '" stroke-width="' +
+        weight +
+        '" stroke-linejoin="round" vector-effect="non-scaling-stroke"><title>' +
+        o.id +
+        " · " +
+        o.name +
+        "</title></path>";
+      for (const o of r.parts)
+        if (context && o.context)
+          out += path(
+            o,
+            "context",
+            o.role === "web"
+              ? "#d5e9e3"
+              : o.role === "wall"
+                ? "#e0e7f1"
+                : "#e5e9e9",
+            "#99afa9",
+            0.85,
+          );
+      for (const role of ["other", "wall", "former", "web"])
+        for (const o of r.parts)
+          if (o[layer] && o.role === role)
+            out += path(
+              o,
+              layer,
+              {
+                web: o.id === e.id ? "#80c7bc" : "#b7d6cd",
+                wall: "#adbfd8",
+                former: "#eed3a2",
+                other: "#c2ced2",
+              }[role],
+              {
+                web: o.id === e.id ? "#156a61" : "#6f9b91",
+                wall: "#496689",
+                former: "#966427",
+                other: "#506975",
+              }[role],
+              overview ? 0.85 : o.id === e.id ? 1.6 : 1.1,
+            );
+
+      if (context && !overview) {
+        const profile = r.parts.find((part) => part.id === e.id).context;
+        out +=
+          '<path data-guide="1417" d="' +
+          profile +
+          '" fill="none" stroke="#166e65" stroke-width="1.3" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+      }
+      if (context && !overview && gap) {
+        const cheek = r.parts.find((part) => part.id === gap.cheek);
+        const [u, a] = gap.from,
+          [v, b] = gap.to;
+        const scale = H / $("view").clientHeight;
+        const across = parallel ? 0 : -51 * scale;
+        const h = -(a + b) / 2;
+        const label = (u + v) / 2 + across;
+        out +=
+          '<g id="measurement" pointer-events="none" stroke="#67458e" fill="none">';
+        out +=
+          '<path data-cheek="' +
+          cheek.id +
+          '" d="' +
+          cheek.context +
+          '" stroke-width="1.3" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';
+        out +=
+          '<line id="gap-line" x1="' +
+          u +
+          '" y1="' +
+          -a +
+          '" x2="' +
+          v +
+          '" y2="' +
+          -b +
+          '" stroke-width="' +
+          1.65 * scale +
+          '"/>';
+        for (const [sx, sy] of [gap.from, gap.to]) {
+          out +=
+            '<circle cx="' +
+            sx +
+            '" cy="' +
+            -sy +
+            '" fill="#67458e" r="' +
+            2.5 * scale +
+            '" stroke="none"/>';
+        }
+        if (!parallel)
+          out +=
+            '<line x1="' +
+            (u + v) / 2 +
+            '" x2="' +
+            label +
+            '" y1="' +
+            h +
+            '" y2="' +
+            h +
+            '" stroke-width="' +
+            1.3 * scale +
+            '"/>';
+        out +=
+          '<g transform="translate(' +
+          label +
+          " " +
+          h +
+          ") scale(" +
+          scale +
+          ')"><rect x="-39" y="-12" width="78" height="24" rx="4" fill="#fff" stroke-width="1"/><text id="gap-label" x="0" y="0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="bold" fill="#513570" stroke="none">' +
+          gap.gap.toFixed(2) +
+          " mm</text></g></g>";
+      }
+      for (const info of Object.values(r.ends))
+        for (const d of info[layer].pilots) {
+          let u = info.tip[0] + info.axis[0] * d,
+            v = info.tip[1] + info.axis[1] * d;
+          out +=
+            '<g data-axis="' +
+            info.id +
+            '" transform="translate(' +
+            u +
+            " " +
+            -v +
+            ')" fill="none" stroke="#b84a17" opacity="' +
+            (overview || info.id === e.id ? 1 : 0.6) +
+            '" stroke-width="' +
+            (overview ? 1.8 : 0.48) +
+            '"><circle r="3.1" stroke-dasharray="1 0.65"/><path d="M-5 0H5 M0 -5V5"/></g>';
+        }
+      if (overview && r.collar && context) {
+        const c = r.collar;
+        out +=
+          '<path data-collar="' +
+          c.id +
+          '" d="' +
+          c.sleeve.Sleeve +
+          '" fill-rule="evenodd" fill="#80c7bc" stroke="#126458" stroke-width="1.7"/><path data-leg="' +
+          c.id +
+          '" d="' +
+          c.leg.Sleeve +
+          '" fill-rule="evenodd" fill="#a3bddd" stroke="#345b83" stroke-width="1.2"/>';
+        $("legend").insertAdjacentHTML(
+          "beforeend",
+          "<span>" + c.id + " collar and leg · Z 1405</span>",
+        );
+      }
+      if (overview)
+        for (const [num, info] of Object.entries(r.ends)) {
+          const [x, y] = info.tip,
+            [dx, dy] = info.axis,
+            scale = H / $("view").clientHeight;
+          const u = x - dx * scale * 27,
+            v = -y + dy * scale * 27,
+            on = web === num;
+          out +=
+            '<line x1="' +
+            x +
+            '" y1="' +
+            -y +
+            '" x2="' +
+            u +
+            '" y2="' +
+            v +
+            '" stroke="#126f63" stroke-width="' +
+            scale * 1.5 +
+            '"/>';
+          out +=
+            '<circle class="target" data-web="' +
+            num +
+            '" cx="' +
+            u +
+            '" cy="' +
+            v +
+            '" r="' +
+            scale * 14 +
+            '" stroke-width="' +
+            scale * 1.5 +
+            '" fill="' +
+            (on ? "#006f65" : "white") +
+            '"><title>Web ' +
+            num +
+            " · " +
+            info.id +
+            "</title></circle>";
+          out +=
+            '<text x="' +
+            u +
+            '" y="' +
+            v +
+            '" dominant-baseline="central" text-anchor="middle" font-size="' +
+            scale * 12 +
+            '" font-weight="bold" pointer-events="none" fill="' +
+            (on ? "white" : "#134b43") +
+            '">' +
+            num +
+            "</text>";
+        }
+      svg.innerHTML = out;
+      svg.setAttribute(
+        "aria-label",
+        $("heading").textContent +
+          " · " +
+          layer +
+          " plan at Z " +
+          (layer === "Upper" ? 1444 : 1356),
+      );
+    }
+    $("diagram").onclick = (e) => {
+      let n = e.target.dataset.web;
+      if (e.target.dataset.collar || e.target.dataset.leg) {
+        cut = "Sleeve";
+        overview = false;
+        render();
+        return;
+      }
+      if (n) {
+        web = n;
+        overview = false;
+        render();
+      }
+    };
+    $("toggle").onclick = () => {
+      context = !context;
+      render();
+    };
+    $("detail").onclick = () => {
+      cut = null;
+      overview = !overview;
+      render();
+    };
+    window.addEventListener("resize", render);
+    render();
+  </script>
+</html>

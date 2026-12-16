@@ -1,0 +1,133 @@
+{
+  "title": "Maryport · C2A Web 08 and C2B Web 03 · Cheek clearance",
+  "source": "9e528e5b",
+  "cad_sha256": "9e528e5b72dbdc5eb739c6a401fdc1db372072971d0d60ce934835b10246dbe6",
+  "commit": "1d5e5c12efc9376e290dd06d07bfe1256a75db65",
+  "status": "Design review",
+  "parts": {
+    "W": "01A-05",
+    "X": "02A-03"
+  },
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "current",
+    "proposed"
+  ],
+  "profiles_sha256": "1678915a2206fe9ca587eb3a876f2c1856e5cdfea0d9fbbbb2dc16b8a43406d6",
+  "minimum_mm": 40,
+  "target_mm": 50,
+  "webs": [
+    {
+      "cheek": "05D-05",
+      "cheek_end": [
+        649.247009,
+        634.623312,
+        646.623312
+      ],
+      "current": [
+        622.500038,
+        667.5
+      ],
+      "gaps": [
+        14.876688,
+        50
+      ],
+      "id": "01A-05",
+      "layers": {
+        "Lower": {
+          "outside_stock_mm2": 131.8835,
+          "rear_socket_mm2": 155.4656,
+          "rear_station": 56,
+          "setbacks": [
+            2,
+            2
+          ],
+          "tip": [
+            601.027027,
+            702.623312
+          ]
+        },
+        "Upper": {
+          "outside_stock_mm2": 155.4656,
+          "rear_socket_mm2": 155.4656,
+          "rear_station": 40,
+          "setbacks": [
+            2,
+            2
+          ],
+          "tip": [
+            601.027027,
+            702.623312
+          ]
+        }
+      },
+      "proposed": [
+        601.027027,
+        702.623312
+      ],
+      "shift": 35.123312,
+      "trim": 21.473011,
+      "web": "C2A08"
+    },
+    {
+      "cheek": "06D-01",
+      "cheek_end": [
+        649.247009,
+        622.623312,
+        634.623312
+      ],
+      "current": [
+        667.5,
+        608.944398
+      ],
+      "gaps": [
+        18.364326,
+        50
+      ],
+      "id": "02A-03",
+      "layers": {
+        "Lower": {
+          "outside_stock_mm2": 155.4656,
+          "rear_socket_mm2": 155.4656,
+          "rear_station": 76,
+          "setbacks": [
+            2,
+            2
+          ],
+          "tip": [
+            689.698683,
+            586.386837
+          ]
+        },
+        "Upper": {
+          "outside_stock_mm2": 155.4656,
+          "rear_socket_mm2": 155.4656,
+          "rear_station": 54,
+          "setbacks": [
+            2,
+            2
+          ],
+          "tip": [
+            689.698683,
+            586.386837
+          ]
+        }
+      },
+      "proposed": [
+        689.698683,
+        586.386837
+      ],
+      "shift": 22.198683,
+      "trim": 22.557561,
+      "web": "C2B03"
+    }
+  ],
+  "projection": "Plan from above. Web and cheek stock envelopes. Positive X right, positive Y up.",
+  "scope": "Position study only. No revised shoulders, joint details, risers or fabrication geometry.",
+  "decision": "Clearance rule agreed. Positions for review.",
+  "manufacturing": "BLOCKED",
+  "svg_sha256": "256a5540e6860a063072af48e84cdd57456df3e39496b78e27c25ff3b44006cc",
+  "png_sha256": "51d0ccef13d641fa8569cd3121b91822e7749597a864dd2e66106471ddb98453"
+}

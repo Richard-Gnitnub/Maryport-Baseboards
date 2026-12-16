@@ -1,4 +1,148 @@
-# Project state · 15 December 2026
+# Project state · 16 December 2026
+
+## Curved perimeter coverage and square collar shoulders
+
+[Current complete assembly](sources/Perimeters/Curves_Assembly.FCStd) · [Coverage and replay](docs/PERIMETER_COVERAGE.md) · [Approved shoulder](docs/perimeter-coverage/Collar-chamfer.svg)
+
+The owner approved the relieved shoulders at C1A collar 02 and C2A collar 04 after reviewing the southeast sweep at `782b1381a7c7c72748de1890a9777ebdd10302d7`. The other 370 shape records are unchanged. This entry supersedes the earlier shoulder study status. The historic drawings, viewers, CAD revisions and machining evidence remain tied to their respective models.
+
+The required workflow applies current joint, seat, clearance, western, square-end and C3 inspections to new frame assemblies. The local review and PR carry exact-commit evidence. Revised CAM, workholding and physical trials remain outstanding. Manufacturing is BLOCKED.
+
+## Integrated design · C3A and C3B southeast sweep
+
+[Current assembly](sources/Southeast/Curves_Assembly.FCStd) · [Approved plan](docs/southeast/C3-southeast.svg) · [Engineering record](docs/SOUTHEAST.md)
+
+The owner approved both layers of the C3 return drawn against `9d3b80f77d1b53b45d9134e7c208be6ad5261260`. Four former rims and four web ends changed. The approved square ends, all seats, track and western perimeter remain in place. The required workflow now checks the C3 sweep alongside the global end inspection. Previous entries describe their respective revisions.
+
+See the local delivery for exact-commit results. Remote CI and owner review remain outstanding. Manufacturing is BLOCKED.
+
+## Integrated design · Approved S1 and C3 square ends
+
+[Design record and replay](docs/APPROVED_ENDS.md) · [Current assembly](sources/ApprovedEnds/Curves_Assembly.FCStd)
+
+The owner approved the amended assembly at `19cac6aec98c72f3372f5f36c6cfbca354b6223a`. This entry supersedes the preview status below. The integrated model preserves all 372 shapes and the saved all-visible view. The global square-end check applies to successor assemblies. The southeast rim at C3A and C3B remains unchanged pending a separate plan review.
+
+See the local delivery for exact-commit checks. The owner-reviewed pull request and remote checks remain outstanding. Manufacturing is BLOCKED. Earlier entries describe their own revisions.
+
+## Square-end rule · S1 and C3 assembly preview
+
+[Rule, review notes and replay](docs/SQUARE_ENDS.md) · [Full preview](sources/SquareEnds/Curves_Assembly.FCStd) · [S1](docs/square-ends/S1.svg) · [C3](docs/square-ends/C3.svg) · [West](docs/square-ends/Western.svg)
+
+The global rule covers mating cheeks and seam panels. The item 6 assembly at `5d41f3b85f705ec4ab190e27f279cd74cc51d9ef` remains the design of record. The preview corrects the two S1 bevels and notch shoulders and the upper and lower rear C3 tongues and their matching seats. These geometry changes await owner review. Earlier dated entries describe their own revisions.
+
+The previous design fails the new geometric rule. Local FreeCAD inspections of the preview cover all 22 panels, 132 end sections and 224 shoulders. The input job now runs the geometric inspection for successor assemblies. Confirm remote execution on the owner-reviewed PR. The delivery records the exact local commit, checks and remaining risks. The 4.25 mm minimum S1 return needs machining review. Revised CAM and physical testing are NOT RUN. Manufacturing is BLOCKED.
+
+## Western perimeter · item 6 integrated
+
+[All-visible FreeCAD assembly](sources/Western/Curves_Assembly.FCStd) · [Geometry, interface checks and replay](docs/WESTERN.md)
+
+The owner approved the western sweep from the item 6 review of `5ba21f3c7e3a448ee62e871d54b8b771371966de`. Both layers now follow the 5,280 mm centre arc and smooth returns across all five western modules. Thirteen web bodies extend to a 2 mm setback. All fixing and finger positions, square cheeks, collars, track and 204 parallel gaps remain fixed. Only ten formers and thirteen webs change. Earlier entries describe their respective revisions.
+
+Local native checks and a second build passed. The delivery records the exact commit and unit checks. The new archive tests are registered. Native western checks require separate replay and have no dedicated remote gate. Review the 5.01 mm S1 returns and fascia support at C1 and C2 before fabrication. The collar chamfer remains a separate study. Revised CAM, remote CI and physical validation are NOT RUN. Manufacturing is BLOCKED.
+
+## Square cheek ends · item 5 integrated
+
+[All-visible FreeCAD assembly](sources/SquareCheeks/Curves_Assembly.FCStd) · [Design record and replay](docs/SQUARE_CHEEKS.md) · [Approved plan comparisons](docs/square-cheeks/plans/Plans.html)
+
+The owner approved the item 5 plans at `799a138428b9e21d4a640f8f593f4f1275690e57`. The assembly now has square upper and lower tongue ends on all six mating cheeks and matching former shoulders. The prior assembly and comparison sheets remain unchanged. The outside edge, leg collars, centres of the cheeks, C3 rear tabs and S1 seam bevels retain their previous geometry.
+
+The square collar shoulder chamfer and item 6 western perimeter are separate studies awaiting review. No change to the web setback or cheek clearances is approved by those drawings. CAM, hardware and physical validation remain open. Manufacturing is blocked.
+
+## Earlier item 5 comparison
+
+[Module plans](docs/square-cheeks/plans/README.md) · [Offline viewer](docs/square-cheeks/plans/Plans.html) · [All-visible item 4 assembly](docs/square-cheeks/plans/FreeCAD/Maryport-All-visible.FCStd)
+
+The review now covers C1, C2 and C3. Six isolated FreeCAD sections show the proposed upper and lower joints in plan. For future review copies, save an explicit camera and enable every relevant parent group and shape. Reopen and recompute each copy before delivery. Keep section views separate from the approved assembly.
+
+[Current and proposed ends](docs/square-cheeks/C2A-square-cheeks.svg) · [Twelve ends and limits](docs/square-cheeks/README.md)
+
+The C2 pair illustrates a common square stop on each layer. The existing 76 mm centre faces remain square. The proposed upper and lower tongue ends sit 38 and 67 mm back, with the matching formers extended. The twelve proposed ends have passed local paired checks. C3 rear tabs and the S1 seam bevels remain separate findings. These comparison files predate integration.
+
+The item 4 revision at `d74fcbd5d0f992c4bd0bf9e74d8423a0de44bc9b` passed 374 tests, all eight native stages, 60 joint views, 16 collar views and the viewer link check. The delivery keeps those reports separate from the drawing checks. Revised CAM, manufacturing approval and hardware verification remain outstanding.
+
+## Square collars · item 4 integrated
+
+[Latest assembly](sources/SquareCollar/Curves_Assembly.FCStd) · [Offline viewer](sources/SquareCollar/Curves.html) · [Design and verification](docs/SQUARE_COLLARS.md)
+
+The owner approved the two square sleeves, leg relocation and separate collar margins at `3c43df9`. The new assembly uses 2 mm to the cheek and 2.25 mm to Web 02. The parallel-web rule stays at 40 mm minimum with a 50 mm target. The earlier L proposal for these two sites is superseded. Other supported corners retain their L collars.
+
+Before editing, all 365 tests, seven native stages and 60 browser views passed at the review commit. The new native replay and viewer checks cover both leg stations. Fresh evidence accompanies the exact delivery commit. Manufacturing is blocked. Hardware, physical validation and revised CAM remain outstanding.
+
+## Approved drawing record · item 4
+
+[Compare the two collars](docs/square-collar/01-Collar-types.svg) · [Exploded square collar](docs/square-collar/02-Square-collar-exploded.svg) · [Interfaces and evidence](docs/square-collar/README.md)
+
+Keep the L collar at supported corners such as C1-03. A four-sided sleeve at C1-02 and C2-04 would replace the curved supports and packers. The proposed flange clears the cheek by 2 mm and Web 02 by 2.25 mm. The approved parallel web rule remains unchanged. The trial requires moving both legs and replacing both open lower notches. The owner subsequently approved these dimensions and integration.
+
+The two sheets use the unchanged item 3a assembly at `24f8616`. The probes screen both corners. Three tests check drawing geometry, missing features and damaged variants. The local evidence bundle identifies the exact drawing commit and tool versions. This review revision predates the CAD and viewer changes. Physical validation and remote CI remain outstanding. Manufacturing remains blocked.
+
+## Earlier flanged L collar · superseded concept
+
+The [exploded proposal](docs/collar-review/C1A-collar.svg) shows a 4 mm integral flange at C1-02, mirrored at C2-04. [Interface measurements and options](docs/collar-review/README.md) use the retained Web 07 geometry and require identical local measurements on the item 3a assembly. Both supports and packers remain in CAD. Screw specification, material, tolerances, assembly access and strength need review before integration.
+
+Item 3a at `24f86166169e90814558cefb0cfa879839ed8d20` passed all 359 tests, the seven-part FreeCAD replay and 60 browser views. The unchanged C2B corner gap remains outside the parallel rule. Three additional tests cover the collar drawing and reject missing or altered detail. Evidence is delivered with each local revision. No revised collar CAD, CAM, physical validation, remote CI or manufacturing release.
+
+## Parallel webs · item 3a integrated
+
+[Assembly and checks](docs/PARALLEL_WEBS.md) · [Viewer](sources/ParallelWeb/Curves.html) · [FreeCAD](sources/ParallelWeb/Curves_Assembly.FCStd)
+
+The owner approved the C2A Web 08 move and global 40 mm minimum with 50 mm target for parallel spans only. Web 08 now clears its cheek by 50 mm. C2B Web 03 stays fixed. Of 204 parallel gaps, only the retained 43.731477 mm C1B Web 09 gap lies between minimum and target. Both fixed risers retain full bearing. The assembly preserves 370 shape records byte for byte.
+
+Before editing, all 325 review cases and the Web 07 assembly replay passed. The feature branch also retains main's PR #14 regression tests and workflow at `42b847e1097fe21aecad6715e25482814fe0a169`. All 347 combined cases passed before adding the parallel-web checks. Exact-commit results accompany the delivery. Revised CAM, remote CI and physical validation are NOT RUN locally. Manufacturing remains BLOCKED.
+
+## C2A Web 08 · approved position study
+
+The owner specified 40 mm minimum and 50 mm target for parallel webs only. The [revised plans](docs/c2-parallel/C2A-Web08-parallel.svg) supersede the two-move trial below. Only C2A Web 08 moves, up 35.12 mm to give 50 mm clear. The proposed web shortens 21.47 mm for a 2 mm tip setback. C2B Web 03 stays in place with an 18.36 mm corner gap. Both C2A shoulders need adaptation at integration.
+
+The pre-edit suite passed 322 cases. Three new tests cover the [position study](docs/c2-parallel/README.md), loss and geometric drift. Exact-commit results accompany the drawing. CAD, viewer and CAM remain unchanged. Revised assembly fit, simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+
+## C2 web clearance · superseded two-move trial
+
+The owner agreed 40 mm minimum and 50 mm target clearance from mating cheeks. The [matched plan views](docs/c2-clearance/C2-web-clearance.svg) compare C2A Web 08 and C2B Web 03 at Web 07 commit `1d5e5c12efc9376e290dd06d07bfe1256a75db65` with [two proposed moves](docs/c2-clearance/README.md). Each proposed tip is 2.00 mm inside both former curves. All four rear sockets require wider lands at the existing pitches. Current webs remain at their original positions pending review.
+
+The pre-edit suite passed 319 cases. Three new tests check the drawing and reject loss or displacement. Exact-commit evidence accompanies the review. No CAD, viewer or CAM changes. Revised assembly fit, manufacturing simulation and physical validation are NOT RUN. Manufacturing remains BLOCKED.
+
+## Web 07 · items 1–3 integrated for design review
+
+[Design and joint register](docs/WEB07_INTEGRATION.md) · [Native assembly](sources/Web07/Curves_Assembly.FCStd) · [Review viewer](sources/Web07/Curves.html)
+
+The owner approved the rear-only C3B Web 02 detail for both former layers and integration of the common Web 07 and crossing rules. The new candidate has 14 paired ends and one rear-only end on each layer. The 35 mm shift includes both half-laps, the rear mortise and fixing, wiring and support under unmoved risers 09 and 11. The separate review file retains the previous design for regression.
+
+The retained 301 cases and native parent passed before editing. See the exact-commit Web07/Verified.json and unit evidence with the delivery for the revised checks. The pre-integration status entries below describe earlier revisions. The updated CAD needs new manufacturing inputs. Revised CAM, remote CI and physical validation are NOT RUN locally. Manufacturing remains BLOCKED. Collar redesign, square cheek ends and smoothing the west edge remain separate decisions.
+
+## C3B Web 02 · single rear finger
+
+The owner selected the second finger in the lateral comparison. The [revised plan](docs/c3b-single/README.md) retains the upper finger at 46 mm and screw at 28 mm. Omit the front finger and its socket. A corresponding lower finger at 56 mm with screw at 33 mm is an assumption for review. This C3B exception leaves the global standard unchanged.
+
+The 35 mm lateral shift remains a drawing trial. All earlier interfaces and the fixed-end conflict remain open. Collar work is deferred. All 298 pre-edit cases passed. Three additional tests cover this revision. Exact-commit results accompany the drawing. No CAD or CAM changes. Revised assembly fit, full replay, remote CI and physical checks are NOT RUN. Manufacturing is BLOCKED.
+
+## C3B Web 02 · lateral move under review
+
+The owner clarified the whole web moves right in the joint viewer. The [lateral comparison](docs/c3b-lateral/README.md) supersedes the earlier tip options. The 35 mm offset is illustrative. Keeping the native curved edge and 2 mm minimum setback at X 2285 requires another 65.190126 mm of length. Both former layers use the Web 07 finger and fixing pattern. The upper shoulder widens. The current fixed-end check would reject this relocation. No protected reference or check changed.
+
+The rear mortise, two half-laps, lower tab and rebate, riser bearing and wiring need assembly review. The owner deferred collar work. CAD and CAM are unchanged. The prior 295 cases passed before editing. Three new cases check the drawing. See the local exact-commit evidence for results. Remote enforcement of new cases awaits integration. Full revised assembly replay, CAM simulation and physical validation are NOT RUN. Manufacturing is BLOCKED.
+
+## Crossing rule approved · C3B Web 02 options open
+
+The owner approved [C1B R2](docs/c1b-return/02-C1B-03-09-R2-exploded.svg) at `4ccf68aa148f34dbdb384b6942df100f06588ca3`. The [global crossing rule](docs/crossings/README.md) retains material through the shoulder to the existing return on both layers. The register covers 15 curved ends, including current singles. Fourteen have crossings. C3A 05 ends at a cheek. Individual pitches and exceptions still need review.
+
+The [C3B Web 02 comparison](docs/c3b-options/README.md) places two tips side by side on the same proposed paired joint. Keeping the tip retains a minimum 2.000 mm gap. Trimming 2 mm axially leaves 3.083717 mm and fails the fixed-end and setback checks. The owner has not selected an option. Keep both checks in force.
+
+The 289 pre-edit cases passed. Six new cases cover the rule and comparison. Replay the saved and recomputed crossing inventory and the Web 07 source sections with the verified runtime. See the exact-commit reports for local results. No native CAD, CAM, protected reference or existing test changed. The new checks are local until owner-reviewed integration. Revised assembly fit, full CAM replay and physical validation are NOT RUN. Manufacturing is BLOCKED.
+
+## Approved curved web standard and C1B drawing R2
+
+The owner approved [C1A Web 07](docs/web07/01-C1A-07-exploded.svg) at `f401d39c75ae566380370b84e336d5506bd5e9f8` as the global standard for curved web ends, including singles. The [decision record](docs/c1b-return/decision.json) preserves this scope. Apply it when the affected designs are integrated. Individual variations still require review.
+
+The owner requested one drawing revision on [C1B, upper former A](docs/c1b-return/02-C1B-03-09-R2-exploded.svg). Continue the Web 09 shoulder at 94 mm to the retained edge at transverse offset −25.73048 mm, with an R4 inside corner. This fills the recess and preserves the 0.15 mm model gap at Web 09. Both plan windows extend to show the return. The lower former, webs, fixing positions, existing drawings, native CAD and CAM are unchanged. C3B remains open. No geometry integration, machining release or physical validation follows from this review.
+
+Reproduce from the unchanged Web 07 native sections using the [reference replay](docs/web07/README.md#reproduction). Run `node docs/c1b-return/draw.cjs NEW_DIRECTORY` for this sheet. Use the unchanged drawing standard for rendering and verification. The pre-edit 283 tests passed. Six additional acceptance cases cover the approved standard and the revised return. See exact-commit evidence for test results. Physical validation is NOT RUN and manufacturing remains BLOCKED.
+
+## Web 07 drawing review · items 1–3
+
+The owner selected C1A Web 07 as the curved end standard and requested SVG review before integration. The [three review drawings](docs/web07/README.md) use the unchanged PR #13 head `e25b1e6ced734951a0a252bf26ff586f3662d58d`. The branch adds drawings, their provenance and nine tests. The 274 pre-existing cases passed before work. The expanded development suite passed 283 cases. Compare the exact checkout and its fresh test records before reliance.
+
+C1B 03 proposes a shorter 26 mm upper pitch to retain riser 10. C1B 09 and C3B 02 need replacement stock. A proposed 2 mm C3B axial trim fails the retained digital setback check at 3.083717 mm. The original tip remains an option. Six other single ends still need individual solutions. Integration awaits drawing review. No CAD, CAM, viewer, accepted test, reference or tolerance changed. Full replay of a revised layout and physical tests are NOT RUN. Manufacturing remains BLOCKED.
 
 ## Parallel digital checks
 

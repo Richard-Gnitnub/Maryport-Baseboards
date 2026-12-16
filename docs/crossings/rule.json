@@ -1,0 +1,27 @@
+{
+  "drawing_sha256": "a9344cd0d110cc26660f5bce64a7965b8ce457d0eb5d5893d8ebf49dd9bc7db2",
+  "layers": ["A", "B"],
+  "shoulder": "retain stock to existing return",
+  "additional_recesses": [],
+  "preserve": ["web axes", "half-laps", "first fingers", "existing sockets", "existing fixings", "riser bearing", "wiring", "required openings"],
+  "pitch": "review locally",
+  "fit": "NOT RUN",
+  "manufacturing": "BLOCKED",
+  "ends": [
+    {"end":"C1A06", "part":"04B-03", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C1A02","B",58.324,70.324],   "case":"W02"},
+    {"end":"C1A07", "part":"05D-09", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C1A02","B",92.900,104.900],  "case":"standard"},
+    {"end":"C1A08", "part":"03D-06", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C1A02","B",87.026,99.026],   "case":"review"},
+    {"end":"C1B03", "part":"01C-04", "axis":"+Y", "first_mm":29.5, "width_mm":12, "nearest":["C1B09","A",7.440,19.440],    "case":"R2"},
+    {"end":"C1B09", "part":"03D-01", "axis":"-X", "first_mm":42,   "width_mm":12, "nearest":["C1B03","B",18.566,30.566],   "case":"R2"},
+    {"end":"C2A08", "part":"01A-05", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C2A02","B",171.500,183.500], "case":"review"},
+    {"end":"C2A09", "part":"03D-07", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C2A02","B",86.239,98.239],   "case":"review"},
+    {"end":"C2A10", "part":"04D-07", "axis":"-X", "first_mm":10,   "width_mm":12, "nearest":["C2A02","B",58.313,70.313],   "case":"W02"},
+    {"end":"C2B03", "part":"02A-03", "axis":"-Y", "first_mm":11,   "width_mm":12, "nearest":["C2B07","A",157.944,169.944], "case":"review"},
+    {"end":"C2B04", "part":"01C-03", "axis":"-Y", "first_mm":30,   "width_mm":12, "nearest":["C2B07","A",8.290,20.290],    "case":"paired"},
+    {"end":"C2B07", "part":"08D-02", "axis":"-X", "first_mm":19.5, "width_mm":10, "nearest":["C2B04","B",29.996,41.996],   "case":"paired"},
+    {"end":"C3A01", "part":"02C-10", "axis":"-Y", "first_mm":10,   "width_mm":12, "nearest":["C3A04","A",191.869,203.869], "case":"review"},
+    {"end":"C3A05", "part":"05B-04", "axis":"+X", "first_mm":12,   "width_mm":12, "nearest":null,                        "case":"cheek"},
+    {"end":"C3B02", "part":"02A-02", "axis":"-Y", "first_mm":12,   "width_mm":12, "nearest":["C3B05","A",113.771,125.771], "case":"setback"},
+    {"end":"C3B06", "part":"02C-09", "axis":"+X", "first_mm":10,   "width_mm":12, "nearest":["C3B03","B",191.870,203.870], "case":"review"}
+  ]
+}

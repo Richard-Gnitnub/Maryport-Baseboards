@@ -1,0 +1,22 @@
+{
+  "target":"Two 12 mm square fingers and a centred screw in each former, with rounded shoulders and the existing first finger as datum. Review every departure from C1A07.",
+  "layers":["A","B"],
+  "state":"DRAWING REVIEW ONLY",
+  "ends":[
+    ["C1A06","04B-03","single","W02 lower lap and riser 15. Review shorter upper pitch and redesign the lower end."],
+    ["C1A07","05D-09","pair","01"],
+    ["C1A08","03D-06","pair","Existing 46 / 46 mm. Review upper pitch against the reference."],
+    ["C1B03","01C-04","single","02"],
+    ["C1B09","03D-01","single","02"],
+    ["C2A08","01A-05","single","Missing finger stock. Check replacement blank and riser 21."],
+    ["C2A09","03D-07","pair","Existing 26 / 46 mm. Preserve riser 25 and diamond setup."],
+    ["C2A10","04D-07","single","W02 lower lap and riser 23. Review shorter upper pitch and redesign the lower end."],
+    ["C2B03","02A-03","pair","Existing 43 / 65 mm. Preserve riser 17 and lower stock."],
+    ["C2B04","01C-03","single","Crossing with 07 and bearing under riser 22. Resolve both together."],
+    ["C2B07","08D-02","single","Existing narrow finger, missing stock and lower lap. Resolve with 04."],
+    ["C3A01","02C-10","pair","Existing 46 / 46 mm. Review upper pitch against the reference."],
+    ["C3A05","05B-04","single","60.30 mm available. Resolve opposite cheek and socket together."],
+    ["C3B02","02A-02","single","03"],
+    ["C3B06","02C-09","pair","Existing 46 / 46 mm. Retain the diamond and check the upper pitch."]
+  ]
+}

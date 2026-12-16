@@ -26,3 +26,34 @@ docs/s1/flush/*.png -text
 
 # Whole-layout curved perimeter review.
 sources/Curves/*.FCStd -text
+
+sources/Web07/*.FCStd -text
+
+sources/SquareCollar/*.FCStd -text
+sources/SquareCollar/Curves.html -text
+
+# Preserve the delivered review bytes across checkouts.
+docs/square-cheeks/plans/FreeCAD/*.FCStd -text
+docs/square-cheeks/plans/Drawings/*.png -text
+docs/square-cheeks/plans/Drawings/*.svg -text
+docs/square-cheeks/plans/Plans.html -text
+
+sources/SquareCheeks/*.FCStd -text
+
+sources/Western/*.FCStd -text
+docs/western/curve.json -text
+
+sources/SquareEnds/*.FCStd -text
+docs/square-ends/*.svg -text
+docs/square-ends/*.png -text
+docs/square-ends/history.json -text
+
+sources/ApprovedEnds/*.FCStd -text
+
+sources/Southeast/*.FCStd -text
+docs/southeast/*.svg -text
+docs/southeast/c3_curve.json -text
+
+sources/Perimeters/*.FCStd -text
+docs/perimeter-coverage/*.svg -text
+docs/perimeter-coverage/*.json -text

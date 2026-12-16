@@ -915,5 +915,764 @@
       "missing": "test_parallel_curves.FormerGroups.test_missing",
       "corrupt": "test_parallel_curves.FormerGroups.test_corrupt"
     }
+  },
+  {
+    "id": "WEB07-DRAWING-DIMENSIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Check the drawn fingers, positions of both pilots, section geometry, half-laps, stock deficits and C3B setback warning against the retained sections and the separately specified drawing options. No geometry approval.",
+    "paths": [
+      "docs/web07/study.json",
+      "docs/web07/sections.json",
+      "docs/web07/extract.py",
+      "docs/web07/geometry.cjs"
+    ],
+    "tests": {
+      "present": "test_web07_review.Dimensions.test_present",
+      "missing": "test_web07_review.Dimensions.test_missing",
+      "corrupt": "test_web07_review.Dimensions.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-DRAWING-RETENTION",
+    "requirement": "MP-REL-001",
+    "description": "Retain three independent drawings, proofs, generators and registers. Reject coordinated substitutions, mismatched parent, changed records, and missing sheets.",
+    "paths": [
+      "docs/web07/draw.cjs",
+      "docs/web07/01-C1A-07-exploded.json",
+      "docs/web07/01-C1A-07-exploded.png",
+      "docs/web07/01-C1A-07-exploded.svg",
+      "docs/web07/02-C1B-03-09-exploded.json",
+      "docs/web07/02-C1B-03-09-exploded.png",
+      "docs/web07/02-C1B-03-09-exploded.svg",
+      "docs/web07/03-C3B-02-exploded.json",
+      "docs/web07/03-C3B-02-exploded.png",
+      "docs/web07/03-C3B-02-exploded.svg"
+    ],
+    "tests": {
+      "present": "test_web07_review.DrawingRetention.test_present",
+      "missing": "test_web07_review.DrawingRetention.test_missing",
+      "corrupt": "test_web07_review.DrawingRetention.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-END-INVENTORY",
+    "requirement": "MP-GEO-001",
+    "description": "Keep a complete review list of all 15 curved contacts in both layers, preserving their original part and joint identities independently of the proposed changes.",
+    "paths": [
+      "docs/web07/scope.json"
+    ],
+    "tests": {
+      "present": "test_web07_review.EndInventory.test_present",
+      "missing": "test_web07_review.EndInventory.test_missing",
+      "corrupt": "test_web07_review.EndInventory.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-GLOBAL-STANDARD",
+    "requirement": "MP-GEO-002",
+    "description": "Record C1A Web 07 as the global curved-end standard. Preserve the selected drawing, upper and lower pitches and manufacturing hold.",
+    "paths": [
+      "docs/c1b-return/decision.json"
+    ],
+    "tests": {
+      "present": "test_c1b_return.ApprovedStandard.test_present",
+      "missing": "test_c1b_return.ApprovedStandard.test_missing",
+      "corrupt": "test_c1b_return.ApprovedStandard.test_corrupt"
+    }
+  },
+  {
+    "id": "C1B-RETURN-A-R2",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the material beside callout A in the C1B drawing. Continue the 94 mm shoulder to the existing edge with an R4 inside corner. Preserve both webs, lower former, slots and screw axes.",
+    "paths": [
+      "docs/c1b-return/draw.cjs",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.json",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.png",
+      "docs/c1b-return/02-C1B-03-09-R2-exploded.svg"
+    ],
+    "tests": {
+      "present": "test_c1b_return.UpperReturn.test_present",
+      "missing": "test_c1b_return.UpperReturn.test_missing",
+      "corrupt": "test_c1b_return.UpperReturn.test_corrupt"
+    }
+  },
+  {
+    "id": "CROSSING-RETURN-R2",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the approved C1B R2 continuous shoulder to both layers at curved web crossings. Preserve the existing first fingers, laps and required clearances. Reject missing ends or extra recesses.",
+    "paths": [
+      "docs/crossings/README.md",
+      "docs/crossings/rule.json",
+      "docs/crossings/verify.py"
+    ],
+    "tests": {
+      "present": "test_crossing_rule.CrossingRule.test_present",
+      "missing": "test_crossing_rule.CrossingRule.test_missing",
+      "corrupt": "test_crossing_rule.CrossingRule.test_corrupt"
+    }
+  },
+  {
+    "id": "C3B-WEB02-TIP-OPTIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Show C3B Web 02 with the original tip and a 2 mm axial trim side by side. Preserve both paired joints and fixing axes. Record the shortest gap on both formers and the failed trim checks.",
+    "paths": [
+      "docs/c3b-options/C3B-02-options.json",
+      "docs/c3b-options/C3B-02-options.png",
+      "docs/c3b-options/C3B-02-options.svg",
+      "docs/c3b-options/README.md",
+      "docs/c3b-options/draw.cjs"
+    ],
+    "tests": {
+      "present": "test_c3b_options.TipOptions.test_present",
+      "missing": "test_c3b_options.TipOptions.test_missing",
+      "corrupt": "test_c3b_options.TipOptions.test_corrupt"
+    }
+  },
+  {
+    "id": "C3B-WEB02-LATERAL",
+    "requirement": "MP-GEO-002",
+    "description": "Compare the native C3B Web 02 against a 35 mm rightward drawing trial with Web 07 pairs. Verify the whole axis moves, the glue edge stays fixed and the minimum gap remains 2 mm on both layers.",
+    "paths": [
+      "docs/c3b-lateral/C3B-02-lateral.json",
+      "docs/c3b-lateral/C3B-02-lateral.png",
+      "docs/c3b-lateral/C3B-02-lateral.svg",
+      "docs/c3b-lateral/README.md",
+      "docs/c3b-lateral/draw.cjs",
+      "docs/c3b-lateral/measure.py",
+      "docs/c3b-lateral/profiles.json"
+    ],
+    "tests": {
+      "present": "test_c3b_lateral.LateralMove.test_present",
+      "missing": "test_c3b_lateral.LateralMove.test_missing",
+      "corrupt": "test_c3b_lateral.LateralMove.test_corrupt"
+    }
+  },
+  {
+    "id": "C3B-WEB02-SINGLE-REAR",
+    "requirement": "MP-GEO-002",
+    "description": "Retain only the rear finger in the C3B Web 02 lateral drawing. Omit the front socket. Preserve the 46 mm upper finger centre, screw, widened shoulder and shifted web. Record the assumed 56 mm lower station separately.",
+    "paths": [
+      "docs/c3b-single/C3B-02-single.json",
+      "docs/c3b-single/C3B-02-single.png",
+      "docs/c3b-single/C3B-02-single.svg",
+      "docs/c3b-single/README.md",
+      "docs/c3b-single/draw.py"
+    ],
+    "tests": {
+      "present": "test_c3b_single.SingleFinger.test_present",
+      "missing": "test_c3b_single.SingleFinger.test_missing",
+      "corrupt": "test_c3b_single.SingleFinger.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-END-STATIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the Web 07 pattern at all 15 curved ends on both layers. Preserve retained contacts and use the controlled local pitches to clear laps, risers and the cheek. Require the original 1.95 to 2.05 mm setback.",
+    "paths": [
+      "scripts/web07/ends.py",
+      "scripts/web07/limits.py",
+      "scripts/web07/verify.py",
+      "docs/WEB07_INTEGRATION.md"
+    ],
+    "tests": {
+      "present": "test_web07_integration.EndStations.test_present",
+      "missing": "test_web07_integration.EndStations.test_missing",
+      "corrupt": "test_web07_integration.EndStations.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-CROSSINGS",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the approved upper shoulder and both half-laps. Check the paired crossings of C1B and C2B on both layers, including the lower pilot clear of the existing C2B07 lap.",
+    "paths": [
+      "scripts/web07/cross.py",
+      "scripts/web07/check_cross.py"
+    ],
+    "tests": {
+      "present": "test_web07_cross.CrossJoints.test_present",
+      "missing": "test_web07_cross.CrossJoints.test_missing",
+      "corrupt": "test_web07_cross.CrossJoints.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-REAR-ONLY",
+    "requirement": "MP-GEO-002",
+    "description": "Move C3B Web 02 35 mm right and keep only the 46 and 56 mm rear fingers. Check the two laps, wall mortise, wiring, risers, tab and both fixing stations.",
+    "paths": [
+      "scripts/web07/c3b.py"
+    ],
+    "tests": {
+      "present": "test_web07_c3b.C3BShift.test_present",
+      "missing": "test_web07_c3b.C3BShift.test_missing",
+      "corrupt": "test_web07_c3b.C3BShift.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Save the native review separately. Lock the parent and candidate identities. Reopen and compare every part with the independent parent or a clean rebuild and retain the assembly hierarchy.",
+    "paths": [
+      "scripts/web07/build.py",
+      "scripts/web07/appearance.py",
+      "sources/Web07/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_web07_integration.AssemblyProof.test_present",
+      "missing": "test_web07_integration.AssemblyProof.test_missing",
+      "corrupt": "test_web07_integration.AssemblyProof.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-REPLAY",
+    "requirement": "MP-GEO-002",
+    "description": "Require all six native reports on this commit and run. Include assembly access, wiring, support, door sweep, retained interfaces, defect rejection and interference checks before accepting fresh design evidence.",
+    "paths": [
+      "scripts/run_web07.py",
+      "scripts/web07/access.py",
+      "scripts/verify_regression_evidence.py",
+      "scripts/run_regression.sh"
+    ],
+    "tests": {
+      "present": "test_web07_integration.ReplayEvidence.test_present",
+      "missing": "test_web07_integration.ReplayEvidence.test_missing",
+      "corrupt": "test_web07_integration.ReplayEvidence.test_corrupt"
+    }
+  },
+  {
+    "id": "WEB07-VIEWER",
+    "requirement": "MP-GEO-002",
+    "description": "Regenerate the review page from saved native sections. Match all fifteen web IDs, fingers, fixings and the C3B exception on both layers. Reject stale parent profiles and the former nose slot.",
+    "paths": [
+      "sources/Web07/Curves.html",
+      "scripts/web07/viewer/browser.cjs",
+      "scripts/web07/viewer/build.py",
+      "scripts/web07/viewer/link.cjs",
+      "scripts/web07/viewer/native.py",
+      "scripts/web07/viewer/register.json",
+      "scripts/web07/viewer/retained.json",
+      "scripts/web07/viewer/review.html"
+    ],
+    "tests": {
+      "present": "test_web07_viewer.ViewerTests.test_present",
+      "missing": "test_web07_viewer.ViewerTests.test_missing",
+      "corrupt": "test_web07_viewer.ViewerTests.test_corrupt"
+    }
+  },
+  {
+    "id": "C2-WEB-CHEEK-POSITIONS",
+    "requirement": "MP-GEO-002",
+    "description": "Compare the current and proposed C2A Web 08 and C2B Web 03 positions in plan. Require the 40 mm cheek clearance boundary and 50 mm trial edge gaps, fixed cheek positions, both movements, unchanged 2 mm tip setbacks and a digest-verified Web 07 reference. Drawing only.",
+    "paths": [
+      "docs/c2-clearance/C2-web-clearance.json",
+      "docs/c2-clearance/C2-web-clearance.png",
+      "docs/c2-clearance/C2-web-clearance.svg",
+      "docs/c2-clearance/README.md",
+      "docs/c2-clearance/draw.cjs",
+      "docs/c2-clearance/measure.py",
+      "docs/c2-clearance/positions.json"
+    ],
+    "tests": {
+      "present": "test_c2_cheek_clearance.C2Positions.test_present",
+      "missing": "test_c2_cheek_clearance.C2Positions.test_missing",
+      "corrupt": "test_c2_cheek_clearance.C2Positions.test_corrupt"
+    }
+  },
+  {
+    "id": "C2-PARALLEL-WEB08",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the 40 mm minimum and 50 mm target to parallel webs only in the C2 drawing. Shift C2A Web 08 alone. Retain C2B Web 03 with its unchanged corner gap, both cheeks and the glue edge.",
+    "paths": [
+      "docs/c2-parallel/C2A-Web08-parallel.json",
+      "docs/c2-parallel/C2A-Web08-parallel.png",
+      "docs/c2-parallel/C2A-Web08-parallel.svg",
+      "docs/c2-parallel/README.md",
+      "docs/c2-parallel/draw.cjs"
+    ],
+    "tests": {
+      "present": "test_c2_parallel.ParallelClearance.test_present",
+      "missing": "test_c2_parallel.ParallelClearance.test_missing",
+      "corrupt": "test_c2_parallel.ParallelClearance.test_corrupt"
+    }
+  },
+  {
+    "id": "GLOBAL-PARALLEL-SPACING",
+    "requirement": "MP-GEO-002",
+    "description": "Enforce 40 mm minimum and target 50 mm only for overlapping parallel spans across all physical webs and mating faces. Preserve the C2B corner, check exact orientations, inventory and every projected gap.",
+    "paths": [
+      "scripts/parallel_web/spacing.py"
+    ],
+    "tests": {
+      "present": "test_parallel_spacing.ParallelSpacing.test_present",
+      "missing": "test_parallel_spacing.ParallelSpacing.test_missing",
+      "corrupt": "test_parallel_spacing.ParallelSpacing.test_corrupt"
+    }
+  },
+  {
+    "id": "C2A08-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Integrate C2A Web 08 at approved XY 601.027027, 702.623312. Keep both paired ends, relocate both laps, seat and tab reliefs, rear tongue and pilot. Retain wiring, riser bearing, the outer curve, all other web positions and the C2B corner.",
+    "paths": [
+      "sources/ParallelWeb/Curves_Assembly.FCStd",
+      "scripts/parallel_web/build.py",
+      "scripts/parallel_web/criteria.py",
+      "scripts/parallel_web/joint.py",
+      "scripts/parallel_web/verify.py"
+    ],
+    "tests": {
+      "present": "test_parallel_joint.Joint.test_present",
+      "missing": "test_parallel_joint.Joint.test_missing",
+      "corrupt": "test_parallel_joint.Joint.test_corrupt"
+    }
+  },
+  {
+    "id": "PARALLEL-WEB-EVIDENCE",
+    "requirement": "MP-REL-002",
+    "description": "Require exact unchanged geometry outside the six components and bind all native probes, bill of parts, replay, input hashes, regenerated viewer and independent negative controls to a single clean commit.",
+    "paths": [
+      "scripts/run_parallel_web.py",
+      "scripts/parallel_web/preserve.py",
+      "scripts/replay_stage.py",
+      "scripts/run_regression.sh",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_parallel_evidence_web.Evidence.test_present",
+      "missing": "test_parallel_evidence_web.Evidence.test_missing",
+      "corrupt": "test_parallel_evidence_web.Evidence.test_corrupt"
+    }
+  },
+  {
+    "id": "C2A08-VIEWER",
+    "requirement": "MP-GEO-002",
+    "description": "Check C2A upper and lower sections against native profiles and the approved 50 mm gap. Retain Web 03 in both views, the rear joint and the other curved joints.",
+    "paths": [
+      "sources/ParallelWeb/Curves.html",
+      "scripts/parallel_web/viewer/build.py",
+      "scripts/parallel_web/viewer/review.html",
+      "scripts/parallel_web/viewer/browser.cjs"
+    ],
+    "tests": {
+      "present": "test_parallel_viewer.ParallelViewer.test_present",
+      "missing": "test_parallel_viewer.ParallelViewer.test_missing",
+      "corrupt": "test_parallel_viewer.ParallelViewer.test_corrupt"
+    }
+  },
+  {
+    "id": "CURVED-COLLAR-REVIEW",
+    "requirement": "MP-GEO-003",
+    "description": "Verify the drawing only for C1A leg C1-02 and mirror C2A C2-04. Replace two curved supports in concept, keep direct leg contact, the cheek and all four leg fixings. Check the 4 mm trial flange, two screw axes, Web 02 gap and driver access before B. Compare the retained and revised assembly interfaces.",
+    "paths": [
+      "docs/collar-review/C1A-collar.json",
+      "docs/collar-review/C1A-collar.png",
+      "docs/collar-review/C1A-collar.svg",
+      "docs/collar-review/README.md",
+      "docs/collar-review/draw.cjs",
+      "docs/collar-review/measure.py",
+      "docs/collar-review/sections.json"
+    ],
+    "tests": {
+      "present": "test_collar_review.CollarReviewTests.test_present",
+      "missing": "test_collar_review.CollarReviewTests.test_missing",
+      "corrupt": "test_collar_review.CollarReviewTests.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-REVIEW",
+    "requirement": "MP-GEO-003",
+    "description": "Check the existing C1-03 L profile and proposed four-sided sleeve at C1-02 and C2-04. Verify trial flange clearances of 2 mm to the cheek and 2.25 mm to Web 02, the leg position, complete mounting pattern, direct upper bearing and closed lower opening on the review drawings. Keep native CAD and the parallel web rule unchanged.",
+    "paths": [
+      "docs/square-collar/01-Collar-types.json",
+      "docs/square-collar/01-Collar-types.png",
+      "docs/square-collar/01-Collar-types.svg",
+      "docs/square-collar/02-Square-collar-exploded.json",
+      "docs/square-collar/02-Square-collar-exploded.png",
+      "docs/square-collar/02-Square-collar-exploded.svg",
+      "docs/square-collar/README.md",
+      "docs/square-collar/draw.cjs",
+      "docs/square-collar/measure.py",
+      "docs/square-collar/measure_l.py",
+      "docs/square-collar/probes.json",
+      "docs/square-collar/projection.cjs",
+      "docs/square-collar/supported.json"
+    ],
+    "tests": {
+      "present": "test_square_collar.SquareCollars.test_present",
+      "missing": "test_square_collar.SquareCollars.test_missing",
+      "corrupt": "test_square_collar.SquareCollars.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-ASSEMBLY",
+    "requirement": "MP-GEO-003",
+    "description": "Integrate C1-02 and C2-04 only. Check both leg placements, the 2 and 2.25 mm flange gaps, four-sided sleeves, retained L collars, bore patterns and direct bearing. Retire only two supports and two packers.",
+    "paths": [
+      "docs/SQUARE_COLLARS.md",
+      "scripts/square_collar/access.py",
+      "scripts/square_collar/build.py",
+      "scripts/square_collar/criteria.py",
+      "scripts/square_collar/export.py",
+      "scripts/square_collar/gauges.py",
+      "scripts/square_collar/verify.py",
+      "sources/SquareCollar/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_square_integration.Integration.test_present",
+      "missing": "test_square_integration.Integration.test_missing",
+      "corrupt": "test_square_integration.Integration.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-REPLAY",
+    "requirement": "MP-GEO-002",
+    "description": "Check native regeneration, rim joins, closed lower openings, joint inventory, fixing access and evidence completeness against the exact candidate and retained parent. Preserve all prior checks.",
+    "paths": [
+      "scripts/replay_stage.py",
+      "scripts/run_regression.sh",
+      "scripts/run_square_collar.py",
+      "scripts/verify_regression_evidence.py"
+    ],
+    "tests": {
+      "present": "test_square_integration.Evidence.test_present",
+      "missing": "test_square_integration.Evidence.test_missing",
+      "corrupt": "test_square_integration.Evidence.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-COLLAR-VIEWER",
+    "requirement": "MP-GEO-003",
+    "description": "Compare both sleeve sections, flange and bolts, closed lower slots and all prior joint views against the recomputed integrated assembly.",
+    "paths": [
+      "scripts/square_collar/viewer/browser.cjs",
+      "scripts/square_collar/viewer/build.py",
+      "scripts/square_collar/viewer/native.py",
+      "scripts/square_collar/viewer/review.html",
+      "sources/SquareCollar/Curves.html"
+    ],
+    "tests": {
+      "present": "test_square_viewer.SquareViewer.test_present",
+      "missing": "test_square_viewer.SquareViewer.test_missing",
+      "corrupt": "test_square_viewer.SquareViewer.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-CHEEKS-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Check the C2 comparison and twelve proposed tongue ends, their measured angled profiles, square replacements and corresponding former setbacks. Preserve the item 4 assembly and release holds.",
+    "paths": [
+      "docs/square-cheeks/C2A-square-cheeks.json",
+      "docs/square-cheeks/C2A-square-cheeks.png",
+      "docs/square-cheeks/C2A-square-cheeks.svg",
+      "docs/square-cheeks/README.md",
+      "docs/square-cheeks/draw.cjs",
+      "docs/square-cheeks/measure.py",
+      "docs/square-cheeks/sections.json"
+    ],
+    "tests": {
+      "present": "test_square_cheeks.SquareCheeks.test_present",
+      "missing": "test_square_cheeks.SquareCheeks.test_missing",
+      "corrupt": "test_square_cheeks.SquareCheeks.test_corrupt"
+    }
+  },
+  {
+    "id": "VISIBLE-ASSEMBLY-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve every item 4 shape and placement. Enable all 372 shape providers and 33 parent groups with a saved FreeCAD camera. Reject hidden groups and altered BReps.",
+    "paths": [
+      "docs/square-cheeks/plans/FreeCAD/Maryport-All-visible.FCStd",
+      "docs/square-cheeks/plans/replay/checks/recompute.py",
+      "docs/square-cheeks/plans/replay/checks/review_check.py",
+      "docs/square-cheeks/plans/replay/tools/Design.FCMacro",
+      "docs/square-cheeks/plans/replay/tools/review.py"
+    ],
+    "tests": {
+      "present": "test_module_plans.VisibleAssembly.test_present",
+      "missing": "test_module_plans.VisibleAssembly.test_missing",
+      "corrupt": "test_module_plans.VisibleAssembly.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-CHEEK-PLANS",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve the original assembly and survey. Check both layers of C1, C2 and C3 for visible matching pairs in plan and all eight embedded drawing comparisons.",
+    "paths": [
+      "docs/square-cheeks/plans/Drawings/All-Lower.png",
+      "docs/square-cheeks/plans/Drawings/All-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/All-Upper.png",
+      "docs/square-cheeks/plans/Drawings/All-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C1-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C1-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C1-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C1-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C2-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C2-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C2-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C2-Upper.svg",
+      "docs/square-cheeks/plans/Drawings/C3-Lower.png",
+      "docs/square-cheeks/plans/Drawings/C3-Lower.svg",
+      "docs/square-cheeks/plans/Drawings/C3-Upper.png",
+      "docs/square-cheeks/plans/Drawings/C3-Upper.svg",
+      "docs/square-cheeks/plans/FreeCAD/C1-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C1-Upper.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C2-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C2-Upper.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C3-Lower.FCStd",
+      "docs/square-cheeks/plans/FreeCAD/C3-Upper.FCStd",
+      "docs/square-cheeks/plans/Plans.html",
+      "docs/square-cheeks/plans/replay/corners/check_corners.py",
+      "docs/square-cheeks/plans/replay/corners/make_plans.py",
+      "docs/square-cheeks/plans/replay/outline/plans.py",
+      "docs/square-cheeks/plans/replay/outline/test_plan_profiles.py",
+      "docs/square-cheeks/plans/replay/tools/check_drawings.py",
+      "docs/square-cheeks/plans/replay/tools/check_viewer.cjs",
+      "docs/square-cheeks/plans/replay/tools/gallery.py",
+      "docs/square-cheeks/plans/replay/tools/render.cjs",
+      "docs/square-cheeks/plans/replay/tools/sheets.py"
+    ],
+    "tests": {
+      "present": "test_module_plans.ModulePlans.test_present",
+      "missing": "test_module_plans.ModulePlans.test_missing",
+      "corrupt": "test_module_plans.ModulePlans.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-CHEEK-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Match six complete mating cheeks and twelve former shoulders to the approved item 5 sections. Preserve all 354 other shapes and the saved view. Reject a missing cheek or either side reverting to an angled end.",
+    "paths": [
+      "sources/SquareCheeks/Curves_Assembly.FCStd",
+      "scripts/square_cheeks/clearance.py",
+      "scripts/square_cheeks/integrate.py",
+      "scripts/square_cheeks/rebuild_check.py",
+      "scripts/square_cheeks/verify.py"
+    ],
+    "tests": {
+      "present": "test_square_cheek_assembly.SquareCheekAssembly.test_present",
+      "missing": "test_square_cheek_assembly.SquareCheekAssembly.test_missing",
+      "corrupt": "test_square_cheek_assembly.SquareCheekAssembly.test_corrupt"
+    }
+  },
+  {
+    "id": "WESTERN-PERIMETER",
+    "requirement": "MP-GEO-002",
+    "description": "Apply the approved 5,280 mm arc and two fifth-degree returns across all five western modules, both layers. Preserve the item 5 inventory, square cheek ends, bores, visibility and all unrelated shapes. Reject a lost former, curved edge drift and resized bores.",
+    "paths": [
+      "docs/western/curve.json",
+      "sources/Western/Curves_Assembly.FCStd",
+      "scripts/western/integrate.py",
+      "scripts/western/formers.py",
+      "scripts/western/check_edges.py",
+      "scripts/western/check_retained.py",
+      "scripts/western/check_integrals.py",
+      "scripts/western/clearance.py",
+      "scripts/western/reopen.py"
+    ],
+    "tests": {
+      "present": "test_western.WesternPerimeter.test_present",
+      "missing": "test_western.WesternPerimeter.test_missing",
+      "corrupt": "test_western.WesternPerimeter.test_corrupt"
+    }
+  },
+  {
+    "id": "WESTERN-WEB-ENDS",
+    "requirement": "MP-GEO-002",
+    "description": "Extend only the 13 western web bodies. Retain all existing finger, fixing and lap positions, the global parallel clearances and the 1.95–2.05 mm setback of each 12 × 76 mm end. Reject a missing web, short extension and shifted tip.",
+    "paths": [
+      "sources/Western/Curves_Assembly.FCStd",
+      "scripts/western/webs.py",
+      "scripts/western/check_parallel.py"
+    ],
+    "tests": {
+      "present": "test_western_webs.WesternWebs.test_present",
+      "missing": "test_western_webs.WesternWebs.test_missing",
+      "corrupt": "test_western_webs.WesternWebs.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-GLOBAL",
+    "requirement": "MP-GEO-002",
+    "description": "Both ends and all upper and lower crosscuts of every mating cheek and seam panel must be square to the panel axis. Test the full thickness within 0.00001 mm. Retain the S1 and C3 bevels as negative controls on the item 6 document.",
+    "paths": [
+      "sources/SquareEnds/Curves_Assembly.FCStd",
+      "scripts/square_ends/check_ends.py"
+    ],
+    "tests": {
+      "present": "test_square_ends.Crosscuts.test_present",
+      "missing": "test_square_ends.Crosscuts.test_missing",
+      "corrupt": "test_square_ends.Crosscuts.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-SEATS",
+    "requirement": "MP-GEO-002",
+    "description": "For the separate review candidate, match both S1 tips to their neighbours. Keep 26 mm pilot-centred seats, square C3 rear stops at 23 and 47 mm with the 0.012 mm former gap, and all unrelated geometry.",
+    "paths": [
+      "sources/SquareEnds/Curves_Assembly.FCStd",
+      "scripts/square_ends/amendment.py",
+      "scripts/square_ends/rear.py",
+      "scripts/square_ends/integrate.py",
+      "scripts/square_ends/check_stock.py",
+      "scripts/square_ends/verify.py",
+      "scripts/square_ends/clearance.py"
+    ],
+    "tests": {
+      "present": "test_square_ends.Seats.test_present",
+      "missing": "test_square_ends.Seats.test_missing",
+      "corrupt": "test_square_ends.Seats.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-REVIEW",
+    "requirement": "MP-GEO-002",
+    "description": "Show the measured original and proposed S1 and C3 profiles. Reject missing, mismatched and sloped proposed geometry in the review sheets.",
+    "paths": [
+      "docs/square-ends/C3.png",
+      "docs/square-ends/C3.svg",
+      "docs/square-ends/S1.png",
+      "docs/square-ends/S1.svg",
+      "docs/square-ends/Western.png",
+      "docs/square-ends/Western.svg",
+      "scripts/square_ends/plan.py",
+      "scripts/square_ends/draw.py",
+      "scripts/square_ends/west_plan.py",
+      "scripts/square_ends/c3_plan.py",
+      "scripts/square_ends/c3_draw.py",
+      "scripts/square_ends/verify_views.py",
+      "scripts/square_ends/render.cjs"
+    ],
+    "tests": {
+      "present": "test_square_ends.EndViews.test_present",
+      "missing": "test_square_ends.EndViews.test_missing",
+      "corrupt": "test_square_ends.EndViews.test_corrupt"
+    }
+  },
+  {
+    "id": "SQUARE-ENDS-SUCCESSORS",
+    "requirement": "MP-GEO-002",
+    "description": "Require the native square-end inspection on the review assembly and later assemblies. Protect the historical comparison set, include newly named assemblies and fail closed on missing or damaged coverage.",
+    "paths": [
+      "AGENTS.md",
+      "docs/SQUARE_ENDS.md",
+      "docs/square-ends/history.json",
+      "scripts/square_ends/gate.py",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_square_ends.FutureCoverage.test_present",
+      "missing": "test_square_ends.FutureCoverage.test_missing",
+      "corrupt": "test_square_ends.FutureCoverage.test_corrupt"
+    }
+  },
+  {
+    "id": "APPROVED-SQUARE-ENDS",
+    "requirement": "MP-GEO-002",
+    "description": "Carry the approved S1 and C3 corrections at 19cac6a into the full assembly. Preserve all reviewed parts, seats, placements and the saved view. Enforce the global 90 degree crosscut rule in panel axes at the existing numerical limit of 0.00001 mm.",
+    "paths": [
+      "sources/ApprovedEnds/Curves_Assembly.FCStd",
+      "scripts/approved_ends/promote.py",
+      "docs/APPROVED_ENDS.md"
+    ],
+    "tests": {
+      "present": "test_approved_ends.IntegratedEnds.test_present",
+      "missing": "test_approved_ends.IntegratedEnds.test_missing",
+      "corrupt": "test_approved_ends.IntegratedEnds.test_corrupt"
+    }
+  },
+  {
+    "id": "SOUTHEAST-RIM",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the owner-approved C3A and C3B sweep from 9d3b80f on both layers. Match the reviewed quintics, split arc and common seam, 180 mm central track offset, all four skins, square cheeks and unchanged assembly inventory.",
+    "paths": [
+      "docs/SOUTHEAST.md",
+      "docs/southeast/C3-southeast.svg",
+      "docs/southeast/c3_curve.json",
+      "sources/Southeast/Curves_Assembly.FCStd",
+      "scripts/southeast/geometry.py",
+      "scripts/southeast/integrate.py",
+      "scripts/southeast/check_rim.py",
+      "scripts/southeast/detail.FCMacro",
+      "scripts/southeast/detail.py"
+    ],
+    "tests": {
+      "present": "test_southeast.SoutheastPerimeter.test_present",
+      "missing": "test_southeast.SoutheastPerimeter.test_missing",
+      "corrupt": "test_southeast.SoutheastPerimeter.test_corrupt"
+    }
+  },
+  {
+    "id": "SOUTHEAST-WEBS",
+    "requirement": "MP-GEO-002",
+    "description": "Retain the full-width 2 mm setback on both layers at C3A Web 01 and 05 and C3B Web 02 and 06. Extend only the bodies. Preserve pilot holes, half-laps, fingers and seats, including the single rear fingers at X 2285 mm.",
+    "paths": [
+      "scripts/southeast/verify.py",
+      "scripts/southeast/clearance.py",
+      "sources/Southeast/Curves_Assembly.FCStd"
+    ],
+    "tests": {
+      "present": "test_southeast.SoutheastWebs.test_present",
+      "missing": "test_southeast.SoutheastWebs.test_missing",
+      "corrupt": "test_southeast.SoutheastWebs.test_corrupt"
+    }
+  },
+  {
+    "id": "SOUTHEAST-SUCCESSORS",
+    "requirement": "MP-GEO-002",
+    "description": "Require independent native C3 inspection on successor frame assemblies. Reject stale, incomplete and substituted evidence and require the original sloped and segmented regressions to fail their respective gates.",
+    "paths": [
+      "scripts/southeast/gate.py",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_southeast_gate.SoutheastCoverage.test_present",
+      "missing": "test_southeast_gate.SoutheastCoverage.test_missing",
+      "corrupt": "test_southeast_gate.SoutheastCoverage.test_corrupt"
+    }
+  },
+  {
+    "id": "PERIMETER-SHOULDERS",
+    "requirement": "MP-GEO-003",
+    "description": "On both square collars check the 2 mm by 2 mm external shoulder, 45 degree slope, four R4.8 scallops at the approved flange screw axes, driver clearances, pilots, sleeves, leg positions and retained open collars.",
+    "paths": [
+      "docs/perimeter-coverage/Collar-chamfer.svg",
+      "docs/perimeter-coverage/Collar-chamfer.json",
+      "docs/perimeter-coverage/probe.json",
+      "scripts/perimeter_coverage/collars.py",
+      "scripts/perimeter_coverage/integrate.py"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.CollarShoulders.test_present",
+      "missing": "test_perimeter_coverage.CollarShoulders.test_missing",
+      "corrupt": "test_perimeter_coverage.CollarShoulders.test_corrupt"
+    }
+  },
+  {
+    "id": "PERIMETER-ASSEMBLY",
+    "requirement": "MP-GEO-002",
+    "description": "Preserve every other shape, role, group, placement, view, mating end and aperture of the approved southeast assembly at 782b138. Limit this revision to C1A collar 02 and C2A collar 04.",
+    "paths": [
+      "sources/Perimeters/Curves_Assembly.FCStd",
+      "scripts/perimeter_coverage/inspect_assembly.py"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.PreservedAssembly.test_present",
+      "missing": "test_perimeter_coverage.PreservedAssembly.test_missing",
+      "corrupt": "test_perimeter_coverage.PreservedAssembly.test_corrupt"
+    }
+  },
+  {
+    "id": "PERIMETER-COVERAGE",
+    "requirement": "MP-GEO-002",
+    "description": "Apply Web 07, crossing, single finger, parallel margin, leg and collar, western curve, and reciprocal seat inspections to each new saved assembly alongside the global square end and C3 requirements. Compare revision-specific changes only where approved.",
+    "paths": [
+      "scripts/perimeter_coverage/gate.py",
+      "scripts/perimeter_coverage/seats.py",
+      "scripts/perimeter_coverage/webs.py",
+      "docs/PERIMETER_COVERAGE.md",
+      ".github/workflows/regression.yml"
+    ],
+    "tests": {
+      "present": "test_perimeter_coverage.RevisionCoverage.test_present",
+      "missing": "test_perimeter_coverage.RevisionCoverage.test_missing",
+      "corrupt": "test_perimeter_coverage.RevisionCoverage.test_corrupt"
+    }
   }
 ]

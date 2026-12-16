@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1300" width="2000" height="1300" font-family="Liberation Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" role="img">
+<title>Maryport · P · Chamfer from flange to square sleeve</title>
+<desc>Two enlarged sections, a plan looking up at the flange and a corner detail. A triangular rib slopes from flange to sleeve. The added rib curves around each driver path.</desc>
+<defs>
+<linearGradient id="jade" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#c4eadf"/><stop offset="1" stop-color="#70b9ad"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#549b8b"/><stop offset="1" stop-color="#32796e"/></linearGradient>
+<linearGradient id="maple" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#f9e1b7"/><stop offset="1" stop-color="#edc380"/></linearGradient>
+<pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V14" stroke="#154b49" stroke-opacity=".24" stroke-width="2.5"/></pattern>
+<pattern id="add" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 8L2 12M0 0L10 10M8 -2L12 2" stroke="#792c07" stroke-width="1.6"/></pattern>
+</defs>
+<rect x="0" y="0" width="2000" height="1300" fill="#fffefa" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="2000" height="10" fill="#107765" stroke="none" stroke-width="1" />
+<text x="60" y="55" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">MARYPORT   /   CURVED PERIMETERS   ·   SQUARE COLLARS</text>
+<text x="58" y="118" text-anchor="start" font-size="54" font-weight="700" fill="#173844" >Flange to sleeve</text>
+<text x="525" y="114" text-anchor="start" font-size="32" font-weight="400" fill="#455f6a" >External chamfer</text>
+<text x="1940" y="62" text-anchor="end" font-size="25" font-weight="700" fill="#173844" >P   /   C1-02 and C2-04</text>
+<text x="1940" y="104" text-anchor="end" font-size="22" font-weight="400" fill="#455f6a" >Design review   ·   Dimensions in mm   ·   Not to scale</text>
+<path d="M60,148L1940,148" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<path d="M623,181L623,967" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<path d="M1230,181L1230,1158" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="205" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">01 / CURRENT SECTION</text>
+<text x="60" y="258" text-anchor="start" font-size="37" font-weight="700" fill="#173844" >Square shoulder</text>
+<text x="657" y="205" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">02 / PROPOSED SECTION</text>
+<text x="657" y="258" text-anchor="start" font-size="37" font-weight="700" fill="#173844" >2 × 2 mm at 45°</text>
+<text x="1274" y="205" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">03 / PROPOSED UNDERSIDE</text>
+<text x="1274" y="258" text-anchor="start" font-size="37" font-weight="700" fill="#173844" >All four sides</text>
+<g id="current"><title>P · Existing section normal to a flat side</title>
+<rect x="78" y="299" width="486.4" height="68" fill="url(#maple)" stroke="#aa6c29" stroke-width="1.8" />
+<text x="321.2" y="343" text-anchor="middle" font-size="25" font-weight="600" fill="#173844" >Upper former A</text>
+<path d="M78 367 H564.4000000000001 V519 H230 V816 H78 Z" fill="url(#jade)" stroke="#134f4c" stroke-width="2.2" />
+<path d="M78 367 H564.4000000000001 V519 H230 V816 H78 Z" fill="url(#hatch)" stroke="none" stroke-width="0" />
+<text x="321.2" y="440" text-anchor="middle" font-size="30" font-weight="700" fill="#173844" >Flange</text>
+<text x="321.2" y="476" text-anchor="middle" font-size="23" font-weight="500" fill="#173844" >4 mm thick</text>
+<text x="154" y="668" text-anchor="middle" font-size="27" font-weight="700" fill="#173844" >Sleeve</text>
+<text x="154" y="704" text-anchor="middle" font-size="22" font-weight="500" fill="#173844" >4 mm wall</text>
+<path d="M74,813L129,813L142,801L158,822L171,813L234,813" fill="none" stroke="#fffefa" stroke-width="14" />
+<path d="M78,813L129,813L142,801L158,822L171,813L230,813" fill="none" stroke="#134f4c" stroke-width="2" />
+<rect x="76" y="814" width="50" height="6" fill="#fffefa" stroke="none" stroke-width="1" />
+<rect x="173" y="814" width="61" height="6" fill="#fffefa" stroke="none" stroke-width="1" />
+<path d="M230,558L269,558L269,519" fill="none" stroke="#107765" stroke-width="3" />
+<path d="M269,558L346,635L384,635" fill="none" stroke="#107765" stroke-width="2.5" />
+<circle cx="269" cy="558" r="5" fill="#107765" stroke="#fffefa" stroke-width="1.25" />
+<text x="394" y="643" text-anchor="start" font-size="29" font-weight="700" fill="#107765" >90°</text>
+<text x="280" y="733" text-anchor="start" font-size="24" font-weight="700" fill="#173844" >Existing inside</text>
+<text x="280" y="768" text-anchor="start" font-size="23" font-weight="400" fill="#455f6a" >corner</text>
+</g>
+<g id="proposed"><title>P · Trial section normal to a flat side</title>
+<rect x="675" y="299" width="486.4" height="68" fill="url(#maple)" stroke="#aa6c29" stroke-width="1.8" />
+<text x="918.2" y="343" text-anchor="middle" font-size="25" font-weight="600" fill="#173844" >Upper former A</text>
+<path d="M675 367 H1161.4 V519 H827 V816 H675 Z" fill="url(#jade)" stroke="#134f4c" stroke-width="2.2" />
+<path d="M675 367 H1161.4 V519 H827 V816 H675 Z" fill="url(#hatch)" stroke="none" stroke-width="0" />
+<text x="918.2" y="440" text-anchor="middle" font-size="30" font-weight="700" fill="#173844" >Flange</text>
+<text x="918.2" y="476" text-anchor="middle" font-size="23" font-weight="500" fill="#173844" >4 mm thick</text>
+<text x="751" y="668" text-anchor="middle" font-size="27" font-weight="700" fill="#173844" >Sleeve</text>
+<text x="751" y="704" text-anchor="middle" font-size="22" font-weight="500" fill="#173844" >4 mm wall</text>
+<path d="M671,813L726,813L739,801L755,822L768,813L831,813" fill="none" stroke="#fffefa" stroke-width="14" />
+<path d="M675,813L726,813L739,801L755,822L768,813L827,813" fill="none" stroke="#134f4c" stroke-width="2" />
+<rect x="673" y="814" width="50" height="6" fill="#fffefa" stroke="none" stroke-width="1" />
+<rect x="770" y="814" width="61" height="6" fill="#fffefa" stroke="none" stroke-width="1" />
+<path d="M827 519 h76 l-76 76 Z" fill="#ffae61" stroke="#a8460a" stroke-width="2.8" id="root-triangle"/>
+<path d="M827 519 h76 l-76 76 Z" fill="url(#add)" stroke="none" stroke-width="0" />
+<path d="M860,550L945,635L983,635" fill="none" stroke="#a8460a" stroke-width="2.5" />
+<circle cx="860" cy="550" r="5" fill="#a8460a" stroke="#fffefa" stroke-width="1.25" />
+<text x="993" y="643" text-anchor="start" font-size="29" font-weight="700" fill="#a8460a" >45°</text>
+<path d="M910,519L975,519" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M831,595L975,595" fill="none" stroke="#173844" stroke-width="1.6" />
+<path d="M966,519L966,595" fill="none" stroke="#173844" stroke-width="1.8" />
+<path d="M966 519 l-5 14 h10 Z" fill="#173844" stroke="none" stroke-width="0" />
+<path d="M966 595 l-5 -14 h10 Z" fill="#173844" stroke="none" stroke-width="0" />
+<text x="981" y="564" text-anchor="start" font-size="23" font-weight="700" fill="#173844" >2 mm</text>
+<text x="877" y="733" text-anchor="start" font-size="24" font-weight="700" fill="#a8460a" >Extra material</text>
+<text x="877" y="768" text-anchor="start" font-size="23" font-weight="400" fill="#455f6a" >at the shoulder</text>
+</g>
+<path d="M60,851L588,851" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<path d="M657,851L1186,851" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="896" text-anchor="start" font-size="27" font-weight="700" fill="#173844" >Current square collar</text>
+<text x="60" y="934" text-anchor="start" font-size="23" font-weight="400" fill="#455f6a" >The sleeve meets the flange at 90°.</text>
+<text x="657" y="896" text-anchor="start" font-size="27" font-weight="700" fill="#173844" >Proposed 45° transition</text>
+<text x="657" y="934" text-anchor="start" font-size="23" font-weight="400" fill="#455f6a" >Add 2 mm along each face at the join.</text>
+<path d="M60,970L1186,970" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="1017" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">WHAT STAYS FIXED</text>
+<text x="60" y="1065" text-anchor="start" font-size="25" font-weight="600" fill="#173844" >66 mm square flange   ·   48.4 mm square sleeve   ·   40.4 mm square opening</text>
+<text x="60" y="1107" text-anchor="start" font-size="24" font-weight="400" fill="#455f6a" >The 40 mm leg keeps 0.2 mm nominal clearance per side when centred.</text>
+<text x="60" y="1146" text-anchor="start" font-size="23" font-weight="400" fill="#455f6a" >Both views cut through a flat side. The leg and fixings are omitted.</text>
+<g id="underside"><title>P · Flange underside, looking along the sleeve</title>
+<rect x="1339.6" y="297.6" width="514.8" height="514.8" fill="url(#jade)" stroke="#134f4c" stroke-width="2" />
+<path d="M1413.3078 350.64 L1780.6922 350.64 A37.44 37.44 0 0 0 1801.36 371.3078 L1801.36 738.6922 A37.44 37.44 0 0 0 1780.6922 759.36 L1413.3078 759.36 A37.44 37.44 0 0 0 1392.64 738.6922 L1392.64 371.3078 A37.44 37.44 0 0 0 1413.3078 350.64 Z" fill="#ffae61" stroke="#a8460a" stroke-width="1.7" />
+<path d="M1413.3078 350.64 L1780.6922 350.64 A37.44 37.44 0 0 0 1801.36 371.3078 L1801.36 738.6922 A37.44 37.44 0 0 0 1780.6922 759.36 L1413.3078 759.36 A37.44 37.44 0 0 0 1392.64 738.6922 L1392.64 371.3078 A37.44 37.44 0 0 0 1413.3078 350.64 Z" fill="url(#add)" stroke="none" stroke-width="0" />
+<rect x="1408.24" y="366.24" width="377.52" height="377.52" fill="url(#dark)" stroke="#134f4c" stroke-width="2" />
+<rect x="1439.44" y="397.44" width="315.12" height="315.12" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<circle cx="1378.6" cy="336.6" r="31.2" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1378.6" cy="336.6" r="12.48" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1370.02,336.6L1387.18,336.6" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1378.6,328.02L1378.6,345.18" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="1378.6" cy="773.4" r="31.2" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1378.6" cy="773.4" r="12.48" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1370.02,773.4L1387.18,773.4" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1378.6,764.82L1378.6,781.98" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="1815.4" cy="336.6" r="31.2" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1815.4" cy="336.6" r="12.48" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1806.82,336.6L1823.98,336.6" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1815.4,328.02L1815.4,345.18" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="1815.4" cy="773.4" r="31.2" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1815.4" cy="773.4" r="12.48" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1806.82,773.4L1823.98,773.4" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1815.4,764.82L1815.4,781.98" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<text x="1597" y="541" text-anchor="middle" font-size="28" font-weight="700" fill="#173844" >Leg opening</text>
+<text x="1597" y="580" text-anchor="middle" font-size="23" font-weight="400" fill="#455f6a" >40.4 mm square</text>
+</g>
+<path d="M1274,847L1940,847" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="1274" y="889" text-anchor="start" font-size="18" font-weight="700" fill="#107765" letter-spacing="2.2">04 / SCREW CORNER   ·   ENLARGED</text>
+<defs><clipPath id="crop"><rect x="1274" y="919" width="225" height="225"/></clipPath></defs>
+<g clip-path="url(#crop)">
+<rect x="296" y="942" width="1188" height="1188" fill="url(#jade)" stroke="#134f4c" stroke-width="2" />
+<path d="M466.0949 1064.4 L1313.9051 1064.4 A86.39999999999999 86.39999999999999 0 0 0 1361.6 1112.0949 L1361.6 1959.9051 A86.39999999999999 86.39999999999999 0 0 0 1313.9051 2007.6 L466.0949 2007.6 A86.39999999999999 86.39999999999999 0 0 0 418.4 1959.9051 L418.4 1112.0949 A86.39999999999999 86.39999999999999 0 0 0 466.0949 1064.4 Z" fill="#ffae61" stroke="#a8460a" stroke-width="1.7" />
+<path d="M466.0949 1064.4 L1313.9051 1064.4 A86.39999999999999 86.39999999999999 0 0 0 1361.6 1112.0949 L1361.6 1959.9051 A86.39999999999999 86.39999999999999 0 0 0 1313.9051 2007.6 L466.0949 2007.6 A86.39999999999999 86.39999999999999 0 0 0 418.4 1959.9051 L418.4 1112.0949 A86.39999999999999 86.39999999999999 0 0 0 466.0949 1064.4 Z" fill="url(#add)" stroke="none" stroke-width="0" />
+<rect x="454.4" y="1100.4" width="871.2" height="871.2" fill="url(#dark)" stroke="#134f4c" stroke-width="2" />
+<rect x="526.4" y="1172.4" width="727.2" height="727.2" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<circle cx="386" cy="1032" r="72" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="386" cy="1032" r="28.8" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M366.2,1032L405.8,1032" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M386,1012.2L386,1051.8" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="386" cy="2040" r="72" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="386" cy="2040" r="28.8" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M366.2,2040L405.8,2040" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M386,2020.2L386,2059.8" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="1394" cy="1032" r="72" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1394" cy="1032" r="28.8" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1374.2,1032L1413.8,1032" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1394,1012.2L1394,1051.8" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<circle cx="1394" cy="2040" r="72" fill="#66538719" stroke="#635188" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="1394" cy="2040" r="28.8" fill="#fffefa" stroke="#134f4c" stroke-width="2" />
+<path d="M1374.2,2040L1413.8,2040" fill="none" stroke="#455f6a" stroke-width="1.3" />
+<path d="M1394,2020.2L1394,2059.8" fill="none" stroke="#455f6a" stroke-width="1.3" />
+</g>
+<rect x="1274" y="919" width="225" height="225" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="1532" y="950" text-anchor="start" font-size="26" font-weight="700" fill="#173844" >R4.8 relief at each screw</text>
+<text x="1532" y="990" text-anchor="start" font-size="22" font-weight="400" fill="#455f6a" >Curve the added material around</text>
+<text x="1532" y="1021" text-anchor="start" font-size="22" font-weight="400" fill="#455f6a" >each Ø3.2 mm mounting hole.</text>
+<path d="M1533,1064L1578,1064" fill="none" stroke="#635188" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="1590" y="1072" text-anchor="start" font-size="22" font-weight="600" fill="#635188" >Ø8 mm driver envelope</text>
+<text x="1532" y="1122" text-anchor="start" font-size="25" font-weight="700" fill="#107765" >0.80 mm radial clearance</text>
+<path d="M60,1184L1940,1184" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="1230" text-anchor="start" font-size="25" font-weight="700" fill="#107765" >Proposal</text>
+<text x="225" y="1230" text-anchor="start" font-size="25" font-weight="600" fill="#173844" >Apply the chamfer to both square collars. Leave the L collars unchanged.</text>
+<text x="60" y="1271" text-anchor="start" font-size="22" font-weight="700" fill="#455f6a" >Limits</text>
+<text x="225" y="1271" text-anchor="start" font-size="22" font-weight="400" fill="#455f6a" >Check screw heads and tolerances before release. Manufacturing remains blocked.</text>
+<text x="1940" y="1250" text-anchor="end" font-size="18" font-weight="700" fill="#455f6a" letter-spacing="1.4">CAD  5fd59039   /   DESIGN REVIEW</text>
+</svg>

@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "runtime": "FreeCAD 1.1.4 / OCCT 7.8.1",
+  "model": "5fd59039647bd435d3f07a5d34e55961eabe568fdfb7046be385094a5f4c793d",
+  "section_legs_mm": [
+    2,
+    2
+  ],
+  "relief_radius_mm": 4.8,
+  "driver_mm": [
+    8,
+    45
+  ],
+  "sites": [
+    {
+      "collar": "Module_C1ACollar02",
+      "centre": [
+        468.12807310928457,
+        2052
+      ],
+      "flange_axes": [
+        [
+          -28,
+          -28
+        ],
+        [
+          -28,
+          28
+        ],
+        [
+          28,
+          -28
+        ],
+        [
+          28,
+          28
+        ]
+      ],
+      "leg_bolt_axes": [
+        [
+          -24.2,
+          0.0,
+          1382
+        ],
+        [
+          -24.2,
+          0.0,
+          1412
+        ],
+        [
+          0.0,
+          24.2,
+          1382
+        ],
+        [
+          0.0,
+          24.2,
+          1412
+        ]
+      ],
+      "added_mm3": 388.0847155659509,
+      "leg_gap_mm": 0.1999999999998181,
+      "driver_radial_clearance_mm": 0.7999999747107904,
+      "hole_to_chamfer_mm": 3.199999999821352,
+      "unrelieved_gauge_interferences_mm3": [
+        0.6699203616980847,
+        0.6699203616979357,
+        0.6699203620079152,
+        0.6699203620076527
+      ],
+      "before_B_access": 4,
+      "blocked_after_B": 4,
+      "controls_rejected": [
+        "missing transition",
+        "driver clearance",
+        "driver clearance",
+        "wrong height"
+      ],
+      "screened_shapes": 336
+    },
+    {
+      "collar": "Module_C2ACollar04",
+      "centre": [
+        468.1280447166087,
+        1288
+      ],
+      "flange_axes": [
+        [
+          -28,
+          -28
+        ],
+        [
+          -28,
+          28
+        ],
+        [
+          28,
+          -28
+        ],
+        [
+          28,
+          28
+        ]
+      ],
+      "leg_bolt_axes": [
+        [
+          -24.2,
+          0.0,
+          1382
+        ],
+        [
+          -24.2,
+          0.0,
+          1412
+        ],
+        [
+          0.0,
+          -24.2,
+          1382
+        ],
+        [
+          0.0,
+          -24.2,
+          1412
+        ]
+      ],
+      "added_mm3": 388.0847155665829,
+      "leg_gap_mm": 0.19999999999998863,
+      "driver_radial_clearance_mm": 0.7999999747109117,
+      "hole_to_chamfer_mm": 3.1999999999572712,
+      "unrelieved_gauge_interferences_mm3": [
+        0.6699203616980591,
+        0.669920362007954,
+        0.6699203620079889,
+        0.6699203616980346
+      ],
+      "before_B_access": 4,
+      "blocked_after_B": 4,
+      "controls_rejected": [
+        "missing transition",
+        "driver clearance",
+        "driver clearance",
+        "wrong height"
+      ],
+      "screened_shapes": 336
+    }
+  ]
+}

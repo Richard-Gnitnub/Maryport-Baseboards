@@ -1,0 +1,97 @@
+"""Render a local C3 frame view from a private copy. Do not save visibility changes."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+out = Path(os.environ["S1_OUT"])
+source = out / "Review.FCStd"
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def render():
+    require(
+        App.Version()[:3] == ["1", "1", "4"] and Part.OCC_VERSION == "7.8.1", "Runtime"
+    )
+    model = App.openDocument(str(source))
+    model.recompute()
+    parts = [o for o in model.Objects if o.TypeId == "Part::Feature"]
+    require(len(parts) == 372 and all(o.Visibility for o in parts), "Opening view")
+    shown = {}
+    for obj in parts:
+        selected = obj.Name.startswith(("Module_C3A", "Module_C3B")) and obj.Role in {
+            "Module mating cheek",
+            "Perimeter former",
+            "Half-lapped grid",
+            "Seam panel",
+        }
+        if obj.Name.startswith(("Module_C3APerimeter", "Module_C3BPerimeter")):
+            selected = True
+        obj.Visibility = selected
+        if selected:
+            shown[obj.Name] = obj.Role
+            obj.ViewObject.Deviation = 0.05
+            obj.ViewObject.LineWidth = 1.2
+    for role, count in [
+        ("Module mating cheek", 2),
+        ("Perimeter former", 4),
+        ("Half-lapped grid", 8),
+    ]:
+        require(list(shown.values()).count(role) == count, role)
+    model.recompute()
+    view = Gui.activeDocument().activeView()
+    view.setCameraType("Orthographic")
+    views = {}
+    for name, azimuth, tilt, height, centre in [
+        ("C3", -133, 52, 675, (2215, 529, 1400)),
+        ("C3-plan", 0, 0, 1080, (2250, 500, 1400)),
+    ]:
+        rotation = App.Rotation(App.Vector(0, 0, 1), azimuth).multiply(
+            App.Rotation(App.Vector(1, 0, 0), tilt)
+        )
+        pos = App.Vector(*centre) + rotation.multVec(App.Vector(0, 0, 2500))
+        axis = rotation.Axis if tilt else App.Vector(0, 0, 1)
+        camera = f"""OrthographicCamera {{
+  viewportMapping ADJUST_CAMERA
+  position {pos.x} {pos.y} {pos.z}
+  orientation {axis.x} {axis.y} {axis.z} {rotation.Angle}
+  nearDistance 1
+  farDistance 5000
+  aspectRatio 1
+  focalDistance 2500
+  height {height}
+}}"""
+        view.setCamera(camera)
+        for _ in range(4):
+            Gui.updateGui()
+        path = out / (name + ".png")
+        view.saveImage(str(path), 1680, 1120, "White")
+        views[name] = dict(
+            camera=camera, sha256=hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+    require(not any("Invalid" in obj.State for obj in model.Objects), "Recompute")
+    App.closeDocument(model.Name)
+    record = dict(
+        assembly=hashlib.sha256(source.read_bytes()).hexdigest(),
+        views=views,
+        visible=shown,
+    )
+    (out / "detail.json").write_text(json.dumps(record, indent=2) + "\n")
+
+
+try:
+    render()
+except BaseException:
+    (out / "Error.txt").write_text(traceback.format_exc())
+    os._exit(1)
+os._exit(0)

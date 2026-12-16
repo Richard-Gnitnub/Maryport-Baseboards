@@ -1,0 +1,217 @@
+"""Write only GUI records into disposable, prepared FreeCAD review copies."""
+
+import os, json, traceback, sys
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+from hashlib import sha256
+from xml.etree import ElementTree as ET
+
+stage = Path(os.environ["S1_STAGE"])
+out = Path(os.environ["S1_OUT"])
+
+
+def need(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def draw(name):
+    import FreeCAD as App, FreeCADGui as Gui, Part
+    import review_check
+
+    need(
+        App.Version()[:3] == ["1", "1", "4"] and Part.OCC_VERSION == "7.8.1", "runtime"
+    )
+    src = stage / (name + ".FCStd")
+    dest = out / src.name
+    is_all = name == "Maryport-All-visible"
+    index = {} if is_all else json.loads(src.with_suffix(".json").read_text())
+    model = App.openDocument(str(src))
+    colors = {
+        "Web": "77bfb4",
+        "Cheek": "82a5d0",
+        "Former": "f1c479",
+        "Wall": "bacbd3",
+        "Perimeter former": "edbc74",
+        "Half-lapped grid": "73b9af",
+        "Module mating cheek": "83a9d6",
+        "Raised track bed": "ebd2a5",
+        "Raised track-bed riser": "d4b188",
+        "4040 leg": "99b0bf",
+        "Open collar": "499584",
+        "Square collar": "358474",
+        "Fascia skin": "e0bd8d",
+        "Lift deck": "e7cc9b",
+        "Reference": "554980",
+        "Door sweep": "c58d69",
+        "Internal gusset": "83b3c3",
+    }
+
+    def color(h):
+        return tuple(int(h[n : n + 2], 16) / 255 for n in (0, 2, 4))
+
+    for obj in model.Objects:
+        if obj.TypeId in review_check.GROUPS:
+            obj.ViewObject.Visibility = True
+    for obj in model.Objects:
+        if obj.TypeId != "Part::Feature":
+            continue
+        role = obj.Role if is_all else index[obj.Name]["role"]
+        vo = obj.ViewObject
+        vo.Visibility = True
+        vo.DisplayMode = "Flat Lines"
+        vo.LineWidth = 1.0 if is_all else 1.6
+        vo.ShapeColor = color(colors.get(role, "b4c8d2"))
+        vo.LineColor = color(
+            {
+                "Former": "915923",
+                "Web": "367d77",
+                "Cheek": "244c7a",
+                "Wall": "687f8f",
+            }.get(role, "425567")
+        )
+        if role == "Door sweep" or obj.Name.startswith("WiringGuide"):
+            vo.Transparency = 86 if role == "Door sweep" else 57
+            vo.LineColor = color("b26845" if role == "Door sweep" else "9a7387")
+        elif role == "Reference":
+            vo.LineColor = color("57416d")
+            vo.Transparency = 22
+    model.recompute()
+    view = Gui.activeDocument().activeView()
+    view.setCameraType("Orthographic")
+    if is_all:
+        q = App.Rotation(App.Vector(0, 0, 1), 32).multiply(
+            App.Rotation(App.Vector(1, 0, 0), 53)
+        )
+        view.setCameraOrientation(q, False)
+    else:
+        view.viewTop()
+    for _ in range(4):
+        Gui.updateGui()
+        view.fitAll()
+    if is_all:
+        centre = App.Vector(1375, 1670, 755)
+        pos = centre + q.multVec(App.Vector(0, 0, 3800))
+        ax = q.Axis
+        camera = f"""OrthographicCamera {{
+  viewportMapping ADJUST_CAMERA
+  position {pos.x} {pos.y} {pos.z}
+  orientation {ax.x} {ax.y} {ax.z} {q.Angle}
+  nearDistance 1
+  farDistance 7600
+  aspectRatio 1
+  focalDistance 3800
+  height 4050
+}}"""
+        view.setCamera(camera)
+    else:
+        camera = view.getCamera()
+        import re
+
+        view.setCamera(
+            re.sub(
+                r"height [0-9.]+",
+                "height " + str(1150.0 if name.startswith("C3") else 1535.25),
+                camera,
+            )
+        )
+    Gui.updateGui()
+    styled = stage / ("View-" + src.name)
+    model.saveAs(str(styled))
+    App.closeDocument(model.Name)
+    with (
+        ZipFile(src) as s,
+        ZipFile(styled) as gui,
+        ZipFile(dest, "x", compression=ZIP_DEFLATED) as z,
+    ):
+        names = set(s.namelist())
+        need(
+            "GuiDocument.xml" not in names and len(names) == len(s.namelist()),
+            "headless source",
+        )
+        for k in s.namelist():
+            z.writestr(k, s.read(k))
+        for k in gui.namelist():
+            if k in names:
+                continue
+            need(
+                k == "GuiDocument.xml"
+                or k.startswith(
+                    (
+                        "ShapeAppearance",
+                        "PointColorArray",
+                        "LineColorArray",
+                        "thumbnails/",
+                    )
+                ),
+                k,
+            )
+            z.writestr(k, gui.read(k))
+    with ZipFile(src) as s, ZipFile(dest) as z:
+        need(all(z.read(k) == s.read(k) for k in s.namelist()), "native payload")
+        cam = ET.fromstring(z.read("GuiDocument.xml")).find("Camera").get("settings")
+        need("Orthographic" in cam, "saved camera")
+    model = App.openDocument(str(dest))
+    if is_all:
+        counts = review_check.runtime(model, Gui)
+    else:
+        counts = []
+        for phase in ("open", "recompute"):
+            if phase == "recompute":
+                model.recompute()
+            Gui.updateGui()
+            live = {
+                obj.Name
+                for obj in model.Objects
+                if obj.TypeId == "Part::Feature"
+                and obj.Visibility
+                and obj.ViewObject.Visibility
+                and obj.ViewObject.isVisible()
+                and obj.ViewObject.Transparency < 100
+                and not obj.Shape.isNull()
+            }
+            need(
+                live == set(index)
+                and len(live) == (19 if name.startswith("C3") else 22),
+                "section inventory",
+            )
+            counts.append(len(live))
+            for key, part in index.items():
+                shape = model.getObject(key).Shape
+                need(
+                    shape.isValid()
+                    and len(shape.Solids) == part["solids"]
+                    and abs(shape.Volume - part["volume"]) < 0.00001,
+                    "section " + key,
+                )
+    need(all("Invalid" not in obj.State for obj in model.Objects), "invalid state")
+    view = Gui.activeDocument().activeView()
+    for _ in range(3):
+        Gui.updateGui()
+    orientation = list(view.getCameraOrientation().Q)
+    if is_all:
+        need(abs(orientation[0]) > 0.2, "full camera")
+    if not is_all:
+        need(max(abs(q) for q in orientation[:3]) < 1e-6, "top view")
+    view.saveImage(str(dest.with_suffix(".png")), 1800, 1300, "White")
+    report = dict(
+        FreeCAD=App.Version()[:3],
+        OCCT=Part.OCC_VERSION,
+        camera=cam,
+        rotation=orientation,
+        visible_at_open_and_recompute=counts,
+        original_members_unchanged=True,
+        sha256=sha256(dest.read_bytes()).hexdigest(),
+    )
+    (out / (name + ".json")).write_text(json.dumps(report, indent=2))
+    App.closeDocument(model.Name)
+
+
+try:
+    sys.path.insert(0, str(stage))
+    for name in json.loads(os.environ["REVIEW_LIST"]):
+        draw(name)
+except BaseException:
+    (out / "Error.txt").write_text(traceback.format_exc())
+    os._exit(1)
+os._exit(0)

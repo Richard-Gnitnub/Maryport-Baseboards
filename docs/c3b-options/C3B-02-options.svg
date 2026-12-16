@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1300" width="2000" height="1300" font-family="Liberation Sans, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="name desc">
+<title id="name">Maryport · C3B Web 02 · Tip comparison</title><desc id="desc">Two proposals for the same paired joint. Keeping the original tip gives 2.000 mm to the curved edge. Trimming 2 mm gives 3.084 mm. Both retain the same fixing and finger centres.</desc><defs>
+<linearGradient id="honey" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#fbe6bc"/><stop offset="1" stop-color="#eac181"/></linearGradient>
+<linearGradient id="honeyCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#d7a05d"/><stop offset="1" stop-color="#bd7b39"/></linearGradient>
+<linearGradient id="jade" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#b0e3d7"/><stop offset="1" stop-color="#6fbdaf"/></linearGradient>
+<linearGradient id="jadeCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#509888"/><stop offset="1" stop-color="#247066"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#e3ebf3"/><stop offset="1" stop-color="#b8c8da"/></linearGradient>
+<linearGradient id="blueCut" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#a9bed2"/><stop offset="1" stop-color="#758faa"/></linearGradient>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V12" stroke="#154b49" stroke-opacity=".19" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="2000" height="1300" fill="#fffefa" rx="0"/>
+<rect x="0" y="0" width="2000" height="10" fill="#107765" rx="0"/>
+<text x="60" y="55" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">MARYPORT    /    CURVED PERIMETERS</text>
+<text x="58" y="118" font-size="54" font-weight="700" fill="#173844" text-anchor="start" >C3B · Web 02</text>
+<text x="443" y="114" font-size="32" font-weight="400" fill="#455f6a" text-anchor="start" >Tip comparison</text>
+<text x="1940" y="62" font-size="25" font-weight="700" fill="#173844" text-anchor="end" >Design review   /   Web end and formers</text>
+<text x="1940" y="104" font-size="22" font-weight="400" fill="#455f6a" text-anchor="end" >Dimensions in mm   ·   Not to scale</text>
+<path d="M60 148H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<g id="guides"><title>Plans and centreline sections share their registration across the page</title>
+<path d="M1000 184V1154" fill="none" stroke="#d0dcd9" stroke-width="2" />
+</g>
+<g id="keep"><title>Keep the existing tip</title>
+<text x="60" y="199" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">01    /    ORIGINAL TIP</text>
+<text x="59" y="251" font-size="40" font-weight="700" fill="#173844" text-anchor="start" >Keep the existing tip</text>
+<text x="960" y="209" font-size="39" font-weight="700" fill="#107765" text-anchor="end" >2.000 mm</text>
+<text x="960" y="248" font-size="23" font-weight="600" fill="#107765" text-anchor="end" >Within current range</text>
+<defs><clipPath id="crop-keep"><rect x="60" y="287" width="900" height="430"/></clipPath></defs>
+<g clip-path="url(#crop-keep)">
+<rect x="60" y="287" width="900" height="430" fill="#f4f7f5" rx="0"/>
+<path d="M-1032,704.7L-555.8,697.1L-550.7,696.8L-545.1,696.2L-538.8,694.9L-531.9,692.8L-524.6,689.9L-517.1,685.8L-509.7,680.6L-502.8,674.4L-496.7,667.4L-491.7,659.9L-487.7,652.4L-484.9,645L-482.9,638.1L-481.8,631.8L-481.2,626.1L-481,621.1L-481,334.3L-480.8,329.4L-480.3,324L-479.3,318.2L-477.7,312L-475.3,305.5L-472.3,298.9L-468.4,292.4L-463.8,286.1L-458.6,280.4L-452.9,275.3L-447,271L-441.1,267.4L-435.3,264.6L-429.8,262.5L-424.7,260.9L-419.9,259.8L834.7,8.9L836.2,8.5L837.7,8.2L839.1,7.8L840.6,7.4L842.1,7L843.6,6.5L845,6L846.5,5.5L847.9,4.9L849.3,4.4L850.7,3.7L852.1,3.1L853.5,2.4L854.9,1.8L856.2,1L857.5,0.3L1046.9,-108L1609,-108L1609,158.5L1591,167.3L1524.7,200.5L1458.8,234.3L1393.1,268.7L1327.8,303.8L1262.8,339.4L1198.2,375.6L1133.9,412.5L1069.9,449.9L1006.3,488L943.1,526.6L880.2,565.8L817.6,605.6L755.9,645.8L724.6,665.9L693,685.4L661.1,704.3L628.7,722.6L596.1,740.3L563.1,757.4L529.9,773.9L496.3,789.7L462.4,805L428.3,819.6L393.8,833.5L359.2,846.9L324.3,859.5L289.1,871.6L253.8,882.9L218.2,893.6L182.5,903.7L146.5,913.1L110.4,921.8L84.1,927.7L67,931.7L49.9,936.5L33.1,941.9L16.5,948L0.2,954.7L-15.9,962.1L-31.7,970L-47.1,978.6L-62.2,987.8L-77,997.5L-91.3,1007.9L-105.2,1018.8L-118.7,1030.2L-131.7,1042.1L-144.3,1054.6L-156.4,1067.5L-167.9,1080.9L-178.9,1094.7L-189.4,1108.9L-199.3,1123.6L-208.6,1138.6L-212.8,1146L-1032,1146Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" />
+<path d="M13,386L735,386L735,614L13,614Z" fill="#b7dcd0" stroke="#135c52" stroke-width="2.6" id="plan-keep" stroke-dasharray="9 8"/>
+<path d="M632.5,401.5L632.1,398.6L631.4,395.7L630.4,392.9L629.1,390.3L627.6,387.7L625.8,385.3L623.9,383.2L621.7,381.2L619.3,379.4L616.7,377.9L614.1,376.6L611.3,375.6L608.4,374.9L605.5,374.5L602.5,374.3L599.6,374.5L596.6,374.9L593.8,375.6L591,376.6L588.3,377.9L585.8,379.4L583.4,381.2L581.2,383.2L580.3,384.1L433.7,384.1L432.8,383.2L430.6,381.2L428.2,379.4L425.7,377.9L423,376.6L420.2,375.6L417.4,374.9L414.4,374.5L411.5,374.3L408.5,374.5L405.6,374.9L402.7,375.6L399.9,376.6L397.3,377.9L394.7,379.4L392.3,381.2L390.2,383.2L388.2,385.3L386.4,387.7L384.9,390.3L383.6,392.9L382.6,395.7L381.9,398.6L381.5,401.5L381.3,404.5L381.5,407.4L381.9,410.4L382.6,413.2L383.6,416L384.9,418.7L386.4,421.2L388.2,423.6L390.2,425.8L391.1,426.7L391.1,573.3L390.2,574.2L388.2,576.4L386.4,578.8L384.9,581.3L383.6,584L382.6,586.8L381.9,589.6L381.5,592.6L381.3,595.5L381.5,598.5L381.9,601.4L382.6,604.3L383.6,607.1L384.9,609.7L386.4,612.3L388.2,614.7L390.2,616.9L392.3,618.8L394.7,620.6L397.3,622.1L399.9,623.4L402.7,624.4L405.6,625.1L408.5,625.5L411.5,625.7L414.4,625.5L417.4,625.1L420.2,624.4L423,623.4L425.7,622.1L428.2,620.6L430.6,618.8L432.8,616.9L433.7,615.9L580.3,615.9L581.2,616.9L583.4,618.8L585.8,620.6L588.3,622.1L591,623.4L593.8,624.4L596.6,625.1L599.6,625.5L602.5,625.7L605.5,625.5L608.4,625.1L611.3,624.4L614.1,623.4L616.7,622.1L619.3,620.6L621.7,618.8L623.9,616.9L625.8,614.7L627.6,612.3L629.1,609.7L630.4,607.1L631.4,604.3L632.1,601.4L632.5,598.5L632.7,595.5L632.5,592.6L632.1,589.6L631.4,586.8L630.4,584L629.1,581.3L627.6,578.8L625.8,576.4L623.9,574.2L622.9,573.3L622.9,426.7L623.9,425.8L625.8,423.6L627.6,421.2L629.1,418.7L630.4,416L631.4,413.2L632.1,410.4L632.5,407.4L632.7,404.5Z" fill="#fffefa" stroke="#ab5c1a" stroke-width="1.8" id="socket-keep"/>
+<path d="M393,386L621,386L621,614L393,614Z" fill="url(#jade)" stroke="#135c52" stroke-width="2.5" id="finger-keep"/>
+<circle cx="165" cy="500" r="58.9" fill="url(#honeyCut)" stroke="#ab5c1a" stroke-width="2"/>
+<circle cx="165" cy="500" r="33.25" fill="#fffefa" stroke="#173844" stroke-width="2.2"/>
+<path d="M60 500H833" fill="none" stroke="#506b86" stroke-width="1.5" stroke-dasharray="19 7 3 7"/>
+<path d="M165 424v152M507 365v68m0 44v47m0 46v65" fill="none" stroke="#506b86" stroke-width="1.5" stroke-dasharray="19 7 3 7"/>
+<path d="M735 386V614" fill="none" stroke="#135c52" stroke-width="4" id="end-keep"/>
+<path d="M1609,158.5L1591,167.3L1524.7,200.5L1458.8,234.3L1393.1,268.7L1327.8,303.8L1262.8,339.4L1198.2,375.6L1133.9,412.5L1069.9,449.9L1006.3,488L943.1,526.6L880.2,565.8L817.6,605.6L755.9,645.8L724.6,665.9L693,685.4L661.1,704.3L628.7,722.6L596.1,740.3L563.1,757.4L529.9,773.9L496.3,789.7L462.4,805L428.3,819.6L393.8,833.5L359.2,846.9L324.3,859.5L289.1,871.6L253.8,882.9L218.2,893.6L182.5,903.7L146.5,913.1L110.4,921.8L84.1,927.7L67,931.7L49.9,936.5L33.1,941.9L16.5,948L0.2,954.7L-15.9,962.1L-31.7,970L-47.1,978.6L-62.2,987.8L-77,997.5L-91.3,1007.9L-105.2,1018.8L-118.7,1030.2L-131.7,1042.1L-144.3,1054.6L-156.4,1067.5L-167.9,1080.9L-178.9,1094.7L-189.4,1108.9L-199.3,1123.6L-208.6,1138.6L-212.8,1146" fill="none" stroke="#d5722b" stroke-width="7" id="rim-keep"/>
+</g>
+<text x="83" y="330" font-size="18" font-weight="700" fill="#ab5c1a" text-anchor="start" letter-spacing="2.2">PLAN    /    UPPER FORMER</text>
+<text x="507" y="465" font-size="24" font-weight="700" fill="#135c52" text-anchor="middle" >First finger</text>
+<text x="507" y="554" font-size="22" font-weight="400" fill="#135c52" text-anchor="middle" >12 × 12 mm</text>
+<text x="83" y="673" font-size="23" font-weight="700" fill="#135c52" text-anchor="start" >Web below</text>
+<path d="M210,665L250,665L298,577" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M210,665L250,665L298,577" fill="none" stroke="#135c52" stroke-width="1.85" />
+<circle cx="298" cy="577" r="4.8" fill="#135c52" stroke="#fffefa" stroke-width="1.6"/>
+<path d="M621 378V317M735 378V317" fill="none" stroke="#173844" stroke-width="1.5" />
+<path d="M621 361H735" fill="none" stroke="#173844" stroke-width="2.2" id="nose-keep"/>
+<path d="M615 368l12 -14" fill="none" stroke="#173844" stroke-width="2.3" />
+<path d="M729 368l12 -14" fill="none" stroke="#173844" stroke-width="2.3" />
+<text x="678" y="342" font-size="24" font-weight="700" fill="#173844" text-anchor="middle" >6 mm</text>
+<path d="M735,614L755.9,645.8" fill="none" stroke="#fffefa" stroke-width="10" />
+<path d="M735,614L755.9,645.8" fill="none" stroke="#173844" stroke-width="3.5" id="gap-keep"/>
+<circle cx="735" cy="614" r="5" fill="#173844" stroke="#fffefa" stroke-width="1.7"/>
+<circle cx="755.9" cy="645.8" r="5" fill="#173844" stroke="#fffefa" stroke-width="1.7"/>
+<path d="M745.4,629.9L787,662L809,662" fill="none" stroke="#173844" stroke-width="1.8" />
+<text x="823" y="653" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Min. gap</text>
+<text x="823" y="685" font-size="22" font-weight="700" fill="#107765" text-anchor="start" >2.000 mm</text>
+<path d="M60 717h900" fill="none" stroke="#d0dcd9" stroke-width="1.5" />
+<text x="60" y="781" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">SECTION    /    WEB CENTRELINE</text>
+<text x="960" y="781" font-size="24" font-weight="600" fill="#173844" text-anchor="end" >First finger centre 12 mm from tip</text>
+<g id="W"><title>Web 02 · 02A-02</title>
+<path d="M618,863.4L582,863.4L582,832L510,832L510,863.4L366,863.4L366,832L294,832L294,863.4L233.1,863.4L233.1,832L60,832L60,1062.6L234,1062.6L234,1094L306,1094L306,1062.6L510,1062.6L510,1094L582,1094L582,1062.6L618,1062.6Z" fill="url(#jade)" stroke="#135c52" stroke-width="2" id="web-keep"/>
+<path d="M618,863.4L582,863.4L582,832L510,832L510,863.4L366,863.4L366,832L294,832L294,863.4L233.1,863.4L233.1,832L60,832L60,1062.6L234,1062.6L234,1094L306,1094L306,1062.6L510,1062.6L510,1094L582,1094L582,1062.6L618,1062.6Z" fill="url(#hatch)" stroke="none" stroke-width="1" />
+</g>
+<g id="A"><title>Upper former · 02A-01</title>
+<path d="M697.4,832L582.6,832L582.6,863.4L697.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-A-0"/>
+<path d="M509.4,832L366.6,832L366.6,863.4L509.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-A-1"/>
+<path d="M293.4,832L234,832L234,863.4L293.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-A-2"/>
+<path d="M697.4,832L697.4,863.4" fill="none" stroke="#d5722b" stroke-width="5" />
+<path d="M456.6,832L448.5,835.5L448.5,863.4L444,863.4L444,898.5L438,900.1L432,898.5L432,863.4L427.5,863.4L427.5,835.5L419.4,832Z" fill="#fffefa" stroke="#173844" stroke-width="1.5" id="pilot-A-keep"/>
+<path d="M438,821.5L438,913.2" fill="none" stroke="#506b86" stroke-width="1.1" stroke-dasharray="19 7 3 7"/>
+</g>
+<g id="B"><title>Lower former · 01A-01</title>
+<path d="M697.4,1094L582.6,1094L582.6,1062.6L697.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-B-0"/>
+<path d="M509.4,1094L306.6,1094L306.6,1062.6L509.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-B-1"/>
+<path d="M233.4,1094L60,1094L60,1062.6L233.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="keep-B-2"/>
+<path d="M697.4,1094L697.4,1062.6" fill="none" stroke="#d5722b" stroke-width="5" />
+<path d="M426.6,1094L418.5,1090.5L418.5,1062.6L414,1062.6L414,1027.5L408,1025.9L402,1027.5L402,1062.6L397.5,1062.6L397.5,1090.5L389.4,1094Z" fill="#fffefa" stroke="#173844" stroke-width="1.5" id="pilot-B-keep"/>
+<path d="M408,1104.5L408,1012.8" fill="none" stroke="#506b86" stroke-width="1.1" stroke-dasharray="19 7 3 7"/>
+</g>
+<g id="key-A"><title>Upper former · 02A-01</title>
+<path d="M733,845L716,845L664,848" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M733,845L716,845L664,848" fill="none" stroke="#ab5c1a" stroke-width="1.85" />
+<circle cx="664" cy="848" r="4.8" fill="#ab5c1a" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="761" cy="845" r="21" fill="#ab5c1a" stroke="none" stroke-width="1"/>
+<text x="761" y="853" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >A</text>
+<text x="795" y="844" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Upper former</text>
+<text x="795" y="873" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >02A-01</text>
+</g>
+<g id="key-W"><title>Web 02 · 02A-02</title>
+<path d="M733,960L716,960L562,964" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M733,960L716,960L562,964" fill="none" stroke="#135c52" stroke-width="1.85" />
+<circle cx="562" cy="964" r="4.8" fill="#135c52" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="761" cy="960" r="21" fill="#135c52" stroke="none" stroke-width="1"/>
+<text x="761" y="968" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >W</text>
+<text x="795" y="959" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Web 02</text>
+<text x="795" y="988" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >02A-02</text>
+</g>
+<g id="key-B"><title>Lower former · 01A-01</title>
+<path d="M733,1076L716,1076L664,1078" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M733,1076L716,1076L664,1078" fill="none" stroke="#ab5c1a" stroke-width="1.85" />
+<circle cx="664" cy="1078" r="4.8" fill="#ab5c1a" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="761" cy="1076" r="21" fill="#ab5c1a" stroke="none" stroke-width="1"/>
+<text x="761" y="1084" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >B</text>
+<text x="795" y="1075" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Lower former</text>
+<text x="795" y="1104" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >01A-01</text>
+</g>
+<text x="60" y="1150" font-size="25" font-weight="600" fill="#107765" text-anchor="start" >The original end position preserves the 2 mm gap.</text>
+</g>
+<g id="trim"><title>Trim 2 mm inboard</title>
+<text x="1040" y="199" font-size="18" font-weight="700" fill="#a6451a" text-anchor="start" letter-spacing="2.2">02    /    SHORTER TIP</text>
+<text x="1039" y="251" font-size="40" font-weight="700" fill="#173844" text-anchor="start" >Trim 2 mm inboard</text>
+<text x="1940" y="209" font-size="39" font-weight="700" fill="#a6451a" text-anchor="end" >3.084 mm</text>
+<text x="1940" y="248" font-size="23" font-weight="600" fill="#a6451a" text-anchor="end" >Outside current range</text>
+<defs><clipPath id="crop-trim"><rect x="1040" y="287" width="900" height="430"/></clipPath></defs>
+<g clip-path="url(#crop-trim)">
+<rect x="1040" y="287" width="900" height="430" fill="#f4f7f5" rx="0"/>
+<path d="M-52,704.7L424.2,697.1L429.3,696.8L434.9,696.2L441.2,694.9L448.1,692.8L455.4,689.9L462.9,685.8L470.3,680.6L477.2,674.4L483.3,667.4L488.3,659.9L492.3,652.4L495.1,645L497.1,638.1L498.2,631.8L498.8,626.1L499,621.1L499,334.3L499.2,329.4L499.7,324L500.7,318.2L502.3,312L504.7,305.5L507.7,298.9L511.6,292.4L516.2,286.1L521.4,280.4L527.1,275.3L533,271L538.9,267.4L544.7,264.6L550.2,262.5L555.3,260.9L560.1,259.8L1814.7,8.9L1816.2,8.5L1817.7,8.2L1819.1,7.8L1820.6,7.4L1822.1,7L1823.6,6.5L1825,6L1826.5,5.5L1827.9,4.9L1829.3,4.4L1830.7,3.7L1832.1,3.1L1833.5,2.4L1834.9,1.8L1836.2,1L1837.5,0.3L2026.9,-108L2589,-108L2589,158.5L2571,167.3L2504.7,200.5L2438.8,234.3L2373.1,268.7L2307.8,303.8L2242.8,339.4L2178.2,375.6L2113.9,412.5L2049.9,449.9L1986.3,488L1923.1,526.6L1860.2,565.8L1797.6,605.6L1735.9,645.8L1704.6,665.9L1673,685.4L1641.1,704.3L1608.7,722.6L1576.1,740.3L1543.1,757.4L1509.9,773.9L1476.3,789.7L1442.4,805L1408.3,819.6L1373.8,833.5L1339.2,846.9L1304.3,859.5L1269.1,871.6L1233.8,882.9L1198.2,893.6L1162.5,903.7L1126.5,913.1L1090.4,921.8L1064.1,927.7L1047,931.7L1029.9,936.5L1013.1,941.9L996.5,948L980.2,954.7L964.1,962.1L948.3,970L932.9,978.6L917.8,987.8L903,997.5L888.7,1007.9L874.8,1018.8L861.3,1030.2L848.3,1042.1L835.7,1054.6L823.6,1067.5L812.1,1080.9L801.1,1094.7L790.6,1108.9L780.7,1123.6L771.4,1138.6L767.2,1146L-52,1146Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="2" />
+<path d="M993,386L1677,386L1677,614L993,614Z" fill="#b7dcd0" stroke="#135c52" stroke-width="2.6" id="plan-trim" stroke-dasharray="9 8"/>
+<path d="M1677,386L1715,386L1715,614L1677,614Z" fill="url(#hatch)" stroke="#506b86" stroke-width="2.5" id="removed" stroke-dasharray="9 8"/>
+<path d="M1612.5,401.5L1612.1,398.6L1611.4,395.7L1610.4,392.9L1609.1,390.3L1607.6,387.7L1605.8,385.3L1603.9,383.2L1601.7,381.2L1599.3,379.4L1596.7,377.9L1594.1,376.6L1591.3,375.6L1588.4,374.9L1585.5,374.5L1582.5,374.3L1579.6,374.5L1576.6,374.9L1573.8,375.6L1571,376.6L1568.3,377.9L1565.8,379.4L1563.4,381.2L1561.2,383.2L1560.3,384.1L1413.7,384.1L1412.8,383.2L1410.6,381.2L1408.2,379.4L1405.7,377.9L1403,376.6L1400.2,375.6L1397.4,374.9L1394.4,374.5L1391.5,374.3L1388.5,374.5L1385.6,374.9L1382.7,375.6L1379.9,376.6L1377.3,377.9L1374.7,379.4L1372.3,381.2L1370.2,383.2L1368.2,385.3L1366.4,387.7L1364.9,390.3L1363.6,392.9L1362.6,395.7L1361.9,398.6L1361.5,401.5L1361.3,404.5L1361.5,407.4L1361.9,410.4L1362.6,413.2L1363.6,416L1364.9,418.7L1366.4,421.2L1368.2,423.6L1370.2,425.8L1371.1,426.7L1371.1,573.3L1370.2,574.2L1368.2,576.4L1366.4,578.8L1364.9,581.3L1363.6,584L1362.6,586.8L1361.9,589.6L1361.5,592.6L1361.3,595.5L1361.5,598.5L1361.9,601.4L1362.6,604.3L1363.6,607.1L1364.9,609.7L1366.4,612.3L1368.2,614.7L1370.2,616.9L1372.3,618.8L1374.7,620.6L1377.3,622.1L1379.9,623.4L1382.7,624.4L1385.6,625.1L1388.5,625.5L1391.5,625.7L1394.4,625.5L1397.4,625.1L1400.2,624.4L1403,623.4L1405.7,622.1L1408.2,620.6L1410.6,618.8L1412.8,616.9L1413.7,615.9L1560.3,615.9L1561.2,616.9L1563.4,618.8L1565.8,620.6L1568.3,622.1L1571,623.4L1573.8,624.4L1576.6,625.1L1579.6,625.5L1582.5,625.7L1585.5,625.5L1588.4,625.1L1591.3,624.4L1594.1,623.4L1596.7,622.1L1599.3,620.6L1601.7,618.8L1603.9,616.9L1605.8,614.7L1607.6,612.3L1609.1,609.7L1610.4,607.1L1611.4,604.3L1612.1,601.4L1612.5,598.5L1612.7,595.5L1612.5,592.6L1612.1,589.6L1611.4,586.8L1610.4,584L1609.1,581.3L1607.6,578.8L1605.8,576.4L1603.9,574.2L1602.9,573.3L1602.9,426.7L1603.9,425.8L1605.8,423.6L1607.6,421.2L1609.1,418.7L1610.4,416L1611.4,413.2L1612.1,410.4L1612.5,407.4L1612.7,404.5Z" fill="#fffefa" stroke="#ab5c1a" stroke-width="1.8" id="socket-trim"/>
+<path d="M1373,386L1601,386L1601,614L1373,614Z" fill="url(#jade)" stroke="#135c52" stroke-width="2.5" id="finger-trim"/>
+<circle cx="1145" cy="500" r="58.9" fill="url(#honeyCut)" stroke="#ab5c1a" stroke-width="2"/>
+<circle cx="1145" cy="500" r="33.25" fill="#fffefa" stroke="#173844" stroke-width="2.2"/>
+<path d="M1040 500H1813" fill="none" stroke="#506b86" stroke-width="1.5" stroke-dasharray="19 7 3 7"/>
+<path d="M1145 424v152M1487 365v68m0 44v47m0 46v65" fill="none" stroke="#506b86" stroke-width="1.5" stroke-dasharray="19 7 3 7"/>
+<path d="M1677 386V614" fill="none" stroke="#135c52" stroke-width="4" id="end-trim"/>
+<path d="M2589,158.5L2571,167.3L2504.7,200.5L2438.8,234.3L2373.1,268.7L2307.8,303.8L2242.8,339.4L2178.2,375.6L2113.9,412.5L2049.9,449.9L1986.3,488L1923.1,526.6L1860.2,565.8L1797.6,605.6L1735.9,645.8L1704.6,665.9L1673,685.4L1641.1,704.3L1608.7,722.6L1576.1,740.3L1543.1,757.4L1509.9,773.9L1476.3,789.7L1442.4,805L1408.3,819.6L1373.8,833.5L1339.2,846.9L1304.3,859.5L1269.1,871.6L1233.8,882.9L1198.2,893.6L1162.5,903.7L1126.5,913.1L1090.4,921.8L1064.1,927.7L1047,931.7L1029.9,936.5L1013.1,941.9L996.5,948L980.2,954.7L964.1,962.1L948.3,970L932.9,978.6L917.8,987.8L903,997.5L888.7,1007.9L874.8,1018.8L861.3,1030.2L848.3,1042.1L835.7,1054.6L823.6,1067.5L812.1,1080.9L801.1,1094.7L790.6,1108.9L780.7,1123.6L771.4,1138.6L767.2,1146" fill="none" stroke="#d5722b" stroke-width="7" id="rim-trim"/>
+</g>
+<text x="1063" y="330" font-size="18" font-weight="700" fill="#ab5c1a" text-anchor="start" letter-spacing="2.2">PLAN    /    UPPER FORMER</text>
+<text x="1487" y="465" font-size="24" font-weight="700" fill="#135c52" text-anchor="middle" >First finger</text>
+<text x="1487" y="554" font-size="22" font-weight="400" fill="#135c52" text-anchor="middle" >12 × 12 mm</text>
+<text x="1063" y="673" font-size="23" font-weight="700" fill="#135c52" text-anchor="start" >Web below</text>
+<path d="M1190,665L1230,665L1278,577" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M1190,665L1230,665L1278,577" fill="none" stroke="#135c52" stroke-width="1.85" />
+<circle cx="1278" cy="577" r="4.8" fill="#135c52" stroke="#fffefa" stroke-width="1.6"/>
+<path d="M1601 378V317M1677 378V317" fill="none" stroke="#173844" stroke-width="1.5" />
+<path d="M1601 361H1677" fill="none" stroke="#173844" stroke-width="2.2" id="nose-trim"/>
+<path d="M1595 368l12 -14" fill="none" stroke="#173844" stroke-width="2.3" />
+<path d="M1671 368l12 -14" fill="none" stroke="#173844" stroke-width="2.3" />
+<text x="1639" y="342" font-size="24" font-weight="700" fill="#173844" text-anchor="middle" >4 mm</text>
+<path d="M1677,614L1708.3,663.5" fill="none" stroke="#fffefa" stroke-width="10" />
+<path d="M1677,614L1708.3,663.5" fill="none" stroke="#173844" stroke-width="3.5" id="gap-trim"/>
+<circle cx="1677" cy="614" r="5" fill="#173844" stroke="#fffefa" stroke-width="1.7"/>
+<circle cx="1708.3" cy="663.5" r="5" fill="#173844" stroke="#fffefa" stroke-width="1.7"/>
+<path d="M1692.7,638.8L1767,662L1789,662" fill="none" stroke="#173844" stroke-width="1.8" />
+<text x="1803" y="653" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Min. gap</text>
+<text x="1803" y="685" font-size="22" font-weight="700" fill="#a6451a" text-anchor="start" >3.084 mm</text>
+<path d="M1844,431L1789,431L1715,456" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M1844,431L1789,431L1715,456" fill="none" stroke="#506b86" stroke-width="1.85" />
+<circle cx="1715" cy="456" r="4.8" fill="#506b86" stroke="#fffefa" stroke-width="1.6"/>
+<text x="1842" y="412" font-size="23" font-weight="700" fill="#506b86" text-anchor="middle" >Old tip</text>
+<path d="M1040 717h900" fill="none" stroke="#d0dcd9" stroke-width="1.5" />
+<text x="1040" y="781" font-size="18" font-weight="700" fill="#107765" text-anchor="start" letter-spacing="2.2">SECTION    /    WEB CENTRELINE</text>
+<text x="1940" y="781" font-size="24" font-weight="600" fill="#173844" text-anchor="end" >First finger centre 10 mm from tip</text>
+<g id="W-trim"><title>Web 02 · 02A-02</title>
+<path d="M1586,863.4L1562,863.4L1562,832L1490,832L1490,863.4L1346,863.4L1346,832L1274,832L1274,863.4L1213.1,863.4L1213.1,832L1040,832L1040,1062.6L1214,1062.6L1214,1094L1286,1094L1286,1062.6L1490,1062.6L1490,1094L1562,1094L1562,1062.6L1586,1062.6Z" fill="url(#jade)" stroke="#135c52" stroke-width="2" id="web-trim"/>
+<path d="M1586,863.4L1562,863.4L1562,832L1490,832L1490,863.4L1346,863.4L1346,832L1274,832L1274,863.4L1213.1,863.4L1213.1,832L1040,832L1040,1062.6L1214,1062.6L1214,1094L1286,1094L1286,1062.6L1490,1062.6L1490,1094L1562,1094L1562,1062.6L1586,1062.6Z" fill="url(#hatch)" stroke="none" stroke-width="1" />
+<path d="M1586,863.4L1598,863.4L1598,1062.6L1586,1062.6" fill="none" stroke="#506b86" stroke-width="2" stroke-dasharray="9 8"/>
+</g>
+<g id="A-trim"><title>Upper former · 02A-01</title>
+<path d="M1677.4,832L1562.6,832L1562.6,863.4L1677.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-A-0"/>
+<path d="M1489.4,832L1346.6,832L1346.6,863.4L1489.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-A-1"/>
+<path d="M1273.4,832L1214,832L1214,863.4L1273.4,863.4Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-A-2"/>
+<path d="M1677.4,832L1677.4,863.4" fill="none" stroke="#d5722b" stroke-width="5" />
+<path d="M1436.6,832L1428.5,835.5L1428.5,863.4L1424,863.4L1424,898.5L1418,900.1L1412,898.5L1412,863.4L1407.5,863.4L1407.5,835.5L1399.4,832Z" fill="#fffefa" stroke="#173844" stroke-width="1.5" id="pilot-A-trim"/>
+<path d="M1418,821.5L1418,913.2" fill="none" stroke="#506b86" stroke-width="1.1" stroke-dasharray="19 7 3 7"/>
+</g>
+<g id="B-trim"><title>Lower former · 01A-01</title>
+<path d="M1677.4,1094L1562.6,1094L1562.6,1062.6L1677.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-B-0"/>
+<path d="M1489.4,1094L1286.6,1094L1286.6,1062.6L1489.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-B-1"/>
+<path d="M1213.4,1094L1040,1094L1040,1062.6L1213.4,1062.6Z" fill="url(#honey)" stroke="#ab5c1a" stroke-width="1.6" id="trim-B-2"/>
+<path d="M1677.4,1094L1677.4,1062.6" fill="none" stroke="#d5722b" stroke-width="5" />
+<path d="M1406.6,1094L1398.5,1090.5L1398.5,1062.6L1394,1062.6L1394,1027.5L1388,1025.9L1382,1027.5L1382,1062.6L1377.5,1062.6L1377.5,1090.5L1369.4,1094Z" fill="#fffefa" stroke="#173844" stroke-width="1.5" id="pilot-B-trim"/>
+<path d="M1388,1104.5L1388,1012.8" fill="none" stroke="#506b86" stroke-width="1.1" stroke-dasharray="19 7 3 7"/>
+</g>
+<g id="label-A"><title>Upper former · 02A-01</title>
+<path d="M1713,845L1696,845L1644,848" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M1713,845L1696,845L1644,848" fill="none" stroke="#ab5c1a" stroke-width="1.85" />
+<circle cx="1644" cy="848" r="4.8" fill="#ab5c1a" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="1741" cy="845" r="21" fill="#ab5c1a" stroke="none" stroke-width="1"/>
+<text x="1741" y="853" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >A</text>
+<text x="1775" y="844" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Upper former</text>
+<text x="1775" y="873" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >02A-01</text>
+</g>
+<g id="label-W"><title>Web 02 · 02A-02</title>
+<path d="M1713,960L1696,960L1542,964" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M1713,960L1696,960L1542,964" fill="none" stroke="#135c52" stroke-width="1.85" />
+<circle cx="1542" cy="964" r="4.8" fill="#135c52" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="1741" cy="960" r="21" fill="#135c52" stroke="none" stroke-width="1"/>
+<text x="1741" y="968" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >W</text>
+<text x="1775" y="959" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Web 02</text>
+<text x="1775" y="988" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >02A-02</text>
+</g>
+<g id="label-B"><title>Lower former · 01A-01</title>
+<path d="M1713,1076L1696,1076L1644,1078" fill="none" stroke="#fffefa" stroke-width="5" />
+<path d="M1713,1076L1696,1076L1644,1078" fill="none" stroke="#ab5c1a" stroke-width="1.85" />
+<circle cx="1644" cy="1078" r="4.8" fill="#ab5c1a" stroke="#fffefa" stroke-width="1.6"/>
+<circle cx="1741" cy="1076" r="21" fill="#ab5c1a" stroke="none" stroke-width="1"/>
+<text x="1741" y="1084" font-size="24" font-weight="700" fill="#fffefa" text-anchor="middle" >B</text>
+<text x="1775" y="1075" font-size="22" font-weight="700" fill="#173844" text-anchor="start" >Lower former</text>
+<text x="1775" y="1104" font-size="21" font-weight="400" fill="#455f6a" text-anchor="start" >01A-01</text>
+</g>
+<text x="1040" y="1150" font-size="25" font-weight="600" fill="#a6451a" text-anchor="start" >The trim fails the current end position and gap checks.</text>
+</g>
+<g id="edge-key"><title>Orange line marks the glue edge on each former</title>
+<path d="M393 668h48" fill="none" stroke="#d5722b" stroke-width="6" />
+<text x="454" y="676" font-size="22" font-weight="700" fill="#ab5c1a" text-anchor="start" >Glue edge</text>
+<path d="M1373 668h48" fill="none" stroke="#d5722b" stroke-width="6" />
+<text x="1434" y="676" font-size="22" font-weight="700" fill="#ab5c1a" text-anchor="start" >Glue edge</text>
+</g>
+<path d="M60 1184H1940" fill="none" stroke="#d0dcd9" stroke-width="2" />
+<text x="60" y="1234" font-size="26" font-weight="700" fill="#107765" text-anchor="start" >Both options</text>
+<text x="252" y="1234" font-size="25" font-weight="400" fill="#173844" text-anchor="start" >Wider upper shoulder, paired fingers and a new web blank. The web stays at X = 2250 mm.</text>
+<text x="60" y="1274" font-size="23" font-weight="700" fill="#506b86" text-anchor="start" >Minimum gap</text>
+<text x="252" y="1274" font-size="22" font-weight="400" fill="#455f6a" text-anchor="start" >Current range 1.95–2.05 mm. Measured from the web corner to the curved glue edge on both formers.</text>
+<text x="1940" y="1254" font-size="18" font-weight="700" fill="#455f6a" text-anchor="end" letter-spacing="1.8">CAD   a028fa95   /   C3B</text>
+</svg>

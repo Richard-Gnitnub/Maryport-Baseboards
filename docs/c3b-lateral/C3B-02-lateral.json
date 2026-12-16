@@ -1,0 +1,48 @@
+{
+  "title": "Maryport · C3B Web 02 · Lateral move",
+  "source": "a028fa95",
+  "cad_sha256": "a028fa95f42481efd988907dd3a778cc9986231a0b1b46e9ff85c13d371b6287",
+  "commit": "e25b1e6ced734951a0a252bf26ff586f3662d58d",
+  "status": "Design review",
+  "parts": {
+    "A": "02A-01",
+    "W": "02A-02"
+  },
+  "excluded": [
+    "E"
+  ],
+  "details": [
+    "current",
+    "trial"
+  ],
+  "profiles_sha256": "95a8199b2da146e8b657fca24d384727f6e0a46e5173196dfe4884c59e97e7fc",
+  "direction": "Right (+X), web remains parallel to its original axis",
+  "trial_shift_mm": 35,
+  "tip_xy_mm": [
+    [
+      2250,
+      619.770852
+    ],
+    [
+      2285,
+      684.960978
+    ]
+  ],
+  "extension_mm": 65.190126,
+  "stations_from_new_tip_mm": {
+    "A": [
+      10,
+      28,
+      46
+    ],
+    "B": [
+      10,
+      33,
+      56
+    ]
+  },
+  "decision": "OPEN",
+  "manufacturing": "BLOCKED",
+  "svg_sha256": "70de014b5d234e675e08e1cfbbbbee82167981ddbebe56bfc212386117d42b84",
+  "png_sha256": "b669503fa0b09414dbbcede9d4ea77eb789a2572f64316c2040465384e741753"
+}
